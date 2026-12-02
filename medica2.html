@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -162,6 +161,177 @@
         border: 1px solid #e2e8f0;
     }
 
+    .filters-panel {
+        padding: 15px;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .filters-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .range-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #f8fafc;
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        flex-wrap: wrap;
+    }
+
+    .range-group label {
+        margin: 0;
+        white-space: nowrap;
+        font-size: 10px;
+        color: #475569;
+    }
+
+    .range-group input {
+        height: 30px;
+        width: auto;
+        min-width: 120px;
+        font-size: 11px;
+        padding: 0 8px;
+    }
+
+    .summary-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .summary-pill strong {
+        font-size: 13px;
+        color: #047857;
+    }
+
+    .btn-reset-filters {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .btn-reset-filters:hover {
+        background: #e2e8f0;
+    }
+
+    /* Desglose y conteo por tipo de población */
+    .pob-summary-box {
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 12px 15px;
+    }
+
+    .pob-summary-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .pob-summary-title {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .pob-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+        gap: 10px;
+    }
+
+    .pob-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #0284c7;
+        border-radius: 8px;
+        padding: 9px 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .pob-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .pob-name {
+        font-size: 11px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .pob-count {
+        background: #e0f2fe;
+        color: #0369a1;
+        font-weight: 800;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .pob-desc {
+        font-size: 10px;
+        color: #64748b;
+        line-height: 1.35;
+    }
+
+    .pob-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 10px;
+        color: #475569;
+        padding-top: 4px;
+        border-top: 1px dashed #e2e8f0;
+        margin-top: 2px;
+    }
+
+    .pob-subtotal {
+        font-weight: 700;
+        color: #059669;
+    }
+
     table {
         width: 100%;
         border-collapse: collapse;
@@ -229,77 +399,276 @@
         font-weight: 600;
         color: #475569;
     }
+
+    .btn-page.active {
+        background: #0369a1;
+        color: #fff;
+        border-color: #0369a1;
+    }
+
     /* =============================================================================
-   ADAPTACIÓN RESPONSIVA GLOBAL (PANTALLAS MÓVILES Y TABLETAS)
-   ============================================================================= */
-@media (max-width: 768px) {
-    /* 1. Header en formato vertical */
-    header {
+       MENSAJES FLOTANTES (TOASTS) Y MODAL DE CONFIRMACIÓN
+       ============================================================================= */
+    .toast-container {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        z-index: 9999;
+        display: flex;
         flex-direction: column;
+        gap: 10px;
+        max-width: 380px;
+        width: calc(100% - 36px);
+        pointer-events: none;
+    }
+
+    .toast {
+        pointer-events: auto;
+        display: flex;
         align-items: flex-start;
         gap: 12px;
-        padding: 15px;
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 12px 14px;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+        border: 1px solid #e2e8f0;
+        border-left: 5px solid #059669;
+        animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    
-    header div {
-        width: 100%;
+
+    .toast.hiding {
+        opacity: 0;
+        transform: translateX(24px);
     }
-    
-    header div:last-child {
+
+    .toast-success { border-left-color: #059669; }
+    .toast-warning { border-left-color: #d97706; }
+    .toast-danger  { border-left-color: #dc2626; }
+    .toast-info    { border-left-color: #0284c7; }
+
+    .toast-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        border-top: 1px solid #f1f5f9;
-        padding-top: 8px;
-    }
-
-    /* 2. Desactivar rejillas rígidas de columnas inline y forzar una sola fila por campo */
-    fieldset > div[style*="display: grid"] {
-        grid-template-columns: 1fr !important;
-        gap: 12px !important;
-    }
-
-    fieldset div[style*="grid-column"] {
-        grid-column: auto !important;
-    }
-
-    /* Ajuste específico para el contenedor doble de Edad y Unidad */
-    div[style*="grid-column: span 3"][style*="display: flex"] {
-        grid-column: auto !important;
-    }
-
-    /* 3. Optimización de Botones de Acción a ancho completo */
-    .btn-box {
-        width: 100%;
-    }
-    
-    .btn-box .btn {
-        flex: 1 1 100%; /* Hace que cada botón ocupe toda la línea en móviles */
         justify-content: center;
-        padding: 12px; /* Más cómodo para pulsar en pantallas táctiles */
+        font-size: 13px;
+        flex-shrink: 0;
+        margin-top: 1px;
     }
 
-    /* 4. Controles de la Tabla de Registros */
-    .table-wrap > div[style*="display: flex"] {
-        flex-direction: column;
-        align-items: stretch !important;
-        gap: 12px !important;
+    .toast-success .toast-icon { background: #dcfce7; color: #059669; }
+    .toast-warning .toast-icon { background: #fef3c7; color: #d97706; }
+    .toast-danger  .toast-icon { background: #fee2e2; color: #dc2626; }
+    .toast-info    .toast-icon { background: #e0f2fe; color: #0284c7; }
+
+    .toast-body { flex: 1; }
+    .toast-title {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #0f172a;
+        margin-bottom: 2px;
+    }
+    .toast-msg {
+        font-size: 12px;
+        color: #475569;
+        line-height: 1.35;
     }
 
-    #f-buscar {
-        max-width: 100% !important;
-        box-sizing: border-box;
+    .toast-close {
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        cursor: pointer;
+        font-size: 13px;
+        padding: 2px 4px;
+        border-radius: 4px;
     }
-    
-    .table-wrap > div[style*="display: flex"] > div:last-child {
-        display: flex;
-        justify-content: space-between;
+    .toast-close:hover { color: #334155; background: #f1f5f9; }
+
+    @keyframes toastIn {
+        from { opacity: 0; transform: translateX(24px); }
+        to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(2px);
+        z-index: 10000;
+        display: none;
         align-items: center;
+        justify-content: center;
+        padding: 16px;
     }
-}
+
+    .modal-overlay.show {
+        display: flex;
+    }
+
+    .modal-box {
+        background: #ffffff;
+        border-radius: 12px;
+        max-width: 420px;
+        width: 100%;
+        padding: 20px;
+        box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.28);
+        border: 1px solid #e2e8f0;
+        animation: modalIn 0.2s ease-out;
+    }
+
+    @keyframes modalIn {
+        from { opacity: 0; transform: scale(0.96); }
+        to   { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .modal-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: #fee2e2;
+        color: #dc2626;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .modal-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0;
+    }
+
+    .modal-text {
+        font-size: 12px;
+        color: #475569;
+        line-height: 1.5;
+        margin: 0 0 18px 0;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .btn-modal-cancel {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+
+    .btn-modal-confirm {
+        background: #dc2626;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+
+    /* =============================================================================
+       ADAPTACIÓN RESPONSIVA GLOBAL (PANTALLAS MÓVILES Y TABLETAS)
+       ============================================================================= */
+    @media (max-width: 768px) {
+        header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+        }
+        
+        header div {
+            width: 100%;
+        }
+        
+        header div:last-child {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 8px;
+        }
+
+        fieldset > div[style*="display: grid"] {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+        }
+
+        fieldset div[style*="grid-column"] {
+            grid-column: auto !important;
+        }
+
+        div[style*="grid-column: span 3"][style*="display: flex"] {
+            grid-column: auto !important;
+        }
+
+        .btn-box {
+            width: 100%;
+        }
+        
+        .btn-box .btn {
+            flex: 1 1 100%;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .range-group {
+            width: 100%;
+        }
+
+        .range-group input {
+            flex: 1;
+            min-width: 90px;
+        }
+
+        #f-buscar, #f-filtro-folio {
+            max-width: 100% !important;
+            box-sizing: border-box;
+        }
+    }
 </style>
 </head>
 <body>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-badge"><i class="fas fa-exclamation-triangle"></i></div>
+            <h4 id="modal-title" class="modal-title">Confirmar acción</h4>
+        </div>
+        <p id="modal-message" class="modal-text">¿Desea continuar?</p>
+        <div class="modal-actions">
+            <button type="button" id="modal-btn-cancel" class="btn-modal-cancel">Cancelar</button>
+            <button type="button" id="modal-btn-ok" class="btn-modal-confirm">Confirmar</button>
+        </div>
+    </div>
+</div>
+
 <header>
     <div style="color: #1e40af; font-weight: 800; font-size: 15px; letter-spacing: 0.5px;">
         <i class="fas fa-file-medical"></i> RECEPCIÓN MÉDICA | DIF 2026
@@ -398,7 +767,8 @@
 
                 <div class="form-group" style="grid-column: span 2;">
                     <label>Costo de Atención</label>
-                    <input type="number" id="f-costo" value="0" style="font-weight: 800; color: #10b981; font-size: 15px; background-color: #fff; text-align: center;">                </div>
+                    <input type="number" id="f-costo" value="0" style="font-weight: 800; color: #10b981; font-size: 15px; background-color: #fff; text-align: center;">
+                </div>
 
             </div>
         </fieldset>
@@ -417,6 +787,7 @@
                 </div>
             </div>
         </fieldset>
+
         <fieldset style="border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px;">
             <legend style="padding: 0 15px; font-weight: 800; color: #0891b2; font-size: 11px; text-transform: uppercase;">Detalles del Servicio</legend>
             <div style="display: grid; grid-template-columns: 1fr; gap: 15px;">
@@ -473,23 +844,78 @@
 </div>
 
 <div class="table-wrap">
-    <div style="padding: 15px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;" class="no-print">
-        <div style="display: flex; align-items: center; gap: 10px; flex-grow: 1;">
-            <i class="fas fa-search" style="color: #64748b; font-size: 14px;"></i>
-            <input type="text" id="f-buscar" oninput="filtrarTabla()" placeholder="Buscar por folio, nombre, población, tipo de atención o estado..." style="width: 100%; max-width: 400px; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+    <div class="filters-panel no-print">
+        <div class="filters-row">
+            <div style="display: flex; align-items: center; gap: 10px; flex-grow: 1; flex-wrap: wrap;">
+                <i class="fas fa-search" style="color: #64748b; font-size: 14px;"></i>
+                <input type="text" id="f-buscar" oninput="filtrarTabla(true)" placeholder="Buscar por folio, nombre, población, tipo de atención o estado..." style="width: 100%; max-width: 320px; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label for="f-filtro-folio" style="font-size: 10px; font-weight: 800; color: #0369a1; white-space: nowrap;">
+                        <i class="fas fa-hashtag"></i> FOLIO:
+                    </label>
+                    <select id="f-filtro-folio" onchange="filtrarTabla(true)" style="width: auto; min-width: 165px; padding: 6px 10px; border-radius: 6px; border: 1px solid #0369a1; color: #0369a1; font-weight: 700;">
+                        <option value="ALL">Todos los folios</option>
+                        <option value="CON_FOLIO">Solo con folio</option>
+                        <option value="SIN_FOLIO">Sin folio (Pendientes)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div id="resumen-total-cobrado" class="summary-pill">
+                    <i class="fas fa-coins"></i>
+                    <span>Total con costo (sin cancelados): <strong id="total-costo-activo">$0.00</strong> <small id="conteo-costo-activo">(0 registros)</small></span>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="font-size: 11px; font-weight: bold; color: #64748b;">MOSTRAR:</label>
+                    <select id="f-por-pagina" onchange="cambiarTamañoPagina()" style="width: auto; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600;">
+                        <option value="10">10 registros</option>
+                        <option value="20">20 registros</option>
+                        <option value="30">30 registros</option>
+                        <option value="40">40 registros</option>
+                        <option value="50">50 registros</option>
+                        <option value="500">500 registros</option>
+                    </select>
+                </div>
+            </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 8px;">
-            <label style="font-size: 11px; font-weight: bold; color: #64748b;">MOSTRAR:</label>
-            <select id="f-por-pagina" onchange="cambiarTamañoPagina()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-weight: 600;">
-                <option value="10">10 registros</option>
-                <option value="20">20 registros</option>
-                <option value="30">30 registros</option>
-                <option value="40">40 registros</option>
-                <option value="50">50 registros</option>
-                <option value="500">500 registros</option>
-            </select>
+
+        <div class="filters-row">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div class="range-group">
+                    <label for="f-fecha-desde"><i class="fas fa-calendar-alt"></i> Fecha:</label>
+                    <input type="date" id="f-fecha-desde" onchange="filtrarTabla(true)" title="Fecha inicial">
+                    <span style="color:#94a3b8; font-weight:bold;">a</span>
+                    <input type="date" id="f-fecha-hasta" onchange="filtrarTabla(true)" title="Fecha final">
+                </div>
+
+                <div class="range-group">
+                    <label for="f-folio-desde"><i class="fas fa-sort-numeric-up"></i> Folio:</label>
+                    <input type="text" id="f-folio-desde" oninput="filtrarTabla(true)" placeholder="Folio inicial" style="width: 110px;">
+                    <span style="color:#94a3b8; font-weight:bold;">a</span>
+                    <input type="text" id="f-folio-hasta" oninput="filtrarTabla(true)" placeholder="Folio final" style="width: 110px;">
+                </div>
+
+                <button type="button" onclick="limpiarFiltrosTabla()" class="btn-reset-filters">
+                    <i class="fas fa-filter-circle-xmark"></i> Limpiar filtros
+                </button>
+            </div>
         </div>
     </div>
+
+    <div id="poblacion-resumen-panel" class="pob-summary-box no-print">
+        <div class="pob-summary-header">
+            <div class="pob-summary-title">
+                <i class="fas fa-users" style="color: #0284c7;"></i>
+                Descripción y conteo por tipo de población
+            </div>
+            <span id="pob-total-badge" style="font-size: 11px; color: #64748b; font-weight: 600;">0 tipos en el filtro actual</span>
+        </div>
+        <div id="pob-grid" class="pob-grid"></div>
+    </div>
+
 <table>
     <thead>
         <tr>
@@ -522,6 +948,89 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getFirestore, collection, addDoc, onSnapshot, query, doc, updateDoc, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
+    const DESCRIPCIONES_POBLACION = {
+        "POBLACION EN GENERAL": "Ciudadanía abierta sin vínculo laboral con el municipio; aplica tarifa regular según servicio.",
+        "TRABAJADOR DE CONFIANZA": "Personal de confianza del DIF o Ayuntamiento; atención exenta de costo ($0).",
+        "FAM. TRAB. DE CONFIANZA": "Familiar directo registrado de un trabajador de confianza; atención exenta ($0).",
+        "SINDICALIZADOS": "Personal sindicalizado activo; atención médica exenta de cobro ($0).",
+        "FAM. SINDICALIZADO": "Familiar directo del trabajador sindicalizado; atención exenta de cobro ($0).",
+        "POLICIAS": "Elementos de seguridad pública municipal; atención exenta ($0).",
+        "FAM. POLICIAS": "Familiar directo de elemento de policía municipal; atención exenta ($0).",
+        "TRANSITO": "Elementos de tránsito vial municipal; atención exenta ($0).",
+        "FAM. TRANSITOS": "Familiar directo de elemento de tránsito municipal; atención exenta ($0)."
+    };
+
+    const mostrarToast = (mensaje, tipo = "info", tituloPersonalizado = null) => {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+
+        const config = {
+            success: { titulo: "Guardado", icon: "fa-check-circle" },
+            warning: { titulo: "Actualizado", icon: "fa-sync-alt" },
+            danger:  { titulo: "Cancelado", icon: "fa-ban" },
+            info:    { titulo: "Aviso", icon: "fa-info-circle" }
+        };
+
+        const meta = config[tipo] || config.info;
+        const toast = document.createElement("div");
+        toast.className = `toast toast-${tipo}`;
+        toast.innerHTML = `
+            <div class="toast-icon"><i class="fas ${meta.icon}"></i></div>
+            <div class="toast-body">
+                <div class="toast-title">${tituloPersonalizado || meta.titulo}</div>
+                <div class="toast-msg">${mensaje}</div>
+            </div>
+            <button type="button" class="toast-close" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+        `;
+
+        const cerrar = () => {
+            toast.classList.add("hiding");
+            setTimeout(() => toast.remove(), 250);
+        };
+
+        toast.querySelector(".toast-close").addEventListener("click", cerrar);
+        container.appendChild(toast);
+        setTimeout(cerrar, 3800);
+    };
+
+    const confirmarAccion = ({ titulo = "Confirmar acción", mensaje = "¿Desea continuar?", textoConfirmar = "Confirmar" }) => {
+        return new Promise((resolve) => {
+            const overlay = document.getElementById("confirm-modal");
+            const titleEl = document.getElementById("modal-title");
+            const msgEl = document.getElementById("modal-message");
+            const btnOk = document.getElementById("modal-btn-ok");
+            const btnCancel = document.getElementById("modal-btn-cancel");
+
+            if (!overlay || !btnOk || !btnCancel) {
+                resolve(false);
+                return;
+            }
+
+            titleEl.textContent = titulo;
+            msgEl.textContent = mensaje;
+            btnOk.textContent = textoConfirmar;
+            overlay.classList.add("show");
+
+            const limpiar = (resultado) => {
+                overlay.classList.remove("show");
+                btnOk.removeEventListener("click", onOk);
+                btnCancel.removeEventListener("click", onCancel);
+                overlay.removeEventListener("click", onBackdrop);
+                resolve(resultado);
+            };
+
+            const onOk = () => limpiar(true);
+            const onCancel = () => limpiar(false);
+            const onBackdrop = (e) => {
+                if (e.target === overlay) limpiar(false);
+            };
+
+            btnOk.addEventListener("click", onOk);
+            btnCancel.addEventListener("click", onCancel);
+            overlay.addEventListener("click", onBackdrop);
+        });
+    };
+
     const usuarioActivo = (sessionStorage.getItem('nombre_usuario') || 'Invitado').toUpperCase();
     
     if (!sessionStorage.getItem('sesion_activa')) {
@@ -540,8 +1049,13 @@
     const db = getFirestore(app);
     const mainRef = collection(db, "area_medica_v2");
 
-    window.cerrarSesion = () => {
-        if (confirm("¿Seguro que desea salir del sistema de Recepción?")) {
+    window.cerrarSesion = async () => {
+        const ok = await confirmarAccion({
+            titulo: "Cerrar sesión",
+            mensaje: "¿Seguro que desea salir del sistema de Recepción Médica?",
+            textoConfirmar: "Salir"
+        });
+        if (ok) {
             sessionStorage.clear();
             window.location.href = "index.html";
         }
@@ -554,13 +1068,142 @@
     
     let baseTrabajadores = {};
 
-    // Ajusta costos base por exenciones y controla los estados de los campos adicionales
+    const esRegistroCancelado = (d) => {
+        const est1 = (d.estatus || '').toString().trim().toLowerCase();
+        const est2 = (d.estado || '').toString().trim().toLowerCase();
+        return est1 === 'cancelado' || est2 === 'cancelado' || est2 === 'cancelada';
+    };
+
+    const compararFolios = (a, b) => {
+        const valA = (a || '').toString().trim().toUpperCase();
+        const valB = (b || '').toString().trim().toUpperCase();
+        const numA = Number(valA);
+        const numB = Number(valB);
+
+        if (valA !== '' && valB !== '' && !Number.isNaN(numA) && !Number.isNaN(numB)) {
+            return numA - numB;
+        }
+        return valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });
+    };
+
+    const actualizarSumaConCosto = (registros) => {
+        const totalEl = document.getElementById('total-costo-activo');
+        const conteoEl = document.getElementById('conteo-costo-activo');
+        if (!totalEl || !conteoEl) return;
+
+        let suma = 0;
+        let cantidadConCosto = 0;
+
+        registros.forEach(d => {
+            if (esRegistroCancelado(d)) return;
+            const monto = parseFloat(d.costo) || 0;
+            if (monto > 0) {
+                suma += monto;
+                cantidadConCosto++;
+            }
+        });
+
+        totalEl.textContent = `$${suma.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        conteoEl.textContent = `(${cantidadConCosto} ${cantidadConCosto === 1 ? 'registro' : 'registros'})`;
+    };
+
+    const actualizarResumenPoblacion = (registros) => {
+        const gridEl = document.getElementById('pob-grid');
+        const badgeEl = document.getElementById('pob-total-badge');
+        if (!gridEl || !badgeEl) return;
+
+        if (!registros || registros.length === 0) {
+            badgeEl.textContent = "0 tipos en el filtro actual";
+            gridEl.innerHTML = `<div style="color:#64748b; font-size:11px;">No hay registros que coincidan con los filtros seleccionados.</div>`;
+            return;
+        }
+
+        const mapaPob = {};
+        registros.forEach(d => {
+            const pobKey = (d.tipo_pob || "SIN ESPECIFICAR").toString().trim().toUpperCase();
+            if (!mapaPob[pobKey]) {
+                mapaPob[pobKey] = {
+                    total: 0,
+                    conCosto: 0,
+                    cancelados: 0,
+                    subtotal: 0
+                };
+            }
+            mapaPob[pobKey].total++;
+
+            if (esRegistroCancelado(d)) {
+                mapaPob[pobKey].cancelados++;
+                return;
+            }
+
+            const monto = parseFloat(d.costo) || 0;
+            if (monto > 0) {
+                mapaPob[pobKey].conCosto++;
+                mapaPob[pobKey].subtotal += monto;
+            }
+        });
+
+        const entradas = Object.entries(mapaPob).sort((a, b) => b[1].total - a[1].total);
+        badgeEl.textContent = `${entradas.length} ${entradas.length === 1 ? 'tipo de población' : 'tipos de población'} · ${registros.length} registros filtrados`;
+
+        gridEl.innerHTML = entradas.map(([tipo, info]) => {
+            const desc = DESCRIPCIONES_POBLACION[tipo] || "Segmento de atención registrado en el área médica.";
+            const extraCancel = info.cancelados > 0 ? ` · <span style="color:#dc2626;">${info.cancelados} canc.</span>` : "";
+            return `
+                <div class="pob-card">
+                    <div class="pob-card-top">
+                        <span class="pob-name">${tipo}</span>
+                        <span class="pob-count">${info.total}</span>
+                    </div>
+                    <div class="pob-desc">${desc}</div>
+                    <div class="pob-meta">
+                        <span>Con costo: <b>${info.conCosto}</b>${extraCancel}</span>
+                        <span class="pob-subtotal">$${info.subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    };
+
+    const actualizarOpcionesFolios = (registros) => {
+        const selectFolio = document.getElementById('f-filtro-folio');
+        if (!selectFolio) return;
+
+        const valorPrevio = selectFolio.value;
+        const foliosUnicos = new Set();
+
+        registros.forEach(d => {
+            const folioLimpio = (d.folio_str || '').trim().toUpperCase();
+            if (folioLimpio) {
+                foliosUnicos.add(folioLimpio);
+            }
+        });
+
+        const foliosOrdenados = Array.from(foliosUnicos).sort((a, b) => compararFolios(a, b));
+
+        selectFolio.innerHTML = `
+            <option value="ALL">Todos los folios (${registros.length})</option>
+            <option value="CON_FOLIO">Solo con folio (${foliosOrdenados.length})</option>
+            <option value="SIN_FOLIO">Sin folio / Pendientes</option>
+        `;
+
+        foliosOrdenados.forEach(folio => {
+            const opt = document.createElement('option');
+            opt.value = `EXACT:${folio}`;
+            opt.textContent = `Folio: ${folio}`;
+            selectFolio.appendChild(opt);
+        });
+
+        const existePrevio = Array.from(selectFolio.options).some(o => o.value === valorPrevio);
+        selectFolio.value = existePrevio ? valorPrevio : 'ALL';
+    };
+
     window.validarCostoPorPoblacion = () => {
         const tipoPob = document.getElementById('f-tipo_pob').value;
         const campoCosto = document.getElementById('f-costo');
         const campoNombreTitular = document.getElementById('f-nom_trabajador');
         const campoAreaTitular = document.getElementById('f-area-titular');
-        const campoAreaBeneficiario = document.getElementById('f-area-beneficiario'); // OPTIMIZACIÓN: Control preventivo
+        const campoAreaBeneficiario = document.getElementById('f-area-beneficiario');
 
         campoNombreTitular.removeAttribute('list');
 
@@ -630,7 +1273,6 @@
     const indexarTrabajadoresExistentes = (registros) => {
         baseTrabajadores = {};
         registros.forEach(d => {
-            // OPTIMIZACIÓN: Añadido .trim() para evitar duplicados por espacios fantasmas
             if (d.nombre && ["TRABAJADOR DE CONFIANZA", "SINDICALIZADOS", "POLICIAS", "TRANSITO"].includes(d.tipo_pob)) {
                 if (!baseTrabajadores[d.tipo_pob]) {
                     baseTrabajadores[d.tipo_pob] = new Set();
@@ -649,45 +1291,40 @@
         }
     };
 
-window.calcularCostoDinamico = () => {
-    const tipoPob = document.getElementById('f-tipo_pob').value;
-    const categoria = document.getElementById('f-consulta_estudios').value;
-    const campoCosto = document.getElementById('f-costo');
-    
-    // Si NO es población general, el costo es 0 y se queda bloqueado por política
-    if (tipoPob !== "POBLACION EN GENERAL") {
-        campoCosto.value = 0;
-        campoCosto.disabled = true;
-        campoCosto.style.backgroundColor = "#f1f5f9";
-        return;
-    }
+    window.calcularCostoDinamico = () => {
+        const tipoPob = document.getElementById('f-tipo_pob').value;
+        const categoria = document.getElementById('f-consulta_estudios').value;
+        const campoCosto = document.getElementById('f-costo');
+        
+        if (tipoPob !== "POBLACION EN GENERAL") {
+            campoCosto.value = 0;
+            campoCosto.disabled = true;
+            campoCosto.style.backgroundColor = "#f1f5f9";
+            return;
+        }
 
-    // SI es población general, habilitamos el campo SIEMPRE
-    campoCosto.disabled = false;
-    campoCosto.style.backgroundColor = "#fff";
+        campoCosto.disabled = false;
+        campoCosto.style.backgroundColor = "#fff";
 
-    // Si es ESTUDIOS_APOYOS, ponemos 0 automáticamente, pero el usuario puede cambiarlo inmediatamente
-    if (categoria === "ESTUDIOS_APOYOS") {
-        // Solo cambiamos a 0 si el campo está vacío para no borrar lo que el usuario ya escribió
-        if (campoCosto.value === "") campoCosto.value = 0;
-        return;
-    }
+        if (categoria === "ESTUDIOS_APOYOS") {
+            if (campoCosto.value === "") campoCosto.value = 0;
+            return;
+        }
 
-    // Cálculo automático para CONSULTAS
-    const tiposSeleccionados = obtenerSeleccionAtencion();
-    let costoTotal = 0;
+        const tiposSeleccionados = obtenerSeleccionAtencion();
+        let costoTotal = 0;
 
-    if (tiposSeleccionados.length > 0) {
-        tiposSeleccionados.forEach(servicio => {
-            if (["OCULISTA", "GLUCOSA", "MEDICA", "INYECCION"].includes(servicio)) {
-                costoTotal += 30;
-            } else if (["CERTIFICADO MEDICO", "CERTIFICADO DE DISCAPACIDAD", "CURACION"].includes(servicio)) {
-                costoTotal += 50;
-            }
-        });
-        campoCosto.value = costoTotal;
-    }
-};
+        if (tiposSeleccionados.length > 0) {
+            tiposSeleccionados.forEach(servicio => {
+                if (["OCULISTA", "GLUCOSA", "MEDICA", "INYECCION"].includes(servicio)) {
+                    costoTotal += 30;
+                } else if (["CERTIFICADO MEDICO", "CERTIFICADO DE DISCAPACIDAD", "CURACION"].includes(servicio)) {
+                    costoTotal += 50;
+                }
+            });
+            campoCosto.value = costoTotal;
+        }
+    };
 
     window.evaluarVisibilidadFolio = () => {
         const contenedorFolio = document.getElementById('contenedor-folio-manual');
@@ -747,13 +1384,13 @@ window.calcularCostoDinamico = () => {
         const genero = document.getElementById('f-genero').value;
 
         if(!nombre || !catPrincipal || tiposSeleccionados.length === 0 || !genero) {
-            return alert("⚠️ Datos obligatorios faltantes (Verifique haber seleccionado el Nombre, Género y al menos un Tipo de Atención)");
+            mostrarToast("Complete Nombre, Género, Categoría y al menos un Tipo de Atención.", "warning", "Campos faltantes");
+            return;
         }
 
         const serviciosEnf = ["MEDICA", "OCULISTA", "DENTAL", "GLUCOSA", "CURACION", "CERTIFICADO MEDICO", "CERTIFICADO DE DISCAPACIDAD"];
         let estado = tiposSeleccionados.some(tipo => serviciosEnf.includes(tipo)) ? "PENDIENTE_ENFERMERIA" : "ATENDIDO";
 
-        // CORRECCIÓN: Operador ternario seguro por si el nodo 'f-area-beneficiario' no existe en el DOM
         const elAreaBeneficiario = document.getElementById('f-area-beneficiario');
         const areaBeneficiarioTxt = elAreaBeneficiario ? elAreaBeneficiario.value.toUpperCase() : "N/A";
 
@@ -778,9 +1415,11 @@ window.calcularCostoDinamico = () => {
                 t: new Date().getTime(),
                 folio_str: folioCapturado 
             });
-            alert("✅ Registro guardado");
+            mostrarToast("El registro de atención médica se guardó correctamente.", "success", "Registro guardado");
             window.limpiarForm();
-        } catch (e) { alert("Error: " + e.message); }
+        } catch (e) {
+            mostrarToast(e.message || "No se pudo guardar el registro.", "danger", "Error al guardar");
+        }
     };
 
     const renderizarTabla = () => {
@@ -796,8 +1435,8 @@ window.calcularCostoDinamico = () => {
         document.getElementById('table-body').innerHTML = registrosPaginaActual.map(d => {
             const txtAtencion = Array.isArray(d.tipo_estudio) ? d.tipo_estudio.join(', ') : d.tipo_estudio;
             const BadgeFolioTabla = d.folio_str ? `<span class="badge-folio">${d.folio_str}</span>` : `<span style="color:#94a3b8">-</span>`;
+            const cancelado = esRegistroCancelado(d);
             
-            // --- NUEVA LÓGICA DE CONTROL PARA CANCELACIONES ---
             let textoEstado = d.estado === 'PENDIENTE_ENFERMERIA' ? '🩺 EN ESPERA' : '✅ ATENDIDO';
             let colorEstado = d.estado === 'ATENDIDO' ? 'green' : '#0369a1';
             let celdaAcciones = `
@@ -805,15 +1444,14 @@ window.calcularCostoDinamico = () => {
                 <button onclick="cancelarConsulta('${d.id}')" style="border:none; background:none; cursor:pointer; font-size:16px; margin-left:8px;" title="Cancelar y Reembolsar">❌</button>
             `;
 
-            if (d.estatus === 'Cancelado') {
+            if (cancelado) {
                 textoEstado = '⛔ CANCELADO';
                 colorEstado = '#dc3545';
                 celdaAcciones = `<span style="color:#dc3545; font-size:11px; font-weight:bold;">REEMBOLSADO</span>`;
             }
-            // --------------------------------------------------
 
             return `
-                <tr>
+                <tr style="${cancelado ? 'background-color:#fff5f5;' : ''}">
                     <td>${BadgeFolioTabla}</td>
                     <td>${d.fecha_cap || '-'}</td>
                     <td><b>${d.nombre}</b></td>
@@ -828,7 +1466,7 @@ window.calcularCostoDinamico = () => {
                     <td><span style="color:${colorEstado}; font-weight:bold;">
                         ${textoEstado}
                     </span></td>
-                    <td><b>$${d.costo}</b></td>
+                    <td><b style="${cancelado ? 'color:#dc2626; text-decoration:line-through;' : ''}">$${d.costo}</b></td>
                     <td class="no-print" style="text-align: center; vertical-align: middle;">
                         ${celdaAcciones}
                     </td>
@@ -886,41 +1524,87 @@ window.calcularCostoDinamico = () => {
         renderizarTabla();
     };
 
-    window.filtrarTabla = () => {
+    window.limpiarFiltrosTabla = () => {
+        document.getElementById('f-buscar').value = "";
+        document.getElementById('f-filtro-folio').value = "ALL";
+        document.getElementById('f-fecha-desde').value = "";
+        document.getElementById('f-fecha-hasta').value = "";
+        document.getElementById('f-folio-desde').value = "";
+        document.getElementById('f-folio-hasta').value = "";
+        window.filtrarTabla(true);
+    };
+
+    window.filtrarTabla = (resetPagina = false) => {
+        if (resetPagina) paginaActual = 1;
+
         const termino = document.getElementById('f-buscar').value.toLowerCase().trim();
+        const filtroFolio = document.getElementById('f-filtro-folio')?.value || 'ALL';
+        const fechaDesde = document.getElementById('f-fecha-desde')?.value || '';
+        const fechaHasta = document.getElementById('f-fecha-hasta')?.value || '';
+        const folioDesde = (document.getElementById('f-folio-desde')?.value || '').trim().toUpperCase();
+        const folioHasta = (document.getElementById('f-folio-hasta')?.value || '').trim().toUpperCase();
         
-        if (!termino) {
-            currentFilteredList = [...dataList];
-        } else {
-            currentFilteredList = dataList.filter(d => {
-                const folio = (d.folio_str || '').toLowerCase();
-                const fecha = (d.fecha_cap || '').toLowerCase();
-                const nombre = (d.nombre || '').toLowerCase();
-                const poblacion = (d.tipo_pob || '').toLowerCase();
-                const categoria = (d.consulta_estudios || '').toLowerCase();
-                const servicio = (d.servicio || '').toLowerCase();
-                const txtAtencion = Array.isArray(d.tipo_estudio) ? d.tipo_estudio.join(', ').toLowerCase() : (d.tipo_estudio || '').toLowerCase();
-                const estado = d.estado === 'PENDIENTE_ENFERMERIA' ? 'en espera' : 'atendido';
-                const genero = (d.genero || '').toLowerCase();
+        currentFilteredList = dataList.filter(d => {
+            const folioRaw = (d.folio_str || '').trim().toUpperCase();
+            const tieneFolio = folioRaw !== '';
 
-                return folio.includes(termino) || 
-                       fecha.includes(termino) || 
-                       nombre.includes(termino) || 
-                       poblacion.includes(termino) || 
-                       categoria.includes(termino) || 
-                       servicio.includes(termino) || 
-                       txtAtencion.includes(termino) ||
-                       estado.includes(termino) ||
-                       genero.includes(termino);
-            });
-        }
+            // 1. Selector de folio
+            let cumpleFolio = true;
+            if (filtroFolio === 'CON_FOLIO') {
+                cumpleFolio = tieneFolio;
+            } else if (filtroFolio === 'SIN_FOLIO') {
+                cumpleFolio = !tieneFolio;
+            } else if (filtroFolio.startsWith('EXACT:')) {
+                const folioBuscado = filtroFolio.replace('EXACT:', '');
+                cumpleFolio = folioRaw === folioBuscado;
+            }
+            if (!cumpleFolio) return false;
 
+            // 2. Rango de fechas (fecha_cap en formato YYYY-MM-DD)
+            const fechaReg = (d.fecha_cap || '').trim();
+            if (fechaDesde && (!fechaReg || fechaReg < fechaDesde)) return false;
+            if (fechaHasta && (!fechaReg || fechaReg > fechaHasta)) return false;
+
+            // 3. Rango de folios (folio inicial a folio final)
+            if (folioDesde || folioHasta) {
+                if (!tieneFolio) return false;
+                if (folioDesde && compararFolios(folioRaw, folioDesde) < 0) return false;
+                if (folioHasta && compararFolios(folioRaw, folioHasta) > 0) return false;
+            }
+
+            // 4. Buscador de texto
+            if (!termino) return true;
+
+            const folio = folioRaw.toLowerCase();
+            const fecha = fechaReg.toLowerCase();
+            const nombre = (d.nombre || '').toLowerCase();
+            const poblacion = (d.tipo_pob || '').toLowerCase();
+            const categoria = (d.consulta_estudios || '').toLowerCase();
+            const servicio = (d.servicio || '').toLowerCase();
+            const txtAtencion = Array.isArray(d.tipo_estudio) ? d.tipo_estudio.join(', ').toLowerCase() : (d.tipo_estudio || '').toLowerCase();
+            const estado = esRegistroCancelado(d) ? 'cancelado' : (d.estado === 'PENDIENTE_ENFERMERIA' ? 'en espera' : 'atendido');
+            const genero = (d.genero || '').toLowerCase();
+
+            return folio.includes(termino) || 
+                   fecha.includes(termino) || 
+                   nombre.includes(termino) || 
+                   poblacion.includes(termino) || 
+                   categoria.includes(termino) || 
+                   servicio.includes(termino) || 
+                   txtAtencion.includes(termino) ||
+                   estado.includes(termino) ||
+                   genero.includes(termino);
+        });
+
+        actualizarSumaConCosto(currentFilteredList);
+        actualizarResumenPoblacion(currentFilteredList);
         renderizarTabla();
     };
 
     onSnapshot(query(mainRef, orderBy("t", "desc")), (snap) => {
         dataList = snap.docs.map(d => ({id: d.id, ...d.data()}));
         indexarTrabajadoresExistentes(dataList);
+        actualizarOpcionesFolios(dataList);
         window.filtrarTabla(); 
     });
 
@@ -935,7 +1619,6 @@ window.calcularCostoDinamico = () => {
         document.getElementById('f-nom_trabajador').value = "";
         document.getElementById('f-area-titular').value = "";
         
-        // CORRECCIÓN: Limpieza segura del campo área beneficiario si existe
         const elAreaBeneficiario = document.getElementById('f-area-beneficiario');
         if (elAreaBeneficiario) elAreaBeneficiario.value = "";
 
@@ -947,9 +1630,7 @@ window.calcularCostoDinamico = () => {
         document.getElementById('btn-update').style.display = 'none';
         window.validarCostoPorPoblacion();
     
-        document.getElementById('f-buscar').value = "";
-        paginaActual = 1; 
-        window.filtrarTabla();
+        window.limpiarFiltrosTabla();
     };
 
     window.prepararEdicion = (id) => {
@@ -982,7 +1663,6 @@ window.calcularCostoDinamico = () => {
         document.getElementById('f-nom_trabajador').value = registro.nom_trabajador || "";
         document.getElementById('f-area-titular').value = registro.area_titular || "";
 
-        // CORRECCIÓN: Carga la información de vuelta al input al editar para evitar vacíos accidentales
         const elAreaBeneficiario = document.getElementById('f-area-beneficiario');
         if (elAreaBeneficiario) {
             elAreaBeneficiario.value = registro.area_beneficiario || "";
@@ -1009,6 +1689,7 @@ window.calcularCostoDinamico = () => {
 
         document.getElementById('btn-save').style.display = 'none';
         document.getElementById('btn-update').style.display = 'inline-block';
+        mostrarToast(`Editando el registro de ${registro.nombre || "beneficiario"}.`, "info", "Modo edición");
         
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -1023,14 +1704,14 @@ window.calcularCostoDinamico = () => {
         const genero = document.getElementById('f-genero').value;
 
         if(!nombre || !catPrincipal || tiposSeleccionados.length === 0 || !genero) {
-            return alert("⚠️ Datos obligatorios faltantes (Verifique haber seleccionado el Nombre, Género y al menos un Tipo de Atención)");
+            mostrarToast("Complete Nombre, Género, Categoría y al menos un Tipo de Atención.", "warning", "Campos faltantes");
+            return;
         }
 
         const folioCapturado = document.getElementById('f-folio-manual').value.trim().toUpperCase();
         const serviciosEnf = ["MEDICA", "OCULISTA", "DENTAL", "GLUCOSA", "CURACION", "CERTIFICADO MEDICO", "CERTIFICADO DE DISCAPACIDAD"];
         let estado = tiposSeleccionados.some(tipo => serviciosEnf.includes(tipo)) ? "PENDIENTE_ENFERMERIA" : "ATENDIDO";
 
-        // CORRECCIÓN: Operador ternario preventivo al actualizar
         const elAreaBeneficiario = document.getElementById('f-area-beneficiario');
         const areaBeneficiarioTxt = elAreaBeneficiario ? elAreaBeneficiario.value.toUpperCase() : "N/A";
 
@@ -1056,11 +1737,11 @@ window.calcularCostoDinamico = () => {
                 folio_str: folioCapturado 
             });
             
-            alert("✨ Registro actualizado correctamente");
+            mostrarToast("Los cambios del registro se actualizaron correctamente.", "warning", "Registro actualizado");
             window.limpiarForm();
         } catch (e) {
             console.error("Error al actualizar:", e);
-            alert("Error al intentar actualizar el registro: " + e.message);
+            mostrarToast(e.message || "No se pudo actualizar el registro.", "danger", "Error al actualizar");
         }
     };
 
@@ -1068,22 +1749,24 @@ window.calcularCostoDinamico = () => {
     window.evaluarVisibilidadFolio();
     window.validarCostoPorPoblacion();
 
-// Vinculamos la función a window para que funcione dentro de módulos de Firebase
     window.cancelarConsulta = async (idDoc) => {
-        const confirmacion = confirm("⚠️ ¿Estás seguro de que deseas cancelar esta consulta y reembolsar el dinero?\n\nEsta acción cambiará el costo a $0, actualizará el estado y bloqueará modificaciones.");
+        const confirmacion = await confirmarAccion({
+            titulo: "Cancelar consulta y reembolsar",
+            mensaje: "¿Está seguro de cancelar esta consulta? El costo pasará a $0 y el registro quedará marcado como cancelado.",
+            textoConfirmar: "Sí, cancelar"
+        });
         if (!confirmacion) return;
 
         try {
-            // CORREGIDO: Apunta a tu colección real 'area_medica_v2'
             const docRef = doc(db, "area_medica_v2", idDoc); 
             await updateDoc(docRef, {
                 estatus: "Cancelado",
-                costo: 0 // Forzamos el costo a cero para el reembolso
+                costo: 0
             });
-            alert("✅ Folio cancelado correctamente. El costo se ha actualizado a $0.");
+            mostrarToast("Consulta cancelada y costo actualizado a $0.", "danger", "Folio cancelado");
         } catch (error) {
             console.error("Error al cancelar la consulta:", error);
-            alert("Hubo un error al procesar la cancelación en la base de datos.");
+            mostrarToast("Hubo un error al procesar la cancelación en la base de datos.", "danger", "Error");
         }
     };
 </script>
