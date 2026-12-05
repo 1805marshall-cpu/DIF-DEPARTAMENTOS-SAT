@@ -6,107 +6,585 @@
     <title>SISTEMA CRISAT - Gestión Clínica Pro</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        :root { --primary: #0284c7; --accent: #0ea5e9; --bg: #f1f5f9; --text: #334155; --border: #cbd5e1; --crisat: #0891b2; --danger: #dc2626; --success: #16a34a; --warning: #ca8a04; }
-        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); padding: 20px; color: var(--text); }
-        .form-container, .table-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 1300px; margin: 0 auto 30px auto; }
-        .header-crisat { text-align: center; margin-bottom: 30px; border-bottom: 3px solid var(--crisat); padding-bottom: 10px; }
-        fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 25px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-        legend { font-weight: 800; color: var(--crisat); padding: 0 12px; font-size: 0.85rem; text-transform: uppercase; }
-        .field { display: flex; flex-direction: column; gap: 5px; }
-        .field input, .field select, .field textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; }
-        .field label { font-size: 0.8rem; font-weight: 700; margin-bottom: 2px; }
+        :root {
+            --primary: #0284c7;
+            --accent: #0ea5e9;
+            --bg: #f1f5f9;
+            --text: #334155;
+            --border: #cbd5e1;
+            --crisat: #0891b2;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --warning: #ca8a04;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            padding: 20px;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .form-container, .table-container {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            max-width: 1320px;
+            margin: 0 auto 25px auto;
+            width: 100%;
+        }
+
+        .header-crisat {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 3px solid var(--crisat);
+            padding-bottom: 12px;
+        }
+
+        .header-crisat h2 {
+            margin: 0;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+
+        fieldset {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            align-items: start;
+        }
+
+        legend {
+            font-weight: 800;
+            color: var(--crisat);
+            padding: 0 12px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: #fff;
+        }
+
+        .field input[readonly] {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .field label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
         .full-width { grid-column: span 4; }
         .span-2 { grid-column: span 2; }
-        .services-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; grid-column: span 4; }
-        .checkbox-item { display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 8px; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 0.8rem; }
-        .btn-save { background: var(--crisat); color: white; border: none; padding: 16px; border-radius: 8px; font-weight: 800; cursor: pointer; width: 100%; text-transform: uppercase; display: flex; justify-content: center; gap: 10px; font-size: 1rem; transition: 0.3s; }
-        .btn-save:hover { background: #0e7490; transform: translateY(-2px); }
-        
-        /* --- ESTILOS RESPONSIVE PARA LA TABLA --- */
-        .table-responsive { 
-            width: 100%; 
-            overflow-x: auto; 
-            -webkit-overflow-scrolling: touch; 
-            margin-bottom: 1rem; 
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 10px;
+            grid-column: span 4;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .btn-save {
+            background: var(--crisat);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .btn-save:hover {
+            background: #0e7490;
+            transform: translateY(-1px);
+        }
+
+        /* --- TABLA RESPONSIVE --- */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 1rem;
             border-radius: 8px;
             border: 1px solid #e2e8f0;
         }
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            font-size: 0.85rem; 
-            table-layout: auto; 
-            min-width: 980px; 
+
+        #tablaGeneral {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+            min-width: 1020px;
         }
-        th { 
-            background-color: var(--crisat); 
-            color: white; 
-            padding: 12px 10px; 
-            text-align: left; 
+
+        #tablaGeneral th {
+            background-color: var(--crisat);
+            color: white;
+            padding: 11px 10px;
+            text-align: left;
             white-space: nowrap;
         }
-        td { 
-            padding: 12px 10px; 
-            border-bottom: 1px solid #e2e8f0; 
-            vertical-align: top; 
+
+        #tablaGeneral td {
+            padding: 11px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
             overflow-wrap: break-word;
         }
 
-        .badge { padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.7rem; display: inline-block; margin-top: 5px; }
+        .badge {
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
         .asistencia-ok { background: #dcfce7; color: #166534; }
         .alerta-roja { background: #fee2e2; color: #991b1b; }
-        .btn-action { border: none; padding: 6px 8px; margin: 2px 1px; border-radius: 6px; cursor: pointer; transition: 0.2s; font-size: 0.75rem; }
-        .btn-edit { background: #fef3c7; color: #92400e; }
-        .btn-delete { background: #fee2e2; color: #991b1b; }
-        .btn-alert { background: #dc2626; color: white; font-weight: bold; animation: pulse 1.5s infinite; }
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
-        input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
-        .pill { padding: 2px 8px; border-radius: 12px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; display: inline-block; margin: 4px 0; }
+
+        .btn-action {
+            border: none;
+            padding: 5px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.75rem;
+        }
+
+        .btn-alert {
+            background: #dc2626;
+            color: white;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+            width: 100%;
+            margin-bottom: 4px;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.55; }
+            100% { opacity: 1; }
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pill {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: inline-block;
+            margin: 3px 0;
+        }
+
         .pill-hoy { background: #0284c7; color: white; }
         .pill-proxima { background: #eab308; color: white; }
         .pill-tiempo { background: #22c55e; color: white; }
+
         .cita-hoy-destacada { background-color: #e0f2fe !important; border-left: 5px solid #0284c7 !important; }
         .cita-proxima { background-color: #fefce8 !important; border-left: 5px solid #eab308 !important; }
         .alerta-4faltas { background-color: #fef2f2 !important; border-left: 5px solid #dc2626 !important; }
-        .dias-box { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; }
-        .dias-box label { display: flex; align-items: center; gap: 4px; font-weight: normal; cursor: pointer; }
-        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); justify-content: center; align-items: center; }
-        .modal-content { background-color: white; padding: 25px; border-radius: 16px; width: 90%; max-width: 520px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); animation: modalIn 0.25s ease-out; }
-        @keyframes modalIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        .modal-header { display: flex; align-items: center; gap: 12px; font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; }
-        .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-        .modal-btn-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-        .btn-modal { padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; transition: 0.2s; }
-        .btn-modal:hover { filter: brightness(0.95); }
-        #toastContainer { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
-        .toast { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 10px; color: white; font-weight: 600; font-size: 0.9rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2); animation: toastIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); min-width: 280px; }
-        @keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        .dias-box {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        .dias-box label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 24px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+            animation: modalIn 0.2s ease-out;
+        }
+
+        @keyframes modalIn {
+            from { transform: translateY(-16px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .modal-btn-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-modal {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .btn-modal:hover { filter: brightness(0.96); }
+
+        /* --- TOASTS SIEMPRE VISIBLES --- */
+        #toastContainer {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+            animation: toastIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-width: 290px;
+            max-width: 420px;
+        }
+
+        @keyframes toastIn {
+            from { transform: translateX(110%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
         .toast-success { background: #10b981; }
         .toast-danger { background: #ef4444; }
-        .toast-warning { background: #f59e0b; }
-        .toast-info { background: #3b82f6; }
-        .table-tools { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0; }
-        .search-box { flex-grow: 1; max-width: 450px; position: relative; }
-        .search-box input { width: 100%; padding: 10px 12px 10px 38px; border: 1px solid var(--border); border-radius: 8px; box-sizing: border-box; font-size: 0.9rem; outline: none; }
-        .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #64748b; }
-        .pagination-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px; }
-        .btn-print { background: #0284c7; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .toast-warning { background: #f59e0b; color: #1e293b; }
+        .toast-info { background: #0284c7; }
+
+        .table-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-box {
+            flex-grow: 1;
+            max-width: 380px;
+            position: relative;
+            min-width: 210px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 12px 10px 36px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pagination-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-page {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .btn-page:hover:not(:disabled) {
+            background: #e0f2fe;
+            border-color: var(--crisat);
+            color: var(--crisat);
+        }
+
+        .btn-page.active {
+            background: var(--crisat);
+            border-color: var(--crisat);
+            color: white;
+        }
+
+        .btn-page:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-print {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .btn-print:hover { background: #0369a1; }
-        .user-session-bar { max-width: 1300px; margin: 0 auto 15px auto; display: flex; justify-content: space-between; align-items: center; background: white; padding: 12px 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); gap: 15px; }
-        .user-session-bar-info { display: flex; align-items: center; gap: 10px; }
-        .badge-sesion { background: #e0f2fe; color: #0284c7; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+
+        .btn-clear-date {
+            background: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-clear-date:hover {
+            background: #cbd5e1;
+        }
+
+        .user-session-bar {
+            max-width: 1320px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .user-session-bar-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-sesion {
+            background: #e0f2fe;
+            color: #0284c7;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         .lbl-modulo { color: #64748b; font-weight: 600; }
-        .btn-cerrar-sesion { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.8rem; transition: 0.2s; white-space: nowrap; }
+
+        .btn-cerrar-sesion {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
         .btn-cerrar-sesion:hover { background: #fca5a5; }
-        .fields-row { display: flex; gap: 10px; align-items: flex-start; width: 100%; }
-        .field-sm { flex: 0 0 210px; }
-        .field-main { flex: 1 1 auto; min-width: 0; }
-        .checkbox-group-inline { display: flex; gap: 10px; align-items: center; flex-wrap: nowrap; }
-        .checkbox-group-inline .checkbox-item { padding: 6px 15px; font-size: 0.75rem; gap: 4px; white-space: nowrap; }
-        .checkbox-group-inline .checkbox-item:has(input:checked) { background-color: #e0f2fe; border-color: var(--crisat); color: #0369a1; font-weight: 700; }
+
+        .fields-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            align-items: start;
+        }
+
+        .checkbox-group-inline {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-group-inline .checkbox-item {
+            padding: 6px 10px;
+            font-size: 0.76rem;
+            gap: 5px;
+        }
+
+        .checkbox-group-inline .checkbox-item:has(input:checked) {
+            background-color: #e0f2fe;
+            border-color: var(--crisat);
+            color: #0369a1;
+            font-weight: 700;
+        }
+
+        .ubicacion-container {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 960px) {
+            fieldset { grid-template-columns: repeat(2, 1fr); }
+            .fields-row { grid-template-columns: repeat(2, 1fr); }
+            .full-width { grid-column: span 2; }
+            .services-container { grid-column: span 2; }
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 10px; }
+            .form-container, .table-container { padding: 15px; border-radius: 12px; }
+            fieldset { grid-template-columns: 1fr; padding: 14px; }
+            .fields-row { grid-template-columns: 1fr; }
+            .full-width, .span-2, .services-container { grid-column: span 1; }
+            .ubicacion-container { flex-direction: column; align-items: stretch; gap: 10px; }
+            #toastContainer { left: 12px; right: 12px; bottom: 14px; }
+            .toast { min-width: auto; max-width: none; }
+        }
     </style>
 </head>
 <body>
+
+<div id="toastContainer"></div>
 
 <div class="user-session-bar no-print">
     <div class="user-session-bar-info">
@@ -115,27 +593,25 @@
         </span>
         <small class="lbl-modulo">(Módulo CRISAT)</small>
     </div>
-    <button onclick="window.cerrarSesion()" class="btn-cerrar-sesion">
+    <button type="button" onclick="window.cerrarSesion()" class="btn-cerrar-sesion">
         <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
     </button>
 </div>
 
 <div class="form-container no-print">
-    <div id="toastContainer"></div>
-
     <div class="header-crisat">
         <h2>SISTEMA CRISAT - REHABILITACIÓN</h2>
         <small>Módulo de Control Clínico y Citas Recurrentes</small>
     </div>
     
-    <div class="no-print" style="display: flex; gap: 10px; margin-bottom: 20px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
-        <button onclick="window.cambiarVista('citas')" id="btnNavCitas" style="background: var(--crisat); color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+    <div class="no-print" style="display: flex; gap: 10px; margin-bottom: 20px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; flex-wrap: wrap;">
+        <button type="button" onclick="window.cambiarVista('citas')" id="btnNavCitas" style="background: var(--crisat); color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
             <i class="fas fa-calendar-alt"></i> Citas y Registro
         </button>
-        <button onclick="window.cambiarVista('municipal')" id="btnNavMunicipal" style="background: white; color: var(--text); border: 1px solid #cbd5e1; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+        <button type="button" onclick="window.cambiarVista('municipal')" id="btnNavMunicipal" style="background: white; color: var(--text); border: 1px solid #cbd5e1; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
             <i class="fas fa-city"></i> Reporte DIF Municipal
         </button>
-        <button onclick="window.cambiarVista('estatal')" id="btnNavEstatal" style="background: white; color: var(--text); border: 1px solid #cbd5e1; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+        <button type="button" onclick="window.cambiarVista('estatal')" id="btnNavEstatal" style="background: white; color: var(--text); border: 1px solid #cbd5e1; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
             <i class="fas fa-landmark"></i> Reporte DIF Estatal
         </button>
     </div>
@@ -176,7 +652,8 @@
                     </select>
                 </div>
                 <div class="field"><label>Cuota ($) *</label><input type="number" id="cuota" placeholder="0.00" step="0.01" required></div>
-                <div class="field"><label>Terapeuta</label>
+                <div class="field">
+                    <label>Terapeuta</label>
                     <select id="nombre_terapeuta">
                         <option value="">-- SELECCIONE --</option>
                         <option value="Nelly">Nelly</option>
@@ -219,24 +696,25 @@
                 <legend><i class="fas fa-user-injured"></i> Datos Personales</legend>
                 <div class="field span-2"><label>CURP</label><input type="text" id="curp" style="text-transform:uppercase;"></div>
                 <div class="field span-2"><label>Nombre del Paciente *</label><input type="text" id="nombre" required></div>
+
                 <div class="field"><label>Sexo</label><select id="sexo"><option value="H">Hombre</option><option value="M">Mujer</option></select></div>
                 <div class="field"><label>F. Nacimiento</label><input type="date" id="fecha_nacimiento" onchange="window.calcularEdad()"></div>
-                
+                <div class="field"><label>Edad</label><input type="text" id="edad" readonly></div>
+                <div class="field"><label>Teléfono</label><input type="tel" id="telefono"></div>
+
                 <div class="field"><label>Lugar de Nacimiento</label><input type="text" id="lugar_nacimiento" style="text-transform:uppercase;"></div>
                 <div class="field"><label>Escolaridad</label><input type="text" id="escolaridad" style="text-transform:uppercase;"></div>
                 <div class="field"><label>Ocupación</label><input type="text" id="ocupacion" style="text-transform:uppercase;"></div>
-                
-                <div class="field"><label>Edad</label><input type="text" id="edad" readonly></div>
                 <div class="field"><label>Municipio</label><input type="text" id="municipio" value="SAN ANDRÉS TUXTLA"></div>
                 
                 <div class="field span-2">
                     <label>Ubicación</label>
-                    <div class="ubicacion-container" style="display: flex; gap: 20px; align-items: center;">
-                        <div style="display: flex; gap: 15px;">
-                            <label style="display: flex; align-items: center; gap: 6px;">
+                    <div class="ubicacion-container">
+                        <div style="display: flex; gap: 14px; flex-shrink: 0;">
+                            <label style="display: flex; align-items: center; gap: 5px; margin: 0; cursor: pointer;">
                                 <input type="radio" name="tipo_ubicacion" value="COLONIA" checked> Colonia
                             </label>
-                            <label style="display: flex; align-items: center; gap: 6px;">
+                            <label style="display: flex; align-items: center; gap: 5px; margin: 0; cursor: pointer;">
                                 <input type="radio" name="tipo_ubicacion" value="LOCALIDAD"> Localidad
                             </label>
                         </div>
@@ -245,7 +723,6 @@
                 </div>
                 
                 <div class="field span-2"><label>Dirección</label><input type="text" id="direccion"></div>
-                <div class="field span-2"><label>Teléfono</label><input type="tel" id="telefono"></div>
             </fieldset>
 
             <fieldset>
@@ -253,7 +730,7 @@
                 <div class="field full-width"><label for="diagnostico">Diagnóstico Médico</label><textarea id="diagnostico" rows="2"></textarea></div>
 
                 <div class="fields-row full-width">
-                    <div class="field field-sm">
+                    <div class="field">
                         <label for="discapacidad">¿Discapacidad?</label>
                         <select id="discapacidad">
                             <option value="no">No</option>
@@ -261,7 +738,7 @@
                         </select>
                     </div>
 
-                    <div class="field field-main">
+                    <div class="field" style="grid-column: span 2;">
                         <label>Tipo Limitación</label>
                         <div class="checkbox-group-inline">
                             <label class="checkbox-item"><input type="checkbox" name="tipo_discapacidad" value="MOTORA"> Motora</label>
@@ -271,21 +748,22 @@
                         </div>
                     </div>
 
-                    <div class="field field-sm">
-                        <label for="grado">Grado</label>
-                        <select id="grado">
-                            <option value="LEVE">Leve</option>
-                            <option value="MODERADO">Moderado</option>
-                            <option value="SEVERO">Severo</option>
-                        </select>
-                    </div>
-
-                    <div class="field field-sm">
-                        <label for="duracion">Duración</label>
-                        <select id="duracion">
-                            <option value="TEMPORAL">Temporal</option>
-                            <option value="PERMANENTE">Permanente</option>
-                        </select>
+                    <div class="field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="field">
+                            <label for="grado">Grado</label>
+                            <select id="grado">
+                                <option value="LEVE">Leve</option>
+                                <option value="MODERADO">Moderado</option>
+                                <option value="SEVERO">Severo</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="duracion">Duración</label>
+                            <select id="duracion">
+                                <option value="TEMPORAL">Temporal</option>
+                                <option value="PERMANENTE">Permanente</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
             </fieldset>
@@ -313,34 +791,35 @@
                 <button type="submit" class="btn-save" id="btnGuardar" style="flex: 2; min-width: 200px;">
                     <i class="fas fa-save"></i> Guardar y Sincronizar
                 </button>
-                <button type="button" onclick="window.limpiarFormulario()" style="flex: 1; min-width: 150px; background: #64748b; color: white; border: none; padding: 16px; border-radius: 8px; font-weight: 800; cursor: pointer; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <button type="button" onclick="window.limpiarFormulario()" style="flex: 1; min-width: 150px; background: #64748b; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 800; cursor: pointer; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px;">
                     <i class="fas fa-eraser"></i> Limpiar / Nuevo
                 </button>
             </div>
         </form>
 
         <!-- Tabla de Registros -->
-        <div class="table-container" style="margin-top: 30px;">
+        <div class="table-container" style="margin-top: 28px; padding: 20px;">
             <div class="table-tools no-print">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="inputBuscar" placeholder="Buscar por nombre, expediente, CURP, terapeuta..." oninput="window.filtrarYRenderizar()">
+                    <input type="text" id="inputBuscar" placeholder="Buscar por nombre, expediente, CURP, terapeuta, limitación..." oninput="window.reiniciarYFiltrar()">
                 </div>
                 
-                <div class="table-tools-select" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div class="table-tools-select" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 6px;">
                         <label style="font-weight: 600; font-size: 0.85rem;" for="filtroFecha">Fecha:</label>
-                        <input type="date" id="filtroFecha" onchange="window.filtrarYRenderizar()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-weight: bold; font-family: inherit;">
+                        <input type="date" id="filtroFecha" onchange="window.reiniciarYFiltrar()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-weight: bold; font-family: inherit;">
+                        <button type="button" class="btn-clear-date" onclick="window.limpiarFiltroFecha()" title="Mostrar todas las fechas">Ver todas</button>
                     </div>
 
                     <div style="display: flex; align-items: center; gap: 6px;">
                         <label style="font-weight: 600; font-size: 0.85rem;" for="filtroHoraInicio">Desde:</label>
-                        <input type="time" id="filtroHoraInicio" value="08:00" onchange="window.filtrarYRenderizar()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-weight: bold; font-family: inherit;">
+                        <input type="time" id="filtroHoraInicio" value="08:00" onchange="window.reiniciarYFiltrar()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-weight: bold; font-family: inherit;">
                     </div>
 
                     <div style="display: flex; align-items: center; gap: 6px;">
                         <label style="font-weight: 600; font-size: 0.85rem;" for="filtroHoraFin">Hasta:</label>
-                        <input type="time" id="filtroHoraFin" value="16:00" onchange="window.filtrarYRenderizar()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-weight: bold; font-family: inherit;">
+                        <input type="time" id="filtroHoraFin" value="16:00" onchange="window.reiniciarYFiltrar()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-weight: bold; font-family: inherit;">
                     </div>
                 </div>
 
@@ -353,23 +832,33 @@
                 <table id="tablaGeneral">
                     <thead>
                         <tr>
-                            <th style="width: 100px;">Cita</th>
-                            <th style="width: 110px;">Expediente</th>
+                            <th style="width: 105px;">Cita</th>
+                            <th style="width: 115px;">Expediente</th>
                             <th style="min-width: 220px;">Paciente / Diagnóstico</th>
-                            <th style="min-width: 150px;">Dirección / Ubicación</th>
+                            <th style="min-width: 155px;">Dirección / Ubicación</th>
                             <th style="width: 110px;">Terapeuta</th>
-                            <th style="width: 180px;">Valoración Discapacidad</th>
-                            <th style="min-width: 175px;">Terapias</th>
+                            <th style="width: 190px;">Valoración Discapacidad</th>
+                            <th style="min-width: 165px;">Terapias</th>
                             <th style="width: 110px;">Cuota / Est.</th>
-                            <th style="width: 130px;" class="no-print">Acciones</th>
+                            <th style="width: 135px;" class="no-print">Acciones</th>
                         </tr>
                     </thead>
-                    <tbody id="cuerpoTabla"></tbody>
+                    <tbody id="cuerpoTabla">
+                        <tr><td colspan="9" style="text-align:center; padding: 25px; color:#64748b;">Cargando registros...</td></tr>
+                    </tbody>
                 </table>
             </div>
 
             <div class="pagination-container no-print">
-                <div id="txtInfoPaginacion" style="font-size: 0.85rem; color: #64748b; font-weight: 600;">Mostrando 0 de 0 registros</div>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <div id="txtInfoPaginacion" style="font-size: 0.85rem; color: #64748b; font-weight: 600;">Mostrando 0 de 0 registros</div>
+                    <select id="selectFilasPorPagina" onchange="window.cambiarFilasPorPagina(this.value)" style="padding: 5px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.8rem; font-weight: 600;">
+                        <option value="10"selected>10 / pág</option>
+                        <option value="20">20 / pág</option>
+                        <option value="50">50 / pág</option>
+                        <option value="100">100 / pág</option>
+                    </select>
+                </div>
                 <div class="pagination-btns" id="contenedorPaginas"></div>
             </div>
         </div>
@@ -398,7 +887,7 @@
                     <input type="month" id="mesMunicipal" onchange="window.generarReporteMunicipal()" style="padding: 7px; border-radius: 6px; border: 1px solid #cbd5e1;">
                 </div>
                 
-                <div id="filtroContenedorRango" style="display: none; gap: 10px;">
+                <div id="filtroContenedorRango" style="display: none; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
                     <div>
                         <label style="font-size: 0.85rem; font-weight: bold; display: block; margin-bottom: 4px;">Desde:</label>
                         <input type="date" id="fechaInicioMunicipal" onchange="window.generarReporteMunicipal()" style="padding: 7px; border-radius: 6px; border: 1px solid #cbd5e1;">
@@ -415,10 +904,10 @@
                 </div>
 
                 <div>
-                    <button onclick="window.generarReporteMunicipal()" style="background: #0284c7; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;"><i class="fas fa-sync"></i> Actualizar</button>
+                    <button type="button" onclick="window.generarReporteMunicipal()" style="background: #0284c7; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;"><i class="fas fa-sync"></i> Actualizar</button>
                 </div>
                 <div>
-                    <button onclick="window.imprimirReporteMunicipal()" style="background: #0f172a; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 6px;">
+                    <button type="button" onclick="window.imprimirReporteMunicipal()" style="background: #0f172a; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 6px;">
                         <i class="fas fa-print"></i> Imprimir Documento
                     </button>
                 </div>
@@ -435,23 +924,19 @@
             <p style="color: #64748b; margin-bottom: 20px; font-size: 13px;">Concentrado oficial con tipología de discapacidades e indicadores estatales.</p>
             
             <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                <div style="display: flex; gap: 4px; align-items: center;">
+                <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
                     <label style="font-size: 11px; font-weight: bold; color: #334155;">SISP-15 (Diario):</label>
                     <input type="date" id="fechaDiariaCrisver" style="padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 11px;" />
                     <button type="button" onclick="generarReporteDiarioCrisver()" style="background: #0284c7; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">📊 Ver Diario</button>
                 </div>
 
-                <div style="border-left: 1px solid #cbd5e1; height: 25px;"></div>
-
-                <div style="display: flex; gap: 4px; align-items: center;">
+                <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
                     <label style="font-size: 11px; font-weight: bold; color: #334155;">SISP-1 (Mensual):</label>
                     <input type="month" id="mesEstatal" style="padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 11px;" />
                     <button type="button" onclick="generarReporteEstatal()" style="background: #0d9488; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">📊 Ver Mensual</button>
                 </div>
 
-                <div style="border-left: 1px solid #cbd5e1; height: 25px;"></div>
-
-                <div style="display: flex; gap: 4px; align-items: center;">
+                <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
                     <label style="font-size: 11px; font-weight: bold; color: #334155;">SISP-19 (Altas):</label>
                     <input type="month" id="mesAltasCrisver" style="padding: 5px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 11px;" />
                     <button type="button" onclick="generarReporteAltasCrisver()" style="background: #7c3aed; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">📊 Ver Altas</button>
@@ -473,8 +958,8 @@
         </div>
         <div id="modalConfirmMensaje" style="font-size:0.95rem; line-height: 1.5; color: var(--text);"></div>
         <div class="modal-btn-row">
-            <button class="btn-modal" style="background:#e2e8f0; color:#334155;" id="btnConfirmCancelar">Cancelar</button>
-            <button class="btn-modal" style="background:var(--crisat); color:white;" id="btnConfirmAceptar">Aceptar</button>
+            <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155;" id="btnConfirmCancelar">Cancelar</button>
+            <button type="button" class="btn-modal" style="background:var(--crisat); color:white;" id="btnConfirmAceptar">Aceptar</button>
         </div>
     </div>
 </div>
@@ -505,8 +990,8 @@
         </div>
 
         <div class="modal-btn-row" style="margin-top: 20px;">
-            <button class="btn-modal" style="background:#e2e8f0; color:#334155;" id="btnReprogNo">No Agendar</button>
-            <button class="btn-modal" style="background:var(--crisat); color:white;" id="btnReprogSi">
+            <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155;" id="btnReprogNo">No Agendar</button>
+            <button type="button" class="btn-modal" style="background:var(--crisat); color:white;" id="btnReprogSi">
                 <i class="fas fa-check-circle"></i> Agendar Próxima Cita
             </button>
         </div>
@@ -518,16 +1003,16 @@
         <h3 style="color: var(--danger); margin-bottom: 10px;"><i class="fas fa-exclamation-triangle"></i> Alerta: 4 Faltas Consecutivas</h3>
         <p>El paciente <b id="nombreModal"></b> acumula 4 o más faltas seguidas sin asistencias intermedias.</p>
         <div class="modal-actions" style="display: flex; flex-direction: column; gap: 8px; margin-top: 15px;">
-            <button class="btn-modal" style="background:#fef3c7; color:#92400e; width:100%; text-align:left;" onclick="window.resolverFaltas('JUSTIFICAR')">
+            <button type="button" class="btn-modal" style="background:#fef3c7; color:#92400e; width:100%; justify-content:flex-start;" onclick="window.resolverFaltas('JUSTIFICAR')">
                 <i class="fas fa-file-signature"></i> 📝 Justificar Faltas y Mantener Activo
             </button>
-            <button class="btn-modal" style="background:#dcfce7; color:#166534; width:100%; text-align:left;" onclick="window.resolverFaltas('REINGRESAR')">
+            <button type="button" class="btn-modal" style="background:#dcfce7; color:#166534; width:100%; justify-content:flex-start;" onclick="window.resolverFaltas('REINGRESAR')">
                 <i class="fas fa-redo"></i> 🔄 Reingresar Paciente (Reiniciar Conteo)
             </button>
-            <button class="btn-modal" style="background:#fee2e2; color:#991b1b; width:100%; text-align:left;" onclick="window.resolverFaltas('DAR_BAJA')">
+            <button type="button" class="btn-modal" style="background:#fee2e2; color:#991b1b; width:100%; justify-content:flex-start;" onclick="window.resolverFaltas('DAR_BAJA')">
                 <i class="fas fa-user-slash"></i> 🔴 Dar de Baja por Inasistencia
             </button>
-            <button class="btn-modal" style="background:#e2e8f0; color:#334155; width:100%; margin-top: 5px;" onclick="window.cerrarModal()">
+            <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155; width:100%; margin-top: 5px;" onclick="window.cerrarModal()">
                 Cancelar
             </button>
         </div>
@@ -546,12 +1031,12 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
     const db = getFirestore(app);
 
     let cacheRegistros = [];
+    let faltasPorExpediente = {};
     let expedienteSeleccionadoModal = null;
     let paginaActual = 1;
-    let filasPorPagina = 10;
+    let filasPorPagina = 20;
     let guardando = false;
 
-    // Plantilla base de #modalReprogramar para restaurarla si fue sobrescrita
     const PLANTILLA_MODAL_REPROGRAMAR = `
         <div class="modal-content">
             <div class="modal-header" style="color: var(--crisat);">
@@ -578,8 +1063,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             </div>
 
             <div class="modal-btn-row" style="margin-top: 20px;">
-                <button class="btn-modal" style="background:#e2e8f0; color:#334155;" id="btnReprogNo">No Agendar</button>
-                <button class="btn-modal" style="background:var(--crisat); color:white;" id="btnReprogSi">
+                <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155;" id="btnReprogNo">No Agendar</button>
+                <button type="button" class="btn-modal" style="background:var(--crisat); color:white;" id="btnReprogSi">
                     <i class="fas fa-check-circle"></i> Agendar Próxima Cita
                 </button>
             </div>
@@ -607,6 +1092,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             if (lbl) lbl.innerText = (usuarioActual || 'USUARIO').toUpperCase();
         });
     }
+
     window.cerrarSesion = () => {
         sessionStorage.clear();
         localStorage.removeItem('activeUser');
@@ -626,15 +1112,15 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         if (tipo === 'danger') icono = 'fa-exclamation-circle';
         if (tipo === 'warning') icono = 'fa-exclamation-triangle';
 
-        toast.innerHTML = `<i class="fas ${icono}"></i> <span>${mensaje}</span>`;
+        toast.innerHTML = `<i class="fas ${icono}" style="font-size:1.1rem;"></i> <span>${mensaje}</span>`;
         container.appendChild(toast);
 
         setTimeout(() => {
             toast.style.opacity = '0';
-            toast.style.transform = 'translateX(100%)';
-            toast.style.transition = '0.3s forwards';
-            setTimeout(() => toast.remove(), 300);
-        }, 3500);
+            toast.style.transform = 'translateX(110%)';
+            toast.style.transition = '0.3s ease forwards';
+            setTimeout(() => toast.remove(), 320);
+        }, 3800);
     };
 
     window.mostrarConfirmacion = (titulo, mensaje) => {
@@ -692,11 +1178,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 if (!encontrada) selectTerapeuta.value = "";
             }
 
-            const selectEstatus = document.getElementById('reprog_estatus');
-            if (selectEstatus) {
-                selectEstatus.value = estatusActual.toUpperCase();
-            }
-
             modal.style.display = 'flex';
 
             const btnSi = document.getElementById('btnReprogSi');
@@ -715,14 +1196,12 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             const onSi = () => {
                 const nuevaFecha = document.getElementById('reprog_fecha')?.value || '';
                 const nuevoTerapeuta = document.getElementById('reprog_terapeuta')?.value || '';
-                const nuevoEstatus = selectEstatus ? selectEstatus.value : 'EN TRATAMIENTO';
-
                 limpiar();
                 resolve({ 
                     agendar: true, 
                     fecha: nuevaFecha, 
                     terapeuta: nuevoTerapeuta, 
-                    estatus_expediente: nuevoEstatus
+                    estatus_expediente: estatusActual
                 });
             };
 
@@ -761,7 +1240,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         const semanas = Math.floor(dias / 7);
         const diasRestantes = dias % 7;
 
-        let edadStr = `${años} años, ${meses} meses, ${semanas} semanas y ${diasRestantes} días`;
+        const edadStr = `${años} años, ${meses} meses, ${semanas} semanas y ${diasRestantes} días`;
         const elEdad = document.getElementById("edad");
         if (elEdad) elEdad.value = edadStr;
     };
@@ -779,7 +1258,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             'editId', 'nombre', 'curp', 'expediente', 'fecha_cita', 'hora_cita', 
             'cuota', 'diagnostico', 'telefono', 'direccion', 'col_loc', 
             'fecha_nacimiento', 'lugar_nacimiento', 'escolaridad', 'ocupacion', 
-            'edad', 'motivo_justificacion', 'masiva_fechas'
+            'edad', 'motivo_justificacion'
         ];
         camposAVaciar.forEach(id => {
             const el = document.getElementById(id);
@@ -910,8 +1389,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
         document.querySelectorAll('input[name="tipo_discapacidad"]').forEach(cb => cb.checked = false);
         if (r.tipo_discapacidad) {
-            const tiposGuardados = r.tipo_discapacidad.split(',').map(s => s.trim());
-            tiposGuardados.forEach(val => {
+            r.tipo_discapacidad.split(',').map(s => s.trim()).forEach(val => {
                 const cb = document.querySelector(`input[name="tipo_discapacidad"][value="${CSS.escape(val)}"]`);
                 if (cb) cb.checked = true;
             });
@@ -919,8 +1397,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
         document.querySelectorAll('.check-serv').forEach(cb => cb.checked = false);
         if (r.servicio) {
-            const servicios = r.servicio.split(',').map(s => s.trim());
-            servicios.forEach(val => {
+            r.servicio.split(',').map(s => s.trim()).forEach(val => {
                 const cb = document.querySelector(`.check-serv[value="${CSS.escape(val)}"]`);
                 if (cb) cb.checked = true;
             });
@@ -938,6 +1415,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         if (radio) radio.checked = true;
 
         window.toggleCamposEspeciales();
+        window.mostrarToast("Registro cargado para edición.", "info");
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -955,7 +1433,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             let diaActualSemana = fecha.getDay();
             let diaNormalizado = diaActualSemana === 0 ? 7 : diaActualSemana;
 
-            let diasNumeros = diasSeleccionados.map(Number).sort((a,b) => a - b);
+            let diasNumeros = diasSeleccionados.map(Number).sort((a, b) => a - b);
             let diasASumar = 0;
 
             let siguienteDia = diasNumeros.find(d => d > diaNormalizado);
@@ -967,12 +1445,13 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             fecha.setDate(fecha.getDate() + diasASumar);
         }
 
-        let yyyy = fecha.getFullYear();
-        let mm = String(fecha.getMonth() + 1).padStart(2, '0');
-        let dd = String(fecha.getDate()).padStart(2, '0');
+        const yyyy = fecha.getFullYear();
+        const mm = String(fecha.getMonth() + 1).padStart(2, '0');
+        const dd = String(fecha.getDate()).padStart(2, '0');
         return `${yyyy}-${mm}-${dd}`;
     }
 
+    window.procesarFormulario = procesarFormulario;
     async function procesarFormulario(e) {
         if (e && e.preventDefault) e.preventDefault();
         
@@ -1022,11 +1501,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
             const idActual = document.getElementById('editId')?.value || '';
             const fechaCitaIndividual = document.getElementById('fecha_cita')?.value || '';
-
-            const elMasiva = document.getElementById('masiva_fechas');
-            const textoFechas = elMasiva && elMasiva.value ? elMasiva.value.trim() : "";
-            const listaFechas = textoFechas ? textoFechas.split('\n').filter(f => f.trim() !== "") : [fechaCitaIndividual];
-
             let datos = obtenerDatosFormulario();
 
             if (datos.servicio === "" && datos.estatus_expediente === "EN TRATAMIENTO") {
@@ -1043,15 +1517,10 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
             if (idActual) {
                 await updateDoc(doc(db, "registros_generales", idActual), { ...datos, fecha_ISO: fechaCitaIndividual });
-                window.mostrarToast("Registro actualizado correctamente.", "success");
+                window.mostrarToast("✨ Registro actualizado correctamente.", "success");
             } else {
-                const batch = writeBatch(db);
-                listaFechas.forEach(f => {
-                    const docRef = doc(collection(db, "registros_generales"));
-                    batch.set(docRef, { ...datos, fecha_ISO: f.trim() });
-                });
-                await batch.commit();
-                window.mostrarToast(`¡Éxito! Se registraron ${listaFechas.length} cita(s).`, "success");
+                await addDoc(collection(db, "registros_generales"), { ...datos, fecha_ISO: fechaCitaIndividual });
+                window.mostrarToast("🎉 ¡Éxito! Registro guardado y sincronizado.", "success");
             }
 
             if (datos.estatus === "ASISTIÓ" || datos.estatus === "FALTÓ") {
@@ -1065,7 +1534,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                     datos.nombre_paciente
                 );
 
-                if (resReprog.agendar) {
+                if (resReprog.agendar && resReprog.fecha) {
                     await addDoc(collection(db, "registros_generales"), {
                         ...datos,
                         fecha_ISO: resReprog.fecha,
@@ -1074,14 +1543,23 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                         justificacion: "",
                         timestamp: serverTimestamp()
                     });
-                    window.mostrarToast(`✅ Próxima cita agendada para el ${resReprog.fecha}.`, "success");
+                    window.mostrarToast(`📅 Próxima cita agendada para el ${resReprog.fecha}.`, "success");
                 }
             }
-            window.limpiarFormulario();
+
+            const form = document.getElementById('formCrisat');
+            if (form) form.reset();
+            const elEditId = document.getElementById('editId');
+            if (elEditId) elEditId.value = "";
+            const elFechaCaptura = document.getElementById('fecha_captura');
+            if (elFechaCaptura) elFechaCaptura.value = window.obtenerFechaLocal();
+            const radioCol = document.querySelector('input[name="tipo_ubicacion"][value="COLONIA"]');
+            if (radioCol) radioCol.checked = true;
+            window.toggleCamposEspeciales();
 
         } catch (e) { 
             console.error(e);
-            window.mostrarToast("Error al procesar: " + e.message, "danger"); 
+            window.mostrarToast("❌ Error al procesar: " + e.message, "danger"); 
         } finally { 
             guardando = false;
             if (btn) {
@@ -1096,17 +1574,17 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         if (confirmar) {
             try {
                 await deleteDoc(doc(db, "registros_generales", id));
-                window.mostrarToast("Registro eliminado con éxito.", "success");
+                window.mostrarToast("🗑️ Registro eliminado con éxito.", "success");
             } catch (error) {
-                window.mostrarToast("Error al eliminar: " + error.message, "danger");
+                window.mostrarToast("❌ Error al eliminar: " + error.message, "danger");
             }
         }
     };
 
     window.autocompletarPorCurp = (curp) => {
-        if(curp.length < 18) return;
+        if (curp.length < 18) return;
         const p = cacheRegistros.find(r => r.curp === curp.toUpperCase());
-        if(p) {
+        if (p) {
             document.getElementById('nombre').value = p.nombre_paciente || "";
             document.getElementById('sexo').value = p.sexo || "H";
             document.getElementById('fecha_nacimiento').value = p.fecha_nacimiento || "";
@@ -1118,24 +1596,35 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             document.getElementById('telefono').value = p.telefono || "";
             document.getElementById('expediente').value = p.expediente || "";
             window.calcularEdad();
+            window.mostrarToast("Datos autocompletados por CURP.", "info");
         }
     };
 
-    function calcularFaltasConsecutivas(expediente) {
-        if (!expediente) return 0;
-        const historial = cacheRegistros
-            .filter(r => r.expediente === expediente)
-            .sort((a, b) => new Date(b.fecha_ISO + 'T' + (b.hora || '00:00')) - new Date(a.fecha_ISO + 'T' + (a.hora || '00:00')));
+    // --- PRE-CÁLCULO RÁPIDO DE FALTAS ---
+    function recalcularMapaFaltas() {
+        const porExp = {};
+        cacheRegistros.forEach(r => {
+            const exp = (r.expediente || '').trim().toUpperCase();
+            if (!exp) return;
+            if (!porExp[exp]) porExp[exp] = [];
+            porExp[exp].push(r);
+        });
 
-        let racha = 0;
-        for (let r of historial) {
-            if (r.estatus === "FALTÓ") {
-                racha++;
-            } else if (r.estatus === "ASISTIÓ") {
-                break;
+        const mapa = {};
+        Object.entries(porExp).forEach(([exp, lista]) => {
+            lista.sort((a, b) => {
+                const keyA = `${a.fecha_ISO || '1970-01-01'} ${a.hora || '00:00'}`;
+                const keyB = `${b.fecha_ISO || '1970-01-01'} ${b.hora || '00:00'}`;
+                return keyB.localeCompare(keyA);
+            });
+            let racha = 0;
+            for (const item of lista) {
+                if (item.estatus === "FALTÓ") racha++;
+                else if (item.estatus === "ASISTIÓ") break;
             }
-        }
-        return racha;
+            mapa[exp] = racha;
+        });
+        faltasPorExpediente = mapa;
     }
 
     window.abrirModalFaltas = (expediente, nombre) => {
@@ -1162,35 +1651,37 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             if (accion === 'JUSTIFICAR') {
                 registrosPaciente.forEach(r => {
                     if (r.estatus === "FALTÓ") {
-                        const docRef = doc(db, "registros_generales", r.id);
-                        batch.update(docRef, { justificacion: "FALTAS JUSTIFICADAS POR ADMINISTRACIÓN" });
+                        batch.update(doc(db, "registros_generales", r.id), { justificacion: "FALTAS JUSTIFICADAS POR ADMINISTRACIÓN" });
                     }
                 });
-                window.mostrarToast("Faltas justificadas correctamente.", "success");
+                window.mostrarToast("📝 Faltas justificadas correctamente.", "success");
             } else if (accion === 'REINGRESAR') {
                 registrosPaciente.forEach(r => {
-                    const docRef = doc(db, "registros_generales", r.id);
-                    batch.update(docRef, { estatus_expediente: "EN TRATAMIENTO" });
+                    batch.update(doc(db, "registros_generales", r.id), { estatus_expediente: "EN TRATAMIENTO" });
                 });
-                window.mostrarToast("Paciente reingresado. Expediente reactivado.", "success");
+                window.mostrarToast("🔄 Paciente reingresado. Expediente reactivado.", "success");
             } else if (accion === 'DAR_BAJA') {
                 registrosPaciente.forEach(r => {
-                    const docRef = doc(db, "registros_generales", r.id);
-                    batch.update(docRef, { estatus_expediente: "BAJA POR INASISTENCIA" });
+                    batch.update(doc(db, "registros_generales", r.id), { estatus_expediente: "BAJA POR INASISTENCIA" });
                 });
-                window.mostrarToast("Paciente dado de baja por inasistencia.", "warning");
+                window.mostrarToast("🔴 Paciente dado de baja por inasistencia.", "warning");
             }
 
             await batch.commit();
             window.cerrarModal();
         } catch (e) {
-            window.mostrarToast("Error al resolver faltas: " + e.message, "danger");
+            window.mostrarToast("❌ Error al resolver faltas: " + e.message, "danger");
         }
     };
 
-    // --- BÚSQUEDA Y PAGINACIÓN ---
+    // --- PAGINACIÓN Y FILTRADO RÁPIDO ---
+    window.reiniciarYFiltrar = () => {
+        paginaActual = 1;
+        window.filtrarYRenderizar();
+    };
+
     window.cambiarFilasPorPagina = (valor) => {
-        filasPorPagina = parseInt(valor);
+        filasPorPagina = parseInt(valor, 10) || 20;
         paginaActual = 1;
         window.filtrarYRenderizar();
     };
@@ -1203,12 +1694,10 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
     window.limpiarFiltroFecha = () => {
         const inputFecha = document.getElementById('filtroFecha');
         if (inputFecha) inputFecha.value = '';
+        paginaActual = 1;
         window.filtrarYRenderizar();
     };
 
-    // ==========================================
-    // 1. FUNCIÓN DE RENDERIZADO Y TABLA
-    // ==========================================
     window.filtrarYRenderizar = () => {
         const termino = document.getElementById('inputBuscar')?.value.toLowerCase().trim() || '';
         const filtroFechaValor = document.getElementById('filtroFecha')?.value || ''; 
@@ -1218,17 +1707,16 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         const cuerpo = document.getElementById('cuerpoTabla');
         if (!cuerpo) return;
 
-        const hoy = new Date();
-        hoy.setHours(0, 0, 0, 0);
+        const hoyStr = window.obtenerFechaLocal();
+        const hoy = new Date(hoyStr + "T00:00:00");
 
         let registrosFiltrados = cacheRegistros.filter(r => {
-            if (filtroFechaValor) {
-                const fechaISO = r.fecha_ISO || ''; 
-                if (fechaISO !== filtroFechaValor) return false;
+            if (filtroFechaValor && (r.fecha_ISO || '') !== filtroFechaValor) {
+                return false;
             }
 
-            const horaCita = r.hora || '00:00';
-            if (horaCita < filtroHoraInicio || horaCita > filtroHoraFin) {
+            const horaCita = (r.hora || '').trim();
+            if (horaCita && (horaCita < filtroHoraInicio || horaCita > filtroHoraFin)) {
                 return false;
             }
 
@@ -1237,26 +1725,36 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                    (r.expediente || '').toLowerCase().includes(termino) ||
                    (r.curp || '').toLowerCase().includes(termino) ||
                    (r.nombre_terapeuta || '').toLowerCase().includes(termino) ||
-                   (r.diagnostico || '').toLowerCase().includes(termino);
+                   (r.diagnostico || '').toLowerCase().includes(termino) ||
+                   (r.direccion || '').toLowerCase().includes(termino) ||
+                   (r.col_loc || '').toLowerCase().includes(termino) ||
+                   (r.tipo_discapacidad || '').toLowerCase().includes(termino);
         });
 
         registrosFiltrados.sort((a, b) => {
-            const fechaA = new Date((a.fecha_ISO || '1970-01-01') + 'T' + (a.hora || '00:00'));
-            const fechaB = new Date((b.fecha_ISO || '1970-01-01') + 'T' + (b.hora || '00:00'));
-            return fechaA - fechaB; 
+            const keyA = `${a.fecha_ISO || '1970-01-01'} ${a.hora || '00:00'}`;
+            const keyB = `${b.fecha_ISO || '1970-01-01'} ${b.hora || '00:00'}`;
+            return keyA.localeCompare(keyB);
         });
 
         const totalRegistros = registrosFiltrados.length;
+        const totalPaginas = Math.max(1, Math.ceil(totalRegistros / filasPorPagina));
+        if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+
+        const inicio = (paginaActual - 1) * filasPorPagina;
+        const fin = Math.min(inicio + filasPorPagina, totalRegistros);
+        const registrosPagina = registrosFiltrados.slice(inicio, fin);
 
         if (totalRegistros === 0) {
             cuerpo.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 25px; color:#64748b;">No se encontraron registros para este filtro.</td></tr>`;
         } else {
             let htmlFilas = "";
 
-            registrosFiltrados.forEach((r) => {
-                const fechaCita = new Date((r.fecha_ISO || window.obtenerFechaLocal()) + "T00:00:00");
-                const diferenciaDias = Math.round((fechaCita - hoy) / (1000 * 60 * 60 * 24));
-                const faltasRacha = typeof calcularFaltasConsecutivas === 'function' ? calcularFaltasConsecutivas(r.expediente) : 0;
+            registrosPagina.forEach((r) => {
+                const fechaCita = new Date((r.fecha_ISO || hoyStr) + "T00:00:00");
+                const diferenciaDias = Math.round((fechaCita - hoy) / 86400000);
+                const expClave = (r.expediente || '').trim().toUpperCase();
+                const faltasRacha = faltasPorExpediente[expClave] || 0;
                 
                 let pillClass = "pill-tiempo";
                 let pillTexto = "A TIEMPO";
@@ -1277,25 +1775,25 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 let botonAlertaFaltas = "";
                 if (faltasRacha >= 4 && r.estatus_expediente === "EN TRATAMIENTO") {
                     claseFila = 'class="alerta-4faltas"';
-                    botonAlertaFaltas = `<button class="btn-action btn-alert no-print" title="4 Faltas Consecutivas" onclick="window.abrirModalFaltas('${r.expediente}', '${r.nombre_paciente}')">⚠️ 4 FALTAS</button>`;
+                    botonAlertaFaltas = `<button type="button" class="btn-action btn-alert no-print" title="4 Faltas Consecutivas" onclick="window.abrirModalFaltas('${r.expediente}', '${r.nombre_paciente}')">⚠️ 4 FALTAS</button>`;
                 }
 
                 let badgeExpediente = "";
                 const estatusExp = (r.estatus_expediente || 'EN TRATAMIENTO').toUpperCase();
                 
                 if (estatusExp.includes('NUEVO')) {
-                    badgeExpediente = `<span class="pill" style="background:#dcfce7; color:#16a34a; font-size:0.75rem;">NUEVO INGRESO</span>`;
+                    badgeExpediente = `<span class="pill" style="background:#dcfce7; color:#16a34a; font-size:0.72rem;">NUEVO INGRESO</span>`;
                 } else if (estatusExp.includes('REINGRESO')) {
-                    badgeExpediente = `<span class="pill" style="background:#fef9c3; color:#854d0e; font-size:0.75rem;">REINGRESO</span>`;
+                    badgeExpediente = `<span class="pill" style="background:#fef9c3; color:#854d0e; font-size:0.72rem;">REINGRESO</span>`;
                 } else if (estatusExp.includes('MEJORI') || estatusExp.includes('ALTA')) {
-                    badgeExpediente = `<span class="pill" style="background:#f3e8ff; color:#6b21a8; font-size:0.75rem;">ALTA POR MEJORÍAS</span>`;
+                    badgeExpediente = `<span class="pill" style="background:#f3e8ff; color:#6b21a8; font-size:0.72rem;">ALTA POR MEJORÍAS</span>`;
                 } else if (estatusExp.includes('DESERCI') || estatusExp.includes('BAJA')) {
-                    badgeExpediente = `<span class="pill" style="background:#fee2e2; color:#dc2626; font-size:0.75rem;">BAJA POR DESERCIÓN</span>`;
+                    badgeExpediente = `<span class="pill" style="background:#fee2e2; color:#dc2626; font-size:0.72rem;">BAJA POR DESERCIÓN</span>`;
                 } else {
-                    badgeExpediente = `<span class="pill" style="background:#e0f2fe; color:#0369a1; font-size:0.75rem;">EN TRATAMIENTO</span>`;
+                    badgeExpediente = `<span class="pill" style="background:#e0f2fe; color:#0369a1; font-size:0.72rem;">EN TRATAMIENTO</span>`;
                 }
 
-                let badgeClass = r.estatus === "ASISTIÓ" ? "asistencia-ok" : (r.estatus === "FALTÓ" ? "alerta-roja" : "");
+                const badgeClass = r.estatus === "ASISTIÓ" ? "asistencia-ok" : (r.estatus === "FALTÓ" ? "alerta-roja" : "");
 
                 const tieneDiscapacidad = (r.discapacidad || 'no').toLowerCase() === 'si';
                 const badgeDiscapacidad = tieneDiscapacidad 
@@ -1320,7 +1818,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                         <br><small>${r.hora || ''}</small>
                     </td>
                     <td><b>${r.expediente || 'S/N'}</b><br>${badgeExpediente}</td>
-                    
                     <td>
                         <b>${r.nombre_paciente || 'SIN NOMBRE'}</b><br>
                         <small style="color: #475569;"><b>Dx:</b> ${r.diagnostico || 'Sin diagnóstico'}</small><br>
@@ -1331,30 +1828,26 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                         </small>
                         ${r.justificacion ? `<br><small style="color:var(--danger)"><b>Justificó:</b> ${r.justificacion}</small>` : ''}
                     </td>
-
                     <td><b>${r.direccion || 'N/A'}</b><br><small>${r.col_loc || 'Sin ubicación'}</small></td>
-                    
                     <td>
-                        <div style="font-weight:600; color:var(--crisat); font-size:0.75rem;">
+                        <div style="font-weight:600; color:var(--crisat); font-size:0.76rem;">
                             <i class="fas fa-user-md"></i> ${r.nombre_terapeuta || 'SIN ASIGNAR'}
                         </div>
                     </td>
-
                     <td>${celdaDiscapacidad}</td>
-
                     <td>${r.servicio || '--'}</td>
                     <td>$${parseFloat(r.monto || 0).toFixed(2)}<br><span class="badge ${badgeClass}">${r.estatus}</span></td>
                     <td class="no-print">
                         ${botonAlertaFaltas}
                         <div style="display: flex; flex-direction: column; gap: 4px;">
-                            <button class="btn-action" style="background:#10b981; color:white; border:none; padding:3px 6px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="window.marcarComoAsistio('${r.id}')">✅ Asistió</button>
+                            <button type="button" class="btn-action" style="background:#10b981; color:white; padding:4px 6px; font-size:0.74rem;" onclick="window.marcarComoAsistio('${r.id}')">✅ Asistió</button>
                             <div style="display:flex; gap:4px;">
-                                <button class="btn-action" style="background:#fef08a; color:#854d0e; border:1px solid #facc15; padding:3px 6px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="window.abrirModalReagendarYStatus('${r.id}', '${r.expediente}', '${r.nombre_paciente}', '${r.estatus_expediente}')">🔄 Justificar</button>
-                                <button class="btn-action" style="background:#fee2e2; color:#dc2626; border:1px solid #f87171; padding:3px 6px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="window.marcarComoFalto('${r.id}')">❌ Faltó</button>
+                                <button type="button" class="btn-action" style="background:#fef08a; color:#854d0e; border:1px solid #facc15; padding:4px 6px; font-size:0.74rem; flex:1;" onclick="window.abrirModalReagendarYStatus('${r.id}', '${r.expediente}', '${r.nombre_paciente}', '${r.estatus_expediente}')">🔄 Justificar</button>
+                                <button type="button" class="btn-action" style="background:#fee2e2; color:#dc2626; border:1px solid #f87171; padding:4px 6px; font-size:0.74rem;" onclick="window.marcarComoFalto('${r.id}')">❌ Faltó</button>
                             </div>
                             <div style="display:flex; gap:4px;">
-                                <button class="btn-action btn-edit" style="background:#f1f5f9; border:1px solid #cbd5e1; padding:3px 6px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="window.prepararEdicion('${r.id}')">✏️ Editar</button>
-                                <button class="btn-action btn-delete" style="background:#fee2e2; border:1px solid #fca5a5; padding:3px 6px; border-radius:4px; cursor:pointer; font-size:0.75rem;" onclick="window.eliminarRegistro('${r.id}')">🗑️</button>
+                                <button type="button" class="btn-action" style="background:#fef3c7; color:#92400e; padding:4px 6px; font-size:0.74rem; flex:1;" onclick="window.prepararEdicion('${r.id}')">✏️ Editar</button>
+                                <button type="button" class="btn-action" style="background:#fee2e2; color:#991b1b; padding:4px 6px; font-size:0.74rem;" onclick="window.eliminarRegistro('${r.id}')">🗑️</button>
                             </div>
                         </div>
                     </td>
@@ -1366,13 +1859,28 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         const txtInfo = document.getElementById('txtInfoPaginacion');
         const contPaginas = document.getElementById('contenedorPaginas');
         
-        if (txtInfo) txtInfo.innerText = `Mostrando ${totalRegistros} registros encontrados`;
-        if (contPaginas) contPaginas.innerHTML = ''; 
+        if (txtInfo) {
+            txtInfo.innerText = totalRegistros === 0
+                ? 'Mostrando 0 de 0 registros'
+                : `Mostrando ${inicio + 1}–${fin} de ${totalRegistros} registros (Pág. ${paginaActual} de ${totalPaginas})`;
+        }
+
+        if (contPaginas) {
+            if (totalPaginas <= 1) {
+                contPaginas.innerHTML = '';
+            } else {
+                contPaginas.innerHTML = `
+                    <button type="button" class="btn-page" ${paginaActual === 1 ? 'disabled' : ''} onclick="window.cambiarPagina(1)">«</button>
+                    <button type="button" class="btn-page" ${paginaActual === 1 ? 'disabled' : ''} onclick="window.cambiarPagina(${paginaActual - 1})">Anterior</button>
+                    <span class="btn-page active">${paginaActual} / ${totalPaginas}</span>
+                    <button type="button" class="btn-page" ${paginaActual === totalPaginas ? 'disabled' : ''} onclick="window.cambiarPagina(${paginaActual + 1})">Siguiente</button>
+                    <button type="button" class="btn-page" ${paginaActual === totalPaginas ? 'disabled' : ''} onclick="window.cambiarPagina(${totalPaginas})">»</button>
+                `;
+            }
+        }
     };
 
-    // ==========================================
-    // 2. ACCIÓN: ASISTIÓ
-    // ==========================================
+    // --- ACCIONES DE CITA ---
     window.marcarComoAsistio = async function(idRegistroCita) {
         try {
             const refCitaActual = doc(db, "registros_generales", idRegistroCita);
@@ -1385,7 +1893,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             const q = query(collection(db, "registros_generales"), where("expediente", "==", expediente));
             const querySnapshot = await getDocs(q);
 
-            let nuevoEstatusExpediente = (querySnapshot.size > 1) ? "EN TRATAMIENTO" : "NUEVO INGRESO"; 
+            const nuevoEstatusExpediente = (querySnapshot.size > 1) ? "EN TRATAMIENTO" : "NUEVO INGRESO"; 
             
             const batch = writeBatch(db);
             batch.update(refCitaActual, { estatus: "ASISTIÓ", estatus_expediente: nuevoEstatusExpediente });
@@ -1397,15 +1905,14 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             });
 
             await batch.commit();
-            window.mostrarToast("¡Asistencia registrada con éxito!", "success");
-            window.filtrarYRenderizar(); 
+            window.mostrarToast("✅ ¡Asistencia registrada con éxito!", "success");
 
             const proximaFechaCalculada = calcularProximaFechaCita(datosCita.fecha_ISO, datosCita.dias_atencion);
             const modalContainer = document.getElementById('modalReprogramar');
             if (!modalContainer) return;
 
             modalContainer.innerHTML = `
-                <div class="modal-content" style="font-family: Arial, sans-serif;">
+                <div class="modal-content">
                     <div class="modal-header" style="color: #10b981;">
                         <i class="fas fa-check-circle"></i> Asistencia Registrada: ${datosCita.nombre_paciente}
                     </div>
@@ -1414,22 +1921,22 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                     </p>
                     
                     <div class="field" style="margin-bottom: 15px;">
-                        <label style="font-size: 0.85rem; font-weight: bold; color: #334155;">Fecha sugerida próxima cita:</label>
-                        <input type="date" id="modal_asistio_fecha" value="${proximaFechaCalculada}" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                        <label>Fecha sugerida próxima cita:</label>
+                        <input type="date" id="modal_asistio_fecha" value="${proximaFechaCalculada}">
                     </div>
 
                     <div class="field" style="margin-bottom: 15px;">
-                        <label style="font-size: 0.85rem; font-weight: bold; color: #334155;">Terapeuta Asignado:</label>
-                        <input type="text" id="modal_asistio_terapeuta" value="${datosCita.nombre_terapeuta || ''}" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-transform: uppercase;">
+                        <label>Terapeuta Asignado:</label>
+                        <input type="text" id="modal_asistio_terapeuta" value="${datosCita.nombre_terapeuta || ''}" style="text-transform: uppercase;">
                     </div>
 
-                    <div class="modal-btn-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
-                        <button type="button" class="btn-modal" style="background:#fee2e2; color:#991b1b; padding: 8px 14px;" onclick="window.revertirEstatusPendiente('${idRegistroCita}')">
+                    <div class="modal-btn-row" style="justify-content: space-between;">
+                        <button type="button" class="btn-modal" style="background:#fee2e2; color:#991b1b;" onclick="window.revertirEstatusPendiente('${idRegistroCita}')">
                             <i class="fas fa-undo"></i> Cancelar / Revertir
                         </button>
                         <div style="display: flex; gap: 8px;">
-                            <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155; padding: 8px 14px;" onclick="document.getElementById('modalReprogramar').style.display='none'">Omitir</button>
-                            <button type="button" class="btn-modal" style="background:#10b981; color:white; padding: 8px 14px;" onclick="window.confirmarAgendarDesdeAsistio('${idRegistroCita}')">
+                            <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155;" onclick="document.getElementById('modalReprogramar').style.display='none'">Omitir</button>
+                            <button type="button" class="btn-modal" style="background:#10b981; color:white;" onclick="window.confirmarAgendarDesdeAsistio('${idRegistroCita}')">
                                 <i class="fas fa-calendar-plus"></i> Agendar Próxima
                             </button>
                         </div>
@@ -1439,7 +1946,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             modalContainer.style.display = 'flex';
 
         } catch (error) {
-            window.mostrarToast("Error al actualizar la asistencia: " + error.message, "danger");
+            window.mostrarToast("❌ Error al actualizar la asistencia: " + error.message, "danger");
         }
     };
 
@@ -1462,19 +1969,15 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                     justificacion: "",
                     timestamp: serverTimestamp()
                 });
-                window.mostrarToast(`✅ Próxima cita agendada con éxito para el ${nuevaFecha}.`, "success");
+                window.mostrarToast(`📅 Próxima cita agendada con éxito para el ${nuevaFecha}.`, "success");
             }
             const modal = document.getElementById('modalReprogramar');
             if (modal) modal.style.display = 'none';
-            window.filtrarYRenderizar();
         } catch (e) {
-            window.mostrarToast("Error al agendar: " + e.message, "danger");
+            window.mostrarToast("❌ Error al agendar: " + e.message, "danger");
         }
     };
 
-    // ==========================================
-    // 3. ACCIÓN: JUSTIFICAR
-    // ==========================================
     window.abrirModalReagendarYStatus = function(idRegistro, expedienteActual, nombrePaciente, estatusActual) {
         const modalContainer = document.getElementById('modalReprogramar');
         if (!modalContainer) return;
@@ -1486,20 +1989,20 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         const estatusSugerido = (estatusActual === 'NUEVO INGRESO') ? 'EN TRATAMIENTO' : estatusActual;
 
         modalContainer.innerHTML = `
-            <div class="modal-content" style="font-family: Arial, sans-serif;">
+            <div class="modal-content">
                 <div class="modal-header" style="color: #ca8a04;">
                     <i class="fas fa-file-signature"></i> Justificar Falta: ${nombrePaciente}
                 </div>
                 <p style="font-size: 0.85rem; margin-bottom: 12px; color: #475569;">Expediente: <b>${expedienteActual}</b></p>
                 
                 <div class="field" style="margin-bottom: 12px;">
-                    <label style="font-size: 0.85rem; font-weight: bold; color: #334155;">Leyenda de Justificación:</label>
-                    <input type="text" id="modal_motivo_justificacion" value="FALTA JUSTIFICADA POR ADMINISTRACIÓN" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-transform: uppercase;">
+                    <label>Leyenda de Justificación:</label>
+                    <input type="text" id="modal_motivo_justificacion" value="FALTA JUSTIFICADA POR ADMINISTRACIÓN" style="text-transform: uppercase;">
                 </div>
 
                 <div class="field" style="margin-bottom: 12px;">
-                    <label style="font-size: 0.85rem; font-weight: bold; color: #334155;">Actualizar Estatus del Expediente:</label>
-                    <select id="modal_nuevo_estatus_exp" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <label>Actualizar Estatus del Expediente:</label>
+                    <select id="modal_nuevo_estatus_exp">
                         <option value="EN TRATAMIENTO" ${estatusSugerido === 'EN TRATAMIENTO' ? 'selected' : ''}>EN TRATAMIENTO</option>
                         <option value="NUEVO INGRESO" ${estatusSugerido === 'NUEVO INGRESO' ? 'selected' : ''}>NUEVO INGRESO</option>
                         <option value="REINGRESO" ${estatusSugerido === 'REINGRESO' ? 'selected' : ''}>REINGRESO</option>
@@ -1509,17 +2012,17 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 </div>
 
                 <div class="field" style="margin-bottom: 15px;">
-                    <label style="font-size: 0.85rem; font-weight: bold; color: #334155;">¿Deseas reagendar una nueva cita? (Opcional):</label>
-                    <input type="date" id="modal_justifica_fecha" value="${proximaFechaCalculada}" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <label>¿Deseas reagendar una nueva cita? (Opcional):</label>
+                    <input type="date" id="modal_justifica_fecha" value="${proximaFechaCalculada}">
                 </div>
 
-                <div class="modal-btn-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
-                    <button type="button" class="btn-modal" style="background:#fee2e2; color:#991b1b; padding: 8px 14px;" onclick="window.revertirEstatusPendiente('${idRegistro}')">
+                <div class="modal-btn-row" style="justify-content: space-between;">
+                    <button type="button" class="btn-modal" style="background:#fee2e2; color:#991b1b;" onclick="window.revertirEstatusPendiente('${idRegistro}')">
                         <i class="fas fa-undo"></i> Cancelar / Revertir
                     </button>
                     <div style="display: flex; gap: 8px;">
-                        <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155; padding: 8px 14px;" onclick="document.getElementById('modalReprogramar').style.display='none'">Cerrar</button>
-                        <button type="button" class="btn-modal" style="background:#ca8a04; color:white; padding: 8px 14px;" onclick="window.guardarJustificacionYReagendar('${idRegistro}')">
+                        <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155;" onclick="document.getElementById('modalReprogramar').style.display='none'">Cerrar</button>
+                        <button type="button" class="btn-modal" style="background:#ca8a04; color:white;" onclick="window.guardarJustificacionYReagendar('${idRegistro}')">
                             <i class="fas fa-check-circle"></i> Guardar Justificación
                         </button>
                     </div>
@@ -1580,23 +2083,19 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 });
                 window.mostrarToast(`✅ Falta justificada y nueva cita agendada para el ${nuevaFechaCita}.`, "success");
             } else if (esCierreTratamiento) {
-                window.mostrarToast(`✨ Expediente actualizado a "${nuevoEstatusExp}". Se cerraron las citas pendientes.`, "success");
+                window.mostrarToast(`✨ Expediente actualizado a "${nuevoEstatusExp}". Citas pendientes cerradas.`, "success");
             } else {
                 window.mostrarToast("✅ Falta justificada correctamente.", "success");
             }
 
             const modal = document.getElementById('modalReprogramar');
             if (modal) modal.style.display = 'none';
-            window.filtrarYRenderizar();
 
         } catch (error) {
-            window.mostrarToast("Error al procesar: " + error.message, "danger");
+            window.mostrarToast("❌ Error al procesar: " + error.message, "danger");
         }
     };
 
-    // ==========================================
-    // 4. ACCIÓN: FALTÓ
-    // ==========================================
     window.marcarComoFalto = async function(idRegistroCita) {
         try {
             const refCitaActual = doc(db, "registros_generales", idRegistroCita);
@@ -1609,26 +2108,26 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             if (!modalContainer) return;
 
             modalContainer.innerHTML = `
-                <div class="modal-content" style="font-family: Arial, sans-serif;">
+                <div class="modal-content">
                     <div class="modal-header" style="color: #dc2626;">
                         <i class="fas fa-user-times"></i> Confirmar Inasistencia: ${datosCita.nombre_paciente}
                     </div>
                     <p style="font-size: 0.9rem; margin-bottom: 12px; color: #475569;">
-                        ¿Deseas <b>confirmar la falta</b> de este paciente a la cita del ${datosCita.fecha_ISO} y <b>reagendar</b> una nueva cita para otro día?
+                        ¿Deseas <b>confirmar la falta</b> de este paciente a la cita del ${datosCita.fecha_ISO} y <b>reagendar</b> una nueva cita?
                     </p>
                     
                     <div class="field" style="margin-bottom: 15px;">
-                        <label style="font-size: 0.85rem; font-weight: bold; color: #334155;">Nueva fecha para reagendar (Opcional):</label>
-                        <input type="date" id="modal_falto_fecha" value="${proximaFechaCalculada}" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                        <label>Nueva fecha para reagendar (Opcional):</label>
+                        <input type="date" id="modal_falto_fecha" value="${proximaFechaCalculada}">
                     </div>
 
-                    <div class="modal-btn-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
-                        <button type="button" class="btn-modal" style="background:#fee2e2; color:#991b1b; padding: 8px 14px;" onclick="window.revertirEstatusPendiente('${idRegistroCita}')">
+                    <div class="modal-btn-row" style="justify-content: space-between;">
+                        <button type="button" class="btn-modal" style="background:#fee2e2; color:#991b1b;" onclick="window.revertirEstatusPendiente('${idRegistroCita}')">
                             <i class="fas fa-undo"></i> Cancelar / Revertir
                         </button>
                         <div style="display: flex; gap: 8px;">
-                            <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155; padding: 8px 14px;" onclick="document.getElementById('modalReprogramar').style.display='none'">Cerrar</button>
-                            <button type="button" class="btn-modal" style="background:#dc2626; color:white; padding: 8px 14px;" onclick="window.confirmarFaltaYReagendar('${idRegistroCita}')">
+                            <button type="button" class="btn-modal" style="background:#e2e8f0; color:#334155;" onclick="document.getElementById('modalReprogramar').style.display='none'">Cerrar</button>
+                            <button type="button" class="btn-modal" style="background:#dc2626; color:white;" onclick="window.confirmarFaltaYReagendar('${idRegistroCita}')">
                                 <i class="fas fa-check"></i> Confirmar Falta y Reagendar
                             </button>
                         </div>
@@ -1638,7 +2137,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             modalContainer.style.display = 'flex';
 
         } catch (error) {
-            window.mostrarToast("Error al procesar la falta: " + error.message, "danger");
+            window.mostrarToast("❌ Error al procesar la falta: " + error.message, "danger");
         }
     };
 
@@ -1661,23 +2160,19 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                     justificacion: "",
                     timestamp: serverTimestamp()
                 });
-                window.mostrarToast(`✅ Falta confirmada y nueva cita agendada para el ${nuevaFecha}.`, "success");
+                window.mostrarToast(`📅 Falta confirmada y nueva cita agendada para el ${nuevaFecha}.`, "success");
             } else {
                 window.mostrarToast("⚠️ Falta confirmada correctamente.", "warning");
             }
 
             const modal = document.getElementById('modalReprogramar');
             if (modal) modal.style.display = 'none';
-            window.filtrarYRenderizar();
 
         } catch (e) {
-            window.mostrarToast("Error al guardar: " + e.message, "danger");
+            window.mostrarToast("❌ Error al guardar: " + e.message, "danger");
         }
     };
 
-    // ==========================================
-    // 5. FUNCIÓN AUXILIAR: REVERTIR ESTATUS A PENDIENTE
-    // ==========================================
     window.revertirEstatusPendiente = async function(idRegistroCita) {
         try {
             const refCita = doc(db, "registros_generales", idRegistroCita);
@@ -1686,21 +2181,24 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             const modal = document.getElementById('modalReprogramar');
             if (modal) modal.style.display = 'none';
             window.mostrarToast("↩️ Estatus revertido a PENDIENTE correctamente.", "info");
-            window.filtrarYRenderizar();
         } catch (error) {
-            window.mostrarToast("Error al revertir estatus: " + error.message, "danger");
+            window.mostrarToast("❌ Error al revertir estatus: " + error.message, "danger");
         }
     };
 
     // --- INICIALIZACIÓN DE EVENTOS ---
+    const hoyInicial = window.obtenerFechaLocal();
+    const elFechaCapturaInit = document.getElementById('fecha_captura');
+    if (elFechaCapturaInit) elFechaCapturaInit.value = hoyInicial;
+
+    const elFiltroFechaInit = document.getElementById('filtroFecha');
+    if (elFiltroFechaInit && !elFiltroFechaInit.value) elFiltroFechaInit.value = hoyInicial;
+
     document.addEventListener('DOMContentLoaded', () => {
         const inputCurp = document.getElementById('curp');
         if (inputCurp) {
             inputCurp.addEventListener('input', (e) => window.autocompletarPorCurp(e.target.value));
         }
-
-        const elFechaCaptura = document.getElementById('fecha_captura');
-        if (elFechaCaptura) elFechaCaptura.value = window.obtenerFechaLocal();
     });
 
     onSnapshot(query(collection(db, "registros_generales"), where("departamento", "==", "CRISAT")), (snapshot) => {
@@ -1708,16 +2206,15 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         snapshot.forEach((docSnap) => {
             cacheRegistros.push({ ...docSnap.data(), id: docSnap.id });
         });
+        recalcularMapaFaltas();
         window.filtrarYRenderizar();
     });
 
-    // --- CONTROL DE NAVEGACIÓN ENTRE VISTAS ---
+    // --- NAVEGACIÓN ENTRE VISTAS ---
     window.cambiarVista = (vistaSeleccionada) => {
-        const secciones = document.querySelectorAll('.vista-seccion');
-        secciones.forEach(seccion => seccion.style.display = 'none');
+        document.querySelectorAll('.vista-seccion').forEach(seccion => seccion.style.display = 'none');
 
-        const botonesNav = ['btnNavCitas', 'btnNavMunicipal', 'btnNavEstatal'];
-        botonesNav.forEach(idBtn => {
+        ['btnNavCitas', 'btnNavMunicipal', 'btnNavEstatal'].forEach(idBtn => {
             const btn = document.getElementById(idBtn);
             if (btn) {
                 btn.style.background = 'white';
@@ -1726,56 +2223,36 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         });
 
         if (vistaSeleccionada === 'citas') {
-            const vistaCitas = document.getElementById('vistaCitas');
-            if (vistaCitas) vistaCitas.style.display = 'block';
-            
+            const vista = document.getElementById('vistaCitas');
+            if (vista) vista.style.display = 'block';
             const btn = document.getElementById('btnNavCitas');
-            if (btn) {
-                btn.style.background = 'var(--crisat)';
-                btn.style.color = 'white';
-            }
+            if (btn) { btn.style.background = 'var(--crisat)'; btn.style.color = 'white'; }
         } else if (vistaSeleccionada === 'municipal') {
-            const vistaMunicipal = document.getElementById('vistaMunicipal');
-            if (vistaMunicipal) vistaMunicipal.style.display = 'block';
-
+            const vista = document.getElementById('vistaMunicipal');
+            if (vista) vista.style.display = 'block';
             const btn = document.getElementById('btnNavMunicipal');
-            if (btn) {
-                btn.style.background = 'var(--crisat)';
-                btn.style.color = 'white';
-            }
-            if (typeof window.generarReporteMunicipal === 'function') {
-                window.generarReporteMunicipal();
-            }
+            if (btn) { btn.style.background = 'var(--crisat)'; btn.style.color = 'white'; }
+            if (typeof window.generarReporteMunicipal === 'function') window.generarReporteMunicipal();
         } else if (vistaSeleccionada === 'estatal') {
-            const vistaEstatal = document.getElementById('vistaEstatal');
-            if (vistaEstatal) vistaEstatal.style.display = 'block';
-
+            const vista = document.getElementById('vistaEstatal');
+            if (vista) vista.style.display = 'block';
             const btn = document.getElementById('btnNavEstatal');
-            if (btn) {
-                btn.style.background = 'var(--crisat)';
-                btn.style.color = 'white';
-            }
-            if (typeof window.generarReporteEstatal === 'function') {
-                window.generarReporteEstatal();
-            }
+            if (btn) { btn.style.background = 'var(--crisat)'; btn.style.color = 'white'; }
+            if (typeof window.generarReporteEstatal === 'function') window.generarReporteEstatal();
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // ==========================================
-    // REPORTE DIF MUNICIPAL
-    // ==========================================
+    // --- REPORTE DIF MUNICIPAL ---
     window.toggleTipoFiltroMunicipal = () => {
         const selector = document.getElementById('tipoFiltroMunicipal');
         const tipo = selector ? selector.value : 'mes';
 
-        const contDia = document.getElementById('filtroContenedorDia');
         const contMes = document.getElementById('filtroContenedorMes');
         const contRango = document.getElementById('filtroContenedorRango');
         const contAnio = document.getElementById('filtroContenedorAnio');
 
-        if (contDia) contDia.style.display = tipo === 'dia' ? 'block' : 'none';
         if (contMes) contMes.style.display = tipo === 'mes' ? 'block' : 'none';
         if (contRango) contRango.style.display = tipo === 'rango' ? 'flex' : 'none';
         if (contAnio) contAnio.style.display = tipo === 'anio' ? 'block' : 'none';
@@ -1797,13 +2274,12 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         }
 
         const tipoFiltro = document.getElementById('tipoFiltroMunicipal')?.value || 'mes';
-        const diaFiltro = document.getElementById('diaMunicipal')?.value || '';
         const mesFiltro = document.getElementById('mesMunicipal')?.value || '';
         const fInicio = document.getElementById('fechaInicioMunicipal')?.value || '';
         const fFin = document.getElementById('fechaFinMunicipal')?.value || '';
         const anioFiltro = document.getElementById('anioMunicipal')?.value || '';
 
-        const hoyLocal = window.obtenerFechaLocal ? window.obtenerFechaLocal() : new Date().toISOString().split('T')[0];
+        const hoyLocal = window.obtenerFechaLocal();
         const mesObjetivo = mesFiltro || hoyLocal.substring(0, 7);
 
         const nombresMeses = {
@@ -1812,18 +2288,13 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             '09': 'septiembre', '10': 'octubre', '11': 'noviembre', '12': 'diciembre'
         };
 
-        let periodoTexto = `del mes de ${nombresMeses[mesObjetivo.split('-')[1]] || 'noviembre'}`;
+        let periodoTexto = `del mes de ${nombresMeses[mesObjetivo.split('-')[1]] || 'diciembre'}`;
         let esQuincena = false;
 
         const registrosPeriodo = cacheRegistros.filter(r => {
             const fechaReg = r.fecha_ISO || r.fecha_captura || '';
             if (!fechaReg) return false;
 
-            if (tipoFiltro === 'dia') {
-                const target = diaFiltro || hoyLocal;
-                periodoTexto = `del día ${target}`;
-                return fechaReg === target;
-            }
             if (tipoFiltro === 'rango') {
                 if (fInicio && fFin) {
                     esQuincena = true;
@@ -1858,19 +2329,16 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             return isNaN(n) ? null : n;
         };
 
-        // 1. Ingresos y ubicación
         const primeraVezSet = new Set();
         const reingresoSet = new Set();
         const ingresosComunidadSet = new Set();
         const ingresosUrbanoSet = new Set();
 
-        // 2. Terapias y sesiones por modalidad
         let terapiasOtorgadas = 0;
         let sesionesCompresas = 0;
         let sesionesElectro = 0;
         let sesionesMecano = 0;
 
-        // 3. Menores de edad
         const menoresSet = new Set();
         const ninasSet = new Set();
         const ninosSet = new Set();
@@ -1878,7 +2346,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         const menoresUrbanoSet = new Set();
         const menoresExternosPorMuni = {};
 
-        // 4. Altas y desempeño por terapeuta
         const altasMejoriaSet = new Set();
         const altasDesercionSet = new Set();
         const conteoMejoriaTerapeuta = {};
@@ -1894,7 +2361,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             const municipio = (r.localidad || r.municipio || 'SAN ANDRÉS TUXTLA').trim().toUpperCase();
             const enComunidad = esComunidad(r);
 
-            // Ingresos
             if (estExp.includes('NUEVO') || estExp.includes('PRIMERA')) {
                 primeraVezSet.add(pac);
                 if (enComunidad) ingresosComunidadSet.add(pac);
@@ -1905,16 +2371,10 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 else ingresosUrbanoSet.add(pac);
             }
 
-            // Asistencias, modalidades y menores
             if (estatusCita === 'ASISTIÓ') {
                 terapiasOtorgadas++;
 
-                const modalidades = (r.servicio || '')
-                    .split(',')
-                    .map(s => s.trim().toUpperCase())
-                    .filter(Boolean);
-
-                modalidades.forEach(mod => {
+                (r.servicio || '').split(',').map(s => s.trim().toUpperCase()).filter(Boolean).forEach(mod => {
                     if (mod.includes('COMPRESA')) sesionesCompresas++;
                     if (mod.includes('ELECTRO')) sesionesElectro++;
                     if (mod.includes('MECANO')) sesionesMecano++;
@@ -1938,7 +2398,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 }
             }
 
-            // Altas
             if (estExp.includes('MEJORI') || estExp.includes('ALTA')) {
                 if (!altasMejoriaSet.has(pac)) {
                     altasMejoriaSet.add(pac);
@@ -1959,10 +2418,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             let ganador = 'N/A';
             let max = 0;
             Object.entries(mapa).forEach(([nombre, cant]) => {
-                if (cant > max) {
-                    max = cant;
-                    ganador = nombre;
-                }
+                if (cant > max) { max = cant; ganador = nombre; }
             });
             return { nombre: ganador, total: max };
         };
@@ -2035,10 +2491,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         `;
     };
 
-
-    // ==========================================
-    // REPORTE DIF ESTATAL
-    // ==========================================
+    // --- REPORTE DIF ESTATAL ---
     window.generarReporteDiarioCrisver = () => {
         const contenedor = document.getElementById('contenidoReporteEstatal');
         if (!contenedor) return;
@@ -2062,7 +2515,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             if (es1a) t1a++;
             if (esSub) tSub++;
 
-            const tipoT = (r.servicio || r.tipo_terapia || '').toLowerCase();
+            const tipoT = (r.servicio || '').toLowerCase();
             const hidro = tipoT.includes('hidro') ? 'X' : '';
             const comp = (tipoT.includes('compresa') || tipoT.includes('infrarrojo') || tipoT.includes('infrarojo')) ? 'X' : '';
             const para = tipoT.includes('parafina') ? 'X' : '';
@@ -2079,56 +2532,56 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
             filasHTML += `
                 <tr>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${index + 1}</td>
-                    <td style="border: 1px solid #000; padding: 3px;">${r.expediente || ''}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${r.edad || ''}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${esM}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${esF}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${es1a}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${esSub}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${hidro}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${comp}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${para}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${crio}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${electro}</td>
-                    <td style="border: 1px solid #000; text-align: center; padding: 3px;">${mecano}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${index + 1}</td>
+                    <td style="border: 1px solid #000; padding: 4px;">${r.expediente || ''}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${r.edad || ''}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${esM}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${esF}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${es1a}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${esSub}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${hidro}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${comp}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${para}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${crio}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${electro}</td>
+                    <td style="border: 1px solid #000; text-align: center; padding: 4px;">${mecano}</td>
                 </tr>
             `;
         });
 
         contenedor.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;" class="no-print">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;" class="no-print">
                 <h3 style="margin: 0; color: #0284c7;"><i class="fas fa-file-alt"></i> Vista Previa: SISP-15 (Diario - Asistencias Efectivas)</h3>
                 <button type="button" onclick="window.imprimirSeccionReporte('contenidoReporteEstatal')" style="background: #0284c7; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
                     <i class="fas fa-print"></i> Imprimir Este Reporte
                 </button>
             </div>
-            <div style="background: white; padding: 15px; font-family: Arial, sans-serif; color: #000; font-size: 11px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <div style="background: white; padding: 15px; font-family: Arial, sans-serif; color: #000; font-size: 11px; border: 1px solid #cbd5e1; border-radius: 6px; overflow-x: auto;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 8px;">
                     <div><b>SALUD / DIF NACIONAL</b><br>DIRECCIÓN GENERAL DE REHABILITACIÓN</div>
                     <div style="text-align: right;"><b>SISP-15</b><br>REGISTRO DIARIO DE TERAPIA FÍSICA</div>
                 </div>
-                <div style="margin-bottom: 8px; display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 10px; border: 1px solid #000; padding: 5px;">
+                <div style="margin-bottom: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border: 1px solid #000; padding: 6px;">
                     <div><b>Fecha:</b> ${fechaFiltro}</div>
                     <div><b>Centro:</b> CRISAT - DIF MUNICIPAL</div>
                     <div><b>Total Asistencias:</b> ${registrosDia.length}</div>
                 </div>
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
-                        <tr style="background: #e2e8f0;">
-                            <th style="border: 1px solid #000; padding: 3px;">No. Folio</th>
-                            <th style="border: 1px solid #000; padding: 3px;">No. Expediente</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Edad</th>
-                            <th style="border: 1px solid #000; padding: 3px;">H</th>
-                            <th style="border: 1px solid #000; padding: 3px;">M</th>
-                            <th style="border: 1px solid #000; padding: 3px;">1a Vez</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Subs.</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Hidro</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Compresas</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Parafina</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Crio</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Electro</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Mecano</th>
+                        <tr style="background: #e2e8f0; color: #000;">
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">No. Folio</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">No. Expediente</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">Edad</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">H</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">M</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">1a Vez</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">Subs.</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">Hidro</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">Compresas</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">Parafina</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">Crio</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">Electro</th>
+                            <th style="border: 1px solid #000; padding: 4px; background:#e2e8f0; color:#000;">Mecano</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -2136,7 +2589,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                     </tbody>
                     <tfoot>
                         <tr style="background: #f1f5f9; font-weight: bold;">
-                            <td colspan="3" style="border: 1px solid #000; text-align: right; padding: 3px;">TOTAL:</td>
+                            <td colspan="3" style="border: 1px solid #000; text-align: right; padding: 4px;">TOTAL:</td>
                             <td style="border: 1px solid #000; text-align: center;">${tM}</td>
                             <td style="border: 1px solid #000; text-align: center;">${tF}</td>
                             <td style="border: 1px solid #000; text-align: center;">${t1a}</td>
@@ -2180,19 +2633,16 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
         const registrosCorte = cacheRegistros.filter(r => {
             if (!r.fecha_ISO) return false;
-            const esRango = r.fecha_ISO >= fInicio && r.fecha_ISO <= fFin;
-            const asistio = (r.estatus || '').toUpperCase() === 'ASISTIÓ';
-            return esRango && asistio;
+            return r.fecha_ISO >= fInicio && r.fecha_ISO <= fFin && (r.estatus || '').toUpperCase() === 'ASISTIÓ';
         });
 
         let hidro = 0, compInfr = 0, crio = 0, para = 0, electroTot = 0, mecanoTot = 0;
         let fisio1a = 0, fisioSubs = 0;
-
         let causasMap = {};
         let pacientesPrimeraVezSet = new Set();
 
         registrosCorte.forEach(r => {
-            const tipoT = (r.servicio || r.tipo_terapia || '').toLowerCase();
+            const tipoT = (r.servicio || '').toLowerCase();
             if (tipoT.includes('hidro')) hidro++;
             if (tipoT.includes('compresa') || tipoT.includes('infrarrojo') || tipoT.includes('infrarojo')) compInfr++;
             if (tipoT.includes('crio')) crio++;
@@ -2236,7 +2686,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
         let tablaEdades = rangos.map(rg => ({ label: rg.label, h: 0, m: 0 }));
         registrosCorte.forEach(r => {
-            let edad = parseFloat(r.edad);
+            const edad = parseFloat(r.edad);
             if (isNaN(edad)) return;
             const sexo = (r.sexo || '').toUpperCase();
             const esH = sexo.startsWith('H') || (sexo.startsWith('M') && !sexo.startsWith('MA'));
@@ -2251,20 +2701,20 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         });
 
         contenedor.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;" class="no-print">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;" class="no-print">
                 <h3 style="margin: 0; color: #0d9488;"><i class="fas fa-file-medical-alt"></i> Vista Previa: SISP-1 (Mensual - Sesiones Efectivas)</h3>
                 <button type="button" onclick="window.imprimirSeccionReporte('contenidoReporteEstatal')" style="background: #0d9488; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
                     <i class="fas fa-print"></i> Imprimir Este Reporte
                 </button>
             </div>
-            <div style="background: white; padding: 20px; font-family: Arial, sans-serif; color: #000; font-size: 11px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <div style="background: white; padding: 20px; font-family: Arial, sans-serif; color: #000; font-size: 11px; border: 1px solid #cbd5e1; border-radius: 6px; overflow-x: auto;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px;">
                     <div><b>SALUD / DIF NACIONAL</b><br>UNIDAD DE ASISTENCIA E INTEGRACIÓN SOCIAL</div>
                     <div style="text-align: right;"><b>SISP-1 (REGISTRO MENSUAL DE UBR)</b><br>PERIODO: 14 DE ${nombresMeses[mesAnt].toUpperCase()} AL 13 DE ${nombresMeses[mesEval].toUpperCase()} DE ${anioEval}</div>
                 </div>
 
                 <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
-                    <tr style="background: #e2e8f0;"><th colspan="4" style="border: 1px solid #000; padding: 5px;">TERAPIA FÍSICA (ASISTENCIAS REALES)</th></tr>
+                    <tr><th colspan="4" style="border: 1px solid #000; padding: 5px; background:#e2e8f0; color:#000;">TERAPIA FÍSICA (ASISTENCIAS REALES)</th></tr>
                     <tr style="text-align: center;">
                         <td style="border: 1px solid #000; padding: 5px;">1a. Vez: <b>${fisio1a}</b></td>
                         <td style="border: 1px solid #000; padding: 5px;">Subs.: <b>${fisioSubs}</b></td>
@@ -2274,7 +2724,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 </table>
 
                 <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
-                    <tr style="background: #e2e8f0;"><th colspan="6" style="border: 1px solid #000; padding: 5px;">TIPO DE ATENCIÓN (MODALIDADES APLICADAS)</th></tr>
+                    <tr><th colspan="6" style="border: 1px solid #000; padding: 5px; background:#e2e8f0; color:#000;">TIPO DE ATENCIÓN (MODALIDADES APLICADAS)</th></tr>
                     <tr style="text-align: center;">
                         <td style="border: 1px solid #000; padding: 5px;">Hidroterapia: <b>${hidro}</b></td>
                         <td style="border: 1px solid #000; padding: 5px;">C.H.C / Infrarrojo: <b>${compInfr}</b></td>
@@ -2286,13 +2736,18 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 </table>
 
                 <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
-                    <tr style="background: #e2e8f0;"><th colspan="2" style="border: 1px solid #000; padding: 5px;">PRINCIPALES CAUSAS DE ATENCIÓN (TOP 5 - 1a VEZ)</th></tr>
-                    ${top5Causas.map(([c, cant]) => `<tr><td style="border: 1px solid #000; padding: 4px;">${c}</td><td style="border: 1px solid #000; padding: 4px; text-align: right;"><b>${cant}</b></td></tr>`).join('') || '<tr><td colspan="2" style="border: 1px solid #000; text-align: center;">Sin registros de primera vez en este rango de fechas</td></tr>'}
+                    <tr><th colspan="2" style="border: 1px solid #000; padding: 5px; background:#e2e8f0; color:#000;">PRINCIPALES CAUSAS DE ATENCIÓN (TOP 5 - 1a VEZ)</th></tr>
+                    ${top5Causas.map(([c, cant]) => `<tr><td style="border: 1px solid #000; padding: 4px;">${c}</td><td style="border: 1px solid #000; padding: 4px; text-align: right;"><b>${cant}</b></td></tr>`).join('') || '<tr><td colspan="2" style="border: 1px solid #000; text-align: center; padding: 6px;">Sin registros de primera vez en este rango de fechas</td></tr>'}
                 </table>
 
                 <table style="width: 100%; border-collapse: collapse;">
-                    <tr style="background: #e2e8f0;"><th colspan="4" style="border: 1px solid #000; padding: 5px;">GRUPOS ETARIOS</th></tr>
-                    <tr><th style="border: 1px solid #000; padding: 4px;">Rango de Edad</th><th style="border: 1px solid #000; padding: 4px;">Hombres (H)</th><th style="border: 1px solid #000; padding: 4px;">Mujeres (M)</th><th style="border: 1px solid #000; padding: 4px;">Total</th></tr>
+                    <tr><th colspan="4" style="border: 1px solid #000; padding: 5px; background:#e2e8f0; color:#000;">GRUPOS ETARIOS</th></tr>
+                    <tr>
+                        <th style="border: 1px solid #000; padding: 4px; background:#f1f5f9; color:#000;">Rango de Edad</th>
+                        <th style="border: 1px solid #000; padding: 4px; background:#f1f5f9; color:#000;">Hombres (H)</th>
+                        <th style="border: 1px solid #000; padding: 4px; background:#f1f5f9; color:#000;">Mujeres (M)</th>
+                        <th style="border: 1px solid #000; padding: 4px; background:#f1f5f9; color:#000;">Total</th>
+                    </tr>
                     ${tablaEdades.map(e => `<tr><td style="border: 1px solid #000; padding: 3px;">${e.label}</td><td style="border: 1px solid #000; padding: 3px; text-align: center;">${e.h}</td><td style="border: 1px solid #000; padding: 3px; text-align: center;">${e.m}</td><td style="border: 1px solid #000; padding: 3px; text-align: center; font-weight: bold;">${e.h + e.m}</td></tr>`).join('')}
                 </table>
             </div>
@@ -2368,31 +2823,31 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         });
 
         contenedor.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;" class="no-print">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;" class="no-print">
                 <h3 style="margin: 0; color: #7c3aed;"><i class="fas fa-file-invoice"></i> Vista Previa: SISP-19 (Altas y Bajas Oficiales)</h3>
                 <button type="button" onclick="window.imprimirSeccionReporte('contenidoReporteEstatal')" style="background: #7c3aed; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
                     <i class="fas fa-print"></i> Imprimir Este Reporte
                 </button>
             </div>
-            <div style="background: white; padding: 15px; font-family: Arial, sans-serif; color: #000; font-size: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <div style="background: white; padding: 15px; font-family: Arial, sans-serif; color: #000; font-size: 10px; border: 1px solid #cbd5e1; border-radius: 6px; overflow-x: auto;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 8px;">
                     <div><b>SALUD / DIF NACIONAL</b><br>DIRECCIÓN GENERAL DE REHABILITACIÓN</div>
                     <div style="text-align: right;"><b>SISP-19</b><br>INFORME MENSUAL DE ALTAS (DEL 14 AL 13)</div>
                 </div>
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
-                        <tr style="background: #e2e8f0;">
-                            <th style="border: 1px solid #000; padding: 3px;">No. Folio</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Expediente</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Edad</th>
-                            <th style="border: 1px solid #000; padding: 3px;">H</th>
-                            <th style="border: 1px solid #000; padding: 3px;">M</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Servicio</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Definitiva</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Mejoría</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Deserción</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Fallecimiento</th>
-                            <th style="border: 1px solid #000; padding: 3px;">Referencia</th>
+                        <tr>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">No. Folio</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">Expediente</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">Edad</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">H</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">M</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">Servicio</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">Definitiva</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">Mejoría</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">Deserción</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">Fallecimiento</th>
+                            <th style="border: 1px solid #000; padding: 3px; background:#e2e8f0; color:#000;">Referencia</th>
                         </tr>
                     </thead>
                     <tbody>
