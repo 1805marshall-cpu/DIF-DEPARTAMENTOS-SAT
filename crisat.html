@@ -36,7 +36,7 @@
             border-collapse: collapse; 
             font-size: 0.85rem; 
             table-layout: auto; 
-            min-width: 950px; 
+            min-width: 980px; 
         }
         th { 
             background-color: var(--crisat); 
@@ -49,7 +49,7 @@
             padding: 12px 10px; 
             border-bottom: 1px solid #e2e8f0; 
             vertical-align: top; 
-            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .badge { padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.7rem; display: inline-block; margin-top: 5px; }
@@ -105,7 +105,6 @@
         .checkbox-group-inline .checkbox-item { padding: 6px 15px; font-size: 0.75rem; gap: 4px; white-space: nowrap; }
         .checkbox-group-inline .checkbox-item:has(input:checked) { background-color: #e0f2fe; border-color: var(--crisat); color: #0369a1; font-weight: 700; }
     </style>
-
 </head>
 <body>
 
@@ -360,7 +359,7 @@
                             <th style="min-width: 150px;">Dirección / Ubicación</th>
                             <th style="width: 110px;">Terapeuta</th>
                             <th style="width: 180px;">Valoración Discapacidad</th>
-                            <th style="width: 150px;">Terapias</th>
+                            <th style="min-width: 175px;">Terapias</th>
                             <th style="width: 110px;">Cuota / Est.</th>
                             <th style="width: 130px;" class="no-print">Acciones</th>
                         </tr>
@@ -428,6 +427,7 @@
             <div id="contenidoReporteMunicipal"></div>
         </div>
     </div>
+
     <!-- VISTA 3: Reporte DIF Estatal -->
     <div id="vistaEstatal" class="vista-seccion" style="display: none; margin-top: 20px;">
         <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0;">
@@ -463,6 +463,7 @@
             </div>
         </div>
     </div>
+</div>
 
 <!-- MODALES -->
 <div id="modalConfirm" class="modal">
@@ -533,10 +534,6 @@
     </div>
 </div>
 
-<div style="display: none;">
-    <div id="contenidoReporteDiarioCrisver"></div>
-    <div id="contenidoReporteAltasCrisver"></div>
-</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, where, serverTimestamp, writeBatch, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -553,6 +550,50 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
     let paginaActual = 1;
     let filasPorPagina = 10;
     let guardando = false;
+
+    // Plantilla base de #modalReprogramar para restaurarla si fue sobrescrita
+    const PLANTILLA_MODAL_REPROGRAMAR = `
+        <div class="modal-content">
+            <div class="modal-header" style="color: var(--crisat);">
+                <i class="fas fa-calendar-alt"></i> Programar Próxima Cita
+            </div>
+            <p id="txtReprogramarInfo" style="font-size:0.9rem; margin-bottom:15px;"></p>
+            
+            <div class="field" style="margin-bottom: 12px;">
+                <label>Fecha de la Nueva Cita:</label>
+                <input type="date" id="reprog_fecha">
+            </div>
+
+            <div class="field" style="margin-bottom: 12px;">
+                <label>Terapeuta Asignado para la Próxima Cita:</label>
+                <select id="reprog_terapeuta">
+                    <option value="">-- SELECCIONE --</option>
+                    <option value="Nelly">Nelly</option>
+                    <option value="Pamela">Pamela</option>
+                    <option value="Oscar">Oscar</option>
+                    <option value="Gena">Gena</option>
+                    <option value="Luis">Luis</option>
+                    <option value="Javier">Javier</option>
+                </select>
+            </div>
+
+            <div class="modal-btn-row" style="margin-top: 20px;">
+                <button class="btn-modal" style="background:#e2e8f0; color:#334155;" id="btnReprogNo">No Agendar</button>
+                <button class="btn-modal" style="background:var(--crisat); color:white;" id="btnReprogSi">
+                    <i class="fas fa-check-circle"></i> Agendar Próxima Cita
+                </button>
+            </div>
+        </div>
+    `;
+
+    function restaurarModalReprogramarBase() {
+        const modal = document.getElementById('modalReprogramar');
+        if (!modal) return null;
+        if (!document.getElementById('txtReprogramarInfo') || !document.getElementById('btnReprogSi') || !document.getElementById('btnReprogNo')) {
+            modal.innerHTML = PLANTILLA_MODAL_REPROGRAMAR;
+        }
+        return modal;
+    }
 
     // --- SESIÓN ---
     const sesionActiva = sessionStorage.getItem('sesion_activa') || localStorage.getItem('activeUser');
@@ -599,12 +640,19 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
     window.mostrarConfirmacion = (titulo, mensaje) => {
         return new Promise((resolve) => {
             const modal = document.getElementById('modalConfirm');
-            document.getElementById('modalConfirmTitulo').innerHTML = `<i class="fas fa-question-circle"></i> ${titulo}`;
-            document.getElementById('modalConfirmMensaje').innerText = mensaje;
+            if (!modal) return resolve(false);
+            const tituloEl = document.getElementById('modalConfirmTitulo');
+            const msgEl = document.getElementById('modalConfirmMensaje');
+            if (tituloEl) tituloEl.innerHTML = `<i class="fas fa-question-circle"></i> ${titulo}`;
+            if (msgEl) msgEl.innerText = mensaje;
             modal.style.display = 'flex';
 
             const btnAceptar = document.getElementById('btnConfirmAceptar');
             const btnCancelar = document.getElementById('btnConfirmCancelar');
+            if (!btnAceptar || !btnCancelar) {
+                modal.style.display = 'none';
+                return resolve(false);
+            }
 
             const limpiar = () => {
                 modal.style.display = 'none';
@@ -622,20 +670,27 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
     window.solicitarReprogramacionModal = (proximaFecha, terapeutaActual, textoAccion, nombrePaciente, estatusActual = 'EN TRATAMIENTO') => {
         return new Promise((resolve) => {
-            const modal = document.getElementById('modalReprogramar');
-            document.getElementById('txtReprogramarInfo').innerText = `El paciente ${nombrePaciente} ${textoAccion} su cita.`;
-            document.getElementById('reprog_fecha').value = proximaFecha;
+            const modal = restaurarModalReprogramarBase();
+            if (!modal) return resolve({ agendar: false });
+
+            const infoEl = document.getElementById('txtReprogramarInfo');
+            if (infoEl) infoEl.innerText = `El paciente ${nombrePaciente} ${textoAccion} su cita.`;
+
+            const fechaInput = document.getElementById('reprog_fecha');
+            if (fechaInput) fechaInput.value = proximaFecha;
 
             const selectTerapeuta = document.getElementById('reprog_terapeuta');
-            let encontrada = false;
-            for (let i = 0; i < selectTerapeuta.options.length; i++) {
-                if (selectTerapeuta.options[i].value.toUpperCase() === (terapeutaActual || '').toUpperCase()) {
-                    selectTerapeuta.value = selectTerapeuta.options[i].value;
-                    encontrada = true;
-                    break;
+            if (selectTerapeuta) {
+                let encontrada = false;
+                for (let i = 0; i < selectTerapeuta.options.length; i++) {
+                    if (selectTerapeuta.options[i].value.toUpperCase() === (terapeutaActual || '').toUpperCase()) {
+                        selectTerapeuta.value = selectTerapeuta.options[i].value;
+                        encontrada = true;
+                        break;
+                    }
                 }
+                if (!encontrada) selectTerapeuta.value = "";
             }
-            if (!encontrada) selectTerapeuta.value = "";
 
             const selectEstatus = document.getElementById('reprog_estatus');
             if (selectEstatus) {
@@ -646,6 +701,10 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
             const btnSi = document.getElementById('btnReprogSi');
             const btnNo = document.getElementById('btnReprogNo');
+            if (!btnSi || !btnNo) {
+                modal.style.display = 'none';
+                return resolve({ agendar: false });
+            }
 
             const limpiar = () => {
                 modal.style.display = 'none';
@@ -654,8 +713,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             };
 
             const onSi = () => {
-                const nuevaFecha = document.getElementById('reprog_fecha').value;
-                const nuevoTerapeuta = document.getElementById('reprog_terapeuta').value;
+                const nuevaFecha = document.getElementById('reprog_fecha')?.value || '';
+                const nuevoTerapeuta = document.getElementById('reprog_terapeuta')?.value || '';
                 const nuevoEstatus = selectEstatus ? selectEstatus.value : 'EN TRATAMIENTO';
 
                 limpiar();
@@ -757,7 +816,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         window.mostrarToast("Formulario vaciado y listo para una nueva captura.", "info");
     };
 
-    // --- CONSTRUCCIÓN DEL OBJETO DE DATOS DEL FORMULARIO ---
     function obtenerDatosFormulario() {
         const serviciosSeleccionados = Array.from(document.querySelectorAll('.check-serv:checked'))
             .map(cb => cb.value)
@@ -799,17 +857,14 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             tipo_ubicacion: tipoUbicacion,
             servicio: serviciosSeleccionados,
             dias_atencion: diasSeleccionados,
-            
             discapacidad: document.getElementById('discapacidad')?.value || 'no',
             tipo_discapacidad: tiposDiscapacidad,
             grado: document.getElementById('grado')?.value || '',
             duracion: document.getElementById('duracion')?.value || '',
-            
             timestamp: serverTimestamp()
         };
     }
 
-    // --- Cargar datos para edición ---
     window.prepararEdicion = (id) => {
         const r = cacheRegistros.find(item => item.id === id);
         if (!r) return;
@@ -931,7 +986,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         }
 
         try {
-            document.getElementById('fecha_captura').value = window.obtenerFechaLocal();
+            const elCaptura = document.getElementById('fecha_captura');
+            if (elCaptura) elCaptura.value = window.obtenerFechaLocal();
             
             const camposRequeridos = {
                 'fecha_cita': 'Fecha de la Cita',
@@ -964,8 +1020,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 inputCuota.style.borderColor = "#d1d5db";
             }
 
-            const idActual = document.getElementById('editId').value;
-            const fechaCitaIndividual = document.getElementById('fecha_cita').value;
+            const idActual = document.getElementById('editId')?.value || '';
+            const fechaCitaIndividual = document.getElementById('fecha_cita')?.value || '';
 
             const elMasiva = document.getElementById('masiva_fechas');
             const textoFechas = elMasiva && elMasiva.value ? elMasiva.value.trim() : "";
@@ -980,7 +1036,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 );
                 if (confirmarAlta) {
                     datos.estatus_expediente = "ALTA MÉDICA";
-                    document.getElementById('estatus_expediente').value = "ALTA MÉDICA";
+                    const elEstExp = document.getElementById('estatus_expediente');
+                    if (elEstExp) elEstExp.value = "ALTA MÉDICA";
                 }
             }
 
@@ -1083,23 +1140,15 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
 
     window.abrirModalFaltas = (expediente, nombre) => {
         expedienteSeleccionadoModal = expediente;
-        
         const elNombreModal = document.getElementById('nombreModal');
-        if (elNombreModal) {
-            elNombreModal.innerText = nombre;
-        }
-
+        if (elNombreModal) elNombreModal.innerText = nombre;
         const elModalFaltas = document.getElementById('modalFaltas');
-        if (elModalFaltas) {
-            elModalFaltas.style.display = 'flex';
-        }
+        if (elModalFaltas) elModalFaltas.style.display = 'flex';
     };
 
     window.cerrarModal = () => {
         const elModalFaltas = document.getElementById('modalFaltas');
-        if (elModalFaltas) {
-            elModalFaltas.style.display = 'none';
-        }
+        if (elModalFaltas) elModalFaltas.style.display = 'none';
         expedienteSeleccionadoModal = null;
     };
 
@@ -1155,13 +1204,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         const inputFecha = document.getElementById('filtroFecha');
         if (inputFecha) inputFecha.value = '';
         window.filtrarYRenderizar();
-    };
-
-    window.prepararNuevaCitaConEstatus = function(expediente, estatusActual) {
-        const selectEstatusFormulario = document.getElementById('estatus_expediente') || document.getElementById('nuevoEstatusModal');
-        if (selectEstatusFormulario) {
-            selectEstatusFormulario.value = estatusActual || "EN TRATAMIENTO";
-        }
     };
 
     // ==========================================
@@ -1328,9 +1370,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         if (contPaginas) contPaginas.innerHTML = ''; 
     };
 
-
     // ==========================================
-    // 2. ACCIÓN: ASISTIÓ (Modal para programar próxima cita)
+    // 2. ACCIÓN: ASISTIÓ
     // ==========================================
     window.marcarComoAsistio = async function(idRegistroCita) {
         try {
@@ -1423,16 +1464,16 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 });
                 window.mostrarToast(`✅ Próxima cita agendada con éxito para el ${nuevaFecha}.`, "success");
             }
-            document.getElementById('modalReprogramar').style.display = 'none';
+            const modal = document.getElementById('modalReprogramar');
+            if (modal) modal.style.display = 'none';
             window.filtrarYRenderizar();
         } catch (e) {
             window.mostrarToast("Error al agendar: " + e.message, "danger");
         }
     };
 
-
     // ==========================================
-    // 3. ACCIÓN: JUSTIFICAR (Modal con leyenda y estatus)
+    // 3. ACCIÓN: JUSTIFICAR
     // ==========================================
     window.abrirModalReagendarYStatus = function(idRegistro, expedienteActual, nombrePaciente, estatusActual) {
         const modalContainer = document.getElementById('modalReprogramar');
@@ -1488,12 +1529,11 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         modalContainer.style.display = 'flex';
     };
 
-        window.guardarJustificacionYReagendar = async function(idRegistro) {
+    window.guardarJustificacionYReagendar = async function(idRegistro) {
         const motivo = document.getElementById('modal_motivo_justificacion')?.value.trim().toUpperCase() || 'FALTA JUSTIFICADA';
-        const nuevoEstatusExp = document.getElementById('modal_nuevo_estatus_exp')?.value;
+        const nuevoEstatusExp = document.getElementById('modal_nuevo_estatus_exp')?.value || 'EN TRATAMIENTO';
         const nuevaFechaCita = document.getElementById('modal_justifica_fecha')?.value;
 
-        // Validar si el nuevo estatus es un cierre de ciclo (Alta o Baja)
         const esCierreTratamiento = nuevoEstatusExp.includes('ALTA') || nuevoEstatusExp.includes('BAJA') || nuevoEstatusExp.includes('MEJORI') || nuevoEstatusExp.includes('DESERCI');
 
         try {
@@ -1504,14 +1544,12 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             const dataActual = docSnap.data();
             const expedientePaciente = dataActual.expediente;
 
-            // 1. Actualizamos el registro actual
             await updateDoc(docRef, {
                 justificacion: motivo,
                 estatus_expediente: nuevoEstatusExp,
                 estatus: "FALTÓ"
             });
 
-            // 2. Actualizamos el estatus del expediente en *todos* los registros históricos de este paciente
             if (expedientePaciente && nuevoEstatusExp) {
                 const q = query(collection(db, "registros_generales"), where("expediente", "==", expedientePaciente));
                 const querySnapshot = await getDocs(q);
@@ -1521,9 +1559,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                     const datosDoc = documento.data();
                     let updateData = { estatus_expediente: nuevoEstatusExp };
 
-                    // Opcional recomendado: Si es un cierre de tratamiento, cancelamos/actualizamos también cualquier cita futura que estuviera "PENDIENTE"
                     if (esCierreTratamiento && datosDoc.estatus === "PENDIENTE") {
-                        updateData.estatus = "CANCELADO"; // O el estatus que prefieras para limpiar pendientes futuros
+                        updateData.estatus = "CANCELADO";
                         updateData.justificacion = `CANCELADO POR: ${nuevoEstatusExp}`;
                     }
 
@@ -1532,7 +1569,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 await batch.commit();
             }
 
-            // 3. Solo permitimos agendar nueva cita si NO es un cierre de tratamiento
             if (nuevaFechaCita && !esCierreTratamiento) {
                 await addDoc(collection(db, "registros_generales"), {
                     ...dataActual,
@@ -1549,7 +1585,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 window.mostrarToast("✅ Falta justificada correctamente.", "success");
             }
 
-            document.getElementById('modalReprogramar').style.display = 'none';
+            const modal = document.getElementById('modalReprogramar');
+            if (modal) modal.style.display = 'none';
             window.filtrarYRenderizar();
 
         } catch (error) {
@@ -1557,9 +1594,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         }
     };
 
-
     // ==========================================
-    // 4. ACCIÓN: FALTÓ (Confirma la falta y pregunta si desea reagendar)
+    // 4. ACCIÓN: FALTÓ
     // ==========================================
     window.marcarComoFalto = async function(idRegistroCita) {
         try {
@@ -1630,14 +1666,14 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
                 window.mostrarToast("⚠️ Falta confirmada correctamente.", "warning");
             }
 
-            document.getElementById('modalReprogramar').style.display = 'none';
+            const modal = document.getElementById('modalReprogramar');
+            if (modal) modal.style.display = 'none';
             window.filtrarYRenderizar();
 
         } catch (e) {
             window.mostrarToast("Error al guardar: " + e.message, "danger");
         }
     };
-
 
     // ==========================================
     // 5. FUNCIÓN AUXILIAR: REVERTIR ESTATUS A PENDIENTE
@@ -1647,7 +1683,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             const refCita = doc(db, "registros_generales", idRegistroCita);
             await updateDoc(refCita, { estatus: "PENDIENTE", justificacion: "" });
             
-            document.getElementById('modalReprogramar').style.display = 'none';
+            const modal = document.getElementById('modalReprogramar');
+            if (modal) modal.style.display = 'none';
             window.mostrarToast("↩️ Estatus revertido a PENDIENTE correctamente.", "info");
             window.filtrarYRenderizar();
         } catch (error) {
@@ -1655,18 +1692,8 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         }
     };
 
-
-
     // --- INICIALIZACIÓN DE EVENTOS ---
     document.addEventListener('DOMContentLoaded', () => {
-        const formCrisat = document.getElementById('formCrisat');
-        if (formCrisat) {
-            formCrisat.addEventListener('submit', procesarFormulario);
-        } else {
-            const btnGuardar = document.getElementById('btnGuardar');
-            if (btnGuardar) btnGuardar.addEventListener('click', procesarFormulario);
-        }
-
         const inputCurp = document.getElementById('curp');
         if (inputCurp) {
             inputCurp.addEventListener('input', (e) => window.autocompletarPorCurp(e.target.value));
@@ -1737,7 +1764,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
     };
 
     // ==========================================
-    // REPORTE DIF MUNICIPAL (DÍA, MES, RANGO Y AÑO)
+    // REPORTE DIF MUNICIPAL
     // ==========================================
     window.toggleTipoFiltroMunicipal = () => {
         const selector = document.getElementById('tipoFiltroMunicipal');
@@ -1754,6 +1781,10 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         if (contAnio) contAnio.style.display = tipo === 'anio' ? 'block' : 'none';
 
         window.generarReporteMunicipal();
+    };
+
+    window.imprimirReporteMunicipal = () => {
+        window.imprimirSeccionReporte('contenidoReporteMunicipal');
     };
 
     window.generarReporteMunicipal = function() {
@@ -1776,212 +1807,243 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         const mesObjetivo = mesFiltro || hoyLocal.substring(0, 7);
 
         const nombresMeses = {
-            '01': 'ENERO', '02': 'FEBRERO', '03': 'MARZO', '04': 'ABRIL',
-            '05': 'MAYO', '06': 'JUNIO', '07': 'JULIO', '08': 'AGOSTO',
-            '09': 'SEPTIEMBRE', '10': 'OCTUBRE', '11': 'NOVIEMBRE', '12': 'DICIEMBRE'
+            '01': 'enero', '02': 'febrero', '03': 'marzo', '04': 'abril',
+            '05': 'mayo', '06': 'junio', '07': 'julio', '08': 'agosto',
+            '09': 'septiembre', '10': 'octubre', '11': 'noviembre', '12': 'diciembre'
         };
 
-        let nombreMesTexto = "DEL PERIODO";
+        let periodoTexto = `del mes de ${nombresMeses[mesObjetivo.split('-')[1]] || 'noviembre'}`;
+        let esQuincena = false;
 
-        // --- FILTRADO SEGÚN LA OPCIÓN SELECCIONADA ---
-        let registrosPeriodo = cacheRegistros.filter(r => {
+        const registrosPeriodo = cacheRegistros.filter(r => {
             const fechaReg = r.fecha_ISO || r.fecha_captura || '';
             if (!fechaReg) return false;
 
             if (tipoFiltro === 'dia') {
-                const diaTarget = diaFiltro || hoyLocal;
-                nombreMesTexto = `DEL DÍA ${diaTarget}`;
-                return fechaReg === diaTarget;
-            } else if (tipoFiltro === 'rango') {
+                const target = diaFiltro || hoyLocal;
+                periodoTexto = `del día ${target}`;
+                return fechaReg === target;
+            }
+            if (tipoFiltro === 'rango') {
                 if (fInicio && fFin) {
-                    nombreMesTexto = `DEL PERIODO DEL ${fInicio} AL ${fFin}`;
+                    esQuincena = true;
+                    periodoTexto = `del periodo del ${fInicio} al ${fFin}`;
                     return fechaReg >= fInicio && fechaReg <= fFin;
                 }
                 return true;
-            } else if (tipoFiltro === 'anio') {
-                const anioTarget = anioFiltro || hoyLocal.substring(0, 4);
-                nombreMesTexto = `DEL AÑO ${anioTarget}`;
-                return fechaReg.startsWith(anioTarget);
-            } else {
-                // Filtro Mensual (default)
-                if (mesObjetivo && mesObjetivo.includes('-')) {
-                    const [a, m] = mesObjetivo.split('-');
-                    nombreMesTexto = `DEL MES DE ${nombresMeses[m] || m} DE ${a}`;
-                }
-                return fechaReg.startsWith(mesObjetivo);
             }
+            if (tipoFiltro === 'anio') {
+                const target = anioFiltro || hoyLocal.substring(0, 4);
+                periodoTexto = `del año ${target}`;
+                return fechaReg.startsWith(target);
+            }
+            if (mesObjetivo.includes('-')) {
+                const [, m] = mesObjetivo.split('-');
+                periodoTexto = `del mes de ${nombresMeses[m] || m}`;
+            }
+            return fechaReg.startsWith(mesObjetivo);
         });
 
-        let totalIngresosPrimeraVez = 0;
-        let deComunidades = 0;
-        let deUrbanos = 0;
+        const clavePaciente = (r) => (r.expediente || r.curp || r.nombre_paciente || '').trim().toUpperCase();
+        const esComunidad = (r) => {
+            const tipo = (r.tipo_ubicacion || '').toUpperCase();
+            return tipo.includes('LOCALIDAD') || tipo.includes('COMUNIDAD');
+        };
+        const obtenerAnios = (edad) => {
+            if (typeof edad === 'number') return edad;
+            if (!edad) return null;
+            const match = String(edad).match(/(\d+)\s*a[ñn]o/i);
+            if (match) return parseInt(match[1], 10);
+            const n = parseFloat(edad);
+            return isNaN(n) ? null : n;
+        };
 
-        let compresas = 0;
-        let electroterapia = 0;
-        let mecanoterapia = 0;
+        // 1. Ingresos y ubicación
+        const primeraVezSet = new Set();
+        const reingresoSet = new Set();
+        const ingresosComunidadSet = new Set();
+        const ingresosUrbanoSet = new Set();
 
-        let menoresSet = new Set();
-        let ninasSet = new Set();
-        let ninosSet = new Set();
-        let menoresComunidades = new Set();
-        let menoresUrbanos = new Set();
-        let municipiosExternosMap = {};
+        // 2. Terapias y sesiones por modalidad
+        let terapiasOtorgadas = 0;
+        let sesionesCompresas = 0;
+        let sesionesElectro = 0;
+        let sesionesMecano = 0;
 
-        let altasMejorias = 0;
-        let altasDeserciones = 0;
-        let terapeutasMap = {};
+        // 3. Menores de edad
+        const menoresSet = new Set();
+        const ninasSet = new Set();
+        const ninosSet = new Set();
+        const menoresComunidadSet = new Set();
+        const menoresUrbanoSet = new Set();
+        const menoresExternosPorMuni = {};
 
-        let totalCuotaRecuperacion = 0;
-        let totalTerapiasBrindadas = 0;
-        let pacientesContadosPrimeraVez = new Set();
-        let pacientesAltasContados = new Set();
+        // 4. Altas y desempeño por terapeuta
+        const altasMejoriaSet = new Set();
+        const altasDesercionSet = new Set();
+        const conteoMejoriaTerapeuta = {};
+        const conteoDesercionTerapeuta = {};
 
         registrosPeriodo.forEach(r => {
-            const idPaciente = (r.expediente || r.curp || r.nombre_paciente || '').trim().toUpperCase();
+            const pac = clavePaciente(r);
+            if (!pac) return;
+
             const estatusCita = (r.estatus || '').toUpperCase();
             const estExp = (r.estatus_expediente || '').toUpperCase();
-            const tipoUbicacion = (r.tipo_ubicacion || '').toUpperCase();
-            const esComunidad = tipoUbicacion.includes('LOCALIDAD') || tipoUbicacion.includes('COMUNIDAD');
-            const municipioP = (r.localidad || r.municipio || 'SAN ANDRÉS TUXTLA').trim().toUpperCase();
-
-            // 1. SOLO SI ASISTIÓ: suma cobro y cuenta terapias brindadas
-            if (estatusCita === "ASISTIÓ") {
-                totalCuotaRecuperacion += parseFloat(r.monto || 0);
-                totalTerapiasBrindadas++;
-
-                const serv = (r.servicio || '').toUpperCase();
-                if (serv.includes('COMPRESA') || serv.includes('CALIENTE')) compresas++;
-                if (serv.includes('ELECTRO') || serv.includes('TENS') || serv.includes('ULTRASONIDO') || serv.includes('LASER')) electroterapia++;
-                if (serv.includes('MECANO') || serv.includes('MASAJE')) mecanoterapia++;
-            }
-
-            // 2. INGRESOS PRIMERA VEZ
-            if (estExp.includes('NUEVO') || estExp.includes('PRIMERA')) {
-                if (idPaciente && !pacientesContadosPrimeraVez.has(idPaciente)) {
-                    pacientesContadosPrimeraVez.add(idPaciente);
-                    totalIngresosPrimeraVez++;
-                    if (esComunidad) deComunidades++;
-                    else deUrbanos++;
-                }
-            }
-
-            // 3. MENORES Y MUNICIPIOS (Solo si asistió)
-            const edadNum = parseInt(r.edad || '-1', 10);
-            if (idPaciente && edadNum >= 0 && edadNum <= 14 && estatusCita === "ASISTIÓ") {
-                menoresSet.add(idPaciente);
-                const sexo = (r.sexo || '').toUpperCase();
-                if (sexo === 'M' || sexo.includes('FEM') || sexo.includes('MUJER')) {
-                    ninasSet.add(idPaciente);
-                } else {
-                    ninosSet.add(idPaciente);
-                }
-
-                if (esComunidad) menoresComunidades.add(idPaciente);
-                else menoresUrbanos.add(idPaciente);
-
-                if (!municipioP.includes('SAN ANDRÉS') && !municipioP.includes('TUXTLA')) {
-                    municipiosExternosMap[municipioP] = (municipiosExternosMap[municipioP] || 0) + 1;
-                }
-            }
-
-            // 4. ALTAS Y DESERCIONES (Basadas en el estatus del expediente)
             const terapeuta = (r.nombre_terapeuta || 'SIN ASIGNAR').trim().toUpperCase();
-            if (!terapeutasMap[terapeuta]) {
-                terapeutasMap[terapeuta] = { mejorias: 0, deserciones: 0 };
+            const municipio = (r.localidad || r.municipio || 'SAN ANDRÉS TUXTLA').trim().toUpperCase();
+            const enComunidad = esComunidad(r);
+
+            // Ingresos
+            if (estExp.includes('NUEVO') || estExp.includes('PRIMERA')) {
+                primeraVezSet.add(pac);
+                if (enComunidad) ingresosComunidadSet.add(pac);
+                else ingresosUrbanoSet.add(pac);
+            } else if (estExp.includes('REINGRESO')) {
+                reingresoSet.add(pac);
+                if (enComunidad) ingresosComunidadSet.add(pac);
+                else ingresosUrbanoSet.add(pac);
             }
 
-            if (idPaciente && !pacientesAltasContados.has(idPaciente + '-' + estExp)) {
-                if (estExp.includes('MEJORI') || estExp.includes('ALTA')) {
-                    pacientesAltasContados.add(idPaciente + '-' + estExp);
-                    altasMejorias++;
-                    terapeutasMap[terapeuta].mejorias++;
-                } else if (estExp.includes('DESERCI') || estExp.includes('BAJA')) {
-                    pacientesAltasContados.add(idPaciente + '-' + estExp);
-                    altasDeserciones++;
-                    terapeutasMap[terapeuta].deserciones++;
+            // Asistencias, modalidades y menores
+            if (estatusCita === 'ASISTIÓ') {
+                terapiasOtorgadas++;
+
+                const modalidades = (r.servicio || '')
+                    .split(',')
+                    .map(s => s.trim().toUpperCase())
+                    .filter(Boolean);
+
+                modalidades.forEach(mod => {
+                    if (mod.includes('COMPRESA')) sesionesCompresas++;
+                    if (mod.includes('ELECTRO')) sesionesElectro++;
+                    if (mod.includes('MECANO')) sesionesMecano++;
+                });
+
+                const anios = obtenerAnios(r.edad);
+                if (anios !== null && anios < 18) {
+                    menoresSet.add(pac);
+                    const sexo = (r.sexo || '').toUpperCase();
+                    if (sexo === 'M' || sexo.startsWith('F')) ninasSet.add(pac);
+                    else ninosSet.add(pac);
+
+                    if (enComunidad) {
+                        menoresComunidadSet.add(pac);
+                    } else if (!municipio.includes('SAN ANDRÉS TUXTLA') && !municipio.includes('SAN ANDRES TUXTLA')) {
+                        if (!menoresExternosPorMuni[municipio]) menoresExternosPorMuni[municipio] = new Set();
+                        menoresExternosPorMuni[municipio].add(pac);
+                    } else {
+                        menoresUrbanoSet.add(pac);
+                    }
+                }
+            }
+
+            // Altas
+            if (estExp.includes('MEJORI') || estExp.includes('ALTA')) {
+                if (!altasMejoriaSet.has(pac)) {
+                    altasMejoriaSet.add(pac);
+                    conteoMejoriaTerapeuta[terapeuta] = (conteoMejoriaTerapeuta[terapeuta] || 0) + 1;
+                }
+            } else if (estExp.includes('DESERCI') || estExp.includes('BAJA')) {
+                if (!altasDesercionSet.has(pac)) {
+                    altasDesercionSet.add(pac);
+                    conteoDesercionTerapeuta[terapeuta] = (conteoDesercionTerapeuta[terapeuta] || 0) + 1;
                 }
             }
         });
 
-        const totalSesiones = compresas + electroterapia + mecanoterapia;
-        const totalAltas = altasMejorias + altasDeserciones;
+        const totalSesiones = sesionesCompresas + sesionesElectro + sesionesMecano;
+        const totalAltas = altasMejoriaSet.size + altasDesercionSet.size;
 
-        let mejorTerapeuta = "N/A";
-        let maxMejorias = -1;
-        let deserciónTerapeuta = "N/A";
-        let maxDeserciones = -1;
+        const topTerapeuta = (mapa) => {
+            let ganador = 'N/A';
+            let max = 0;
+            Object.entries(mapa).forEach(([nombre, cant]) => {
+                if (cant > max) {
+                    max = cant;
+                    ganador = nombre;
+                }
+            });
+            return { nombre: ganador, total: max };
+        };
 
-        Object.entries(terapeutasMap).forEach(([nombre, data]) => {
-            if (data.mejorias > maxMejorias) {
-                maxMejorias = data.mejorias;
-                mejorTerapeuta = nombre;
-            }
-            if (data.deserciones > maxDeserciones) {
-                maxDeserciones = data.deserciones;
-                deserciónTerapeuta = nombre;
-            }
-        });
+        const topMejoria = topTerapeuta(conteoMejoriaTerapeuta);
+        const topDesercion = topTerapeuta(conteoDesercionTerapeuta);
 
-        const listaMunicipiosTexto = Object.keys(municipiosExternosMap).length > 0 
-            ? Object.keys(municipiosExternosMap).join(', ') 
-            : 'municipios aledaños';
+        const externosDetalle = Object.entries(menoresExternosPorMuni)
+            .map(([muni, setPac]) => `${setPac.size} de ${muni.charAt(0) + muni.slice(1).toLowerCase()}`)
+            .join(', ');
 
-        const urlEncabezado = 'Captura_de_pantalla_2026-02-05_a_la_s__10.27.47_a.m.-removebg-preview.png';
-        const urlPiePagina = 'Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png';
+        const bloqueMenoresHTML = esQuincena
+            ? ''
+            : `
+                <li style="margin-bottom: 12px;">
+                    Tenemos un total de <b>${menoresSet.size}</b> menores de edad, <b>${ninasSet.size}</b> niñas y <b>${ninosSet.size}</b> niños, <b>${menoresComunidadSet.size}</b> vienen de distintas comunidades${externosDetalle ? `, ${externosDetalle}` : ''} y <b>${menoresUrbanoSet.size}</b> son urbanos.
+                </li>
+            `;
+
+        const urlEscudo = 'Captura_de_pantalla_2026-02-05_a_la_s__10.27.47_a.m.-removebg-preview.png';
+        const urlCorazon = 'Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png';
 
         contenedor.innerHTML = `
-            <div style="background: white; padding: 30px 40px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; max-width: 900px; margin: 0 auto; line-height: 1.8; font-size: 0.95rem;">
-                <div style="text-align: center; border-bottom: 2px solid #cbd5e1; padding-bottom: 15px; margin-bottom: 25px;">
-                    <img src="${urlEncabezado}" alt="H. Ayuntamiento y DIF Municipal San Andrés Tuxtla" style="width: 100%; max-height: 90px; object-fit: contain;">
+            <div style="background: white; padding: 35px 50px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: 'Times New Roman', Georgia, serif; color: #000; max-width: 820px; margin: 0 auto; line-height: 1.55; font-size: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <img src="${urlEscudo}" alt="H. Ayuntamiento de San Andrés Tuxtla" style="height: 55px; object-fit: contain;">
+                    <img src="${urlCorazon}" alt="DIF San Andrés Tuxtla" style="height: 65px; object-fit: contain;">
                 </div>
 
-                <div style="margin-bottom: 25px;">
-                    <b style="font-size: 1.05rem;">Atención a:</b><br>
-                    <b style="font-size: 1.1rem; color: #0f172a;">Lic. Lorena González Kegel</b><br>
-                    <span style="color: #475569; font-weight: 600;">Directora del DIF Municipal</span>
+                <div style="margin-bottom: 22px; line-height: 1.35;">
+                    <b>Lic. Lorena González Kegel</b><br>
+                    <b>Directora del DIF Municipal</b>
                 </div>
 
-                <p style="margin-bottom: 20px;">
-                    Por medio de la presente entrego informe <b>${nombreMesTexto}</b> del CRISAT:
+                <p style="margin-bottom: 14px;">
+                    Por medio de la presente entrego informe ${periodoTexto} del CRISAT:
                 </p>
 
-                <ul style="list-style-type: disc; padding-left: 25px; margin-bottom: 30px;">
-                    <li style="margin-bottom: 12px;">Ingresaron <b>${totalIngresosPrimeraVez} pacientes</b> de primera vez.</li>
-                    <li style="margin-bottom: 12px;">De los ingresos <b>${deComunidades} son de comunidades</b> y <b>${deUrbanos} urbanos</b>.</li>
-                    <li style="margin-bottom: 12px;">Se otorgaron un total de <b>${totalTerapiasBrindadas.toLocaleString()} terapias efectivas</b>, alcanzando un total de <b>${totalSesiones.toLocaleString()} sesiones</b>: <u>${compresas.toLocaleString()} compresas</u>, <u>${electroterapia.toLocaleString()} electroterapia</u> y <u>${mecanoterapia.toLocaleString()} mecanoterapia</u>.</li>
-                    <li style="margin-bottom: 12px;">Tenemos un total de <b>${menoresSet.size} menores de edad</b>, <b>${ninasSet.size} niñas</b> y <b>${ninosSet.size} niños</b>, <b>${menoresComunidades.size} vienen de distintas comunidades</b>, <b>${Object.keys(municipiosExternosMap).length} de distintos municipios</b> (${listaMunicipiosTexto}) y <b>${menoresUrbanos.size} son urbanos</b>.</li>
-                    <li style="margin-bottom: 12px;">Se dieron de alta <b>${totalAltas} pacientes</b>, de los cuales <b>${altasMejorias} fueron mejorías</b> y <b>${altasDeserciones} deserciones</b>. El terapeuta con mayor número de mejorías fue <b>${mejorTerapeuta}</b> y con mayor número de deserciones fue <b>${deserciónTerapeuta}</b>.</li>
-                    <li style="margin-bottom: 12px;">Durante el periodo de ${nombreMesTexto.toLowerCase()} se entregó la cantidad total de <b>$${totalCuotaRecuperacion.toFixed(2)}</b> por concepto de cuotas de recuperación de terapias brindadas.</li>
-                    <li style="margin-bottom: 12px;">Se está registrando toda la información en el sistema web del CRISAT para corroborar su funcionalidad operativa y estadística.</li>
+                <ul style="list-style-type: disc; padding-left: 28px; margin: 0 0 38px 0;">
+                    <li style="margin-bottom: 12px;">
+                        Ingresaron <b>${primeraVezSet.size}</b> pacientes de primera vez${!esQuincena ? ` y <b>${reingresoSet.size}</b> reingreso` : ''}.<br>
+                        <span style="display: inline-block; margin-top: 4px; margin-left: 24px;">
+                            De los ingresos <b>${ingresosComunidadSet.size}</b> son de comunidades/localidades y <b>${ingresosUrbanoSet.size}</b> urbanos.
+                        </span>
+                    </li>
+
+                    <li style="margin-bottom: 12px;">
+                        Se otorgaron un total de <b>${terapiasOtorgadas.toLocaleString()}</b> terapias, las cuales estuvieron compuestas por múltiples sesiones de tratamiento, alcanzando un total de <b>${totalSesiones.toLocaleString()}</b> sesiones, en las siguientes modalidades: <b>${sesionesCompresas}</b> compresas, <b>${sesionesElectro}</b> electroterapia y <b>${sesionesMecano}</b> mecanoterapia.
+                    </li>
+
+                    ${bloqueMenoresHTML}
+
+                    <li style="margin-bottom: 12px;">
+                        Se dieron de alta <b>${totalAltas}</b> pacientes, de los cuales <b>${altasMejoriaSet.size}</b> fueron mejorías y <b>${altasDesercionSet.size}</b> deserciones.<br>
+                        <span style="display: inline-block; margin-top: 4px; margin-left: 24px;">
+                            El terapeuta con mayor número de mejorías fue <b>${topMejoria.nombre}</b> con <b>${topMejoria.total}</b> y el terapeuta con mayor número de deserciones fue <b>${topDesercion.nombre}</b> con <b>${topDesercion.total}</b>.
+                        </span>
+                    </li>
                 </ul>
 
-                <div style="margin-top: 40px; text-align: center;">
-                    <p style="margin-bottom: 50px;"><b>Atentamente</b></p>
-                    <div style="width: 250px; border-bottom: 1px solid #334155; margin: 0 auto 5px auto;"></div>
-                    <p style="margin: 0; font-weight: bold;">Coordinación del CRISAT</p>
-                    <small style="color: #64748b;">DIF Municipal San Andrés Tuxtla</small>
-                </div>
-
-                <div style="margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 15px; display: flex; justify-content: center; align-items: center;">
-                    <img src="${urlPiePagina}" alt="Amor que protege" style="height: 45px; object-fit: contain;">
+                <div style="text-align: center; margin-top: 35px;">
+                    <p style="margin-bottom: 48px;">Atentamente</p>
+                    <div style="width: 240px; border-top: 1px solid #000; margin: 0 auto 6px auto;"></div>
+                    <div style="line-height: 1.3;">
+                        LAE. MONICA DE LA PARRA ISLA<br>
+                        Directora del CRISAT
+                    </div>
                 </div>
             </div>
         `;
     };
 
-    
-    // ==========================================
-    // REPORTE DIF ESTATAL (VISUALIZACIÓN PREVIA E IMPRESIÓN)
-    // ==========================================
 
-    // 1. REPORTE DIARIO SISP-15 (Muestra vista previa con filtro estricto de asistencia)
+    // ==========================================
+    // REPORTE DIF ESTATAL
+    // ==========================================
     window.generarReporteDiarioCrisver = () => {
         const contenedor = document.getElementById('contenidoReporteEstatal');
         if (!contenedor) return;
 
         const fechaFiltro = document.getElementById('fechaDiariaCrisver')?.value || window.obtenerFechaLocal();
-        
-        // ⚠️ CRITERIO ESTRICTO: Solo se consideran las citas del día donde el paciente realmente ASISTIÓ
         const registrosDia = cacheRegistros.filter(r => r.fecha_ISO === fechaFiltro && (r.estatus || '').toUpperCase() === 'ASISTIÓ');
 
         let filasHTML = '';
@@ -2092,7 +2154,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         `;
     };
 
-        // 2. REPORTE MENSUAL SISP-1 (Filtro estricto: Solo sesiones efectivas y causas de 1a vez)
     window.generarReporteEstatal = () => {
         const contenedor = document.getElementById('contenidoReporteEstatal');
         if (!contenedor) return;
@@ -2117,7 +2178,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         const fInicio = `${anioAnt}-${String(mesAnt).padStart(2, '0')}-14`;
         const fFin = `${anioEval}-${String(mesEval).padStart(2, '0')}-13`;
 
-        // ⚠️ CRITERIO ESTRICTO: Solo registros del periodo con estatus ASISTIÓ
         const registrosCorte = cacheRegistros.filter(r => {
             if (!r.fecha_ISO) return false;
             const esRango = r.fecha_ISO >= fInicio && r.fecha_ISO <= fFin;
@@ -2146,7 +2206,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             if (esPrimerIngreso) {
                 fisio1a++;
                 const idPaciente = (r.expediente || r.curp || r.nombre_paciente || '').trim().toUpperCase();
-                // Acumulamos las causas exclusivamente de pacientes de 1a vez
                 if (idPaciente && !pacientesPrimeraVezSet.has(idPaciente)) {
                     pacientesPrimeraVezSet.add(idPaciente);
                     const diag = (r.diagnostico || 'NO ESPECIFICADO').trim().toUpperCase();
@@ -2240,7 +2299,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         `;
     };
 
-    // 3. REPORTE MENSUAL DE ALTAS SISP-19 (Basado en estatus oficiales de expediente)
     window.generarReporteAltasCrisver = () => {
         const contenedor = document.getElementById('contenidoReporteEstatal');
         if (!contenedor) return;
@@ -2355,7 +2413,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         `;
     };
 
-    // Función de impresión optimizada
     window.imprimirSeccionReporte = (idContenedor) => {
         const contenedor = document.getElementById(idContenedor);
         if (!contenedor) return;
@@ -2366,7 +2423,7 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
             <html lang="es">
             <head>
                 <meta charset="UTF-8">
-                <title>Impresión de Reporte - DIF Estatal</title>
+                <title>Impresión de Reporte - DIF</title>
                 <style>
                     body { font-family: Arial, sans-serif; margin: 0; padding: 15px; color: #000; }
                     .no-print { display: none !important; }
@@ -2388,7 +2445,6 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
         `);
         ventana.document.close();
     };
-
 </script>
 </body>
 </html>
