@@ -241,7 +241,45 @@
         background: #e2e8f0;
     }
 
-    /* Desglose y conteo por tipo de población */
+    .btn-print-report {
+        background: #1e40af;
+        color: #ffffff;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-print-report:hover {
+        background: #1e3a8a;
+    }
+
+    .btn-word-report {
+        background: #1d4ed8;
+        color: #ffffff;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-word-report:hover {
+        background: #1e40af;
+    }
+
+    /* Desglose y conteo por tipo de población, edad, sexo y atención */
     .pob-summary-box {
         background: #f8fafc;
         border-top: 1px solid #e2e8f0;
@@ -275,6 +313,24 @@
         gap: 10px;
     }
 
+    .demographics-split-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .demo-section-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px;
+    }
+
+    .demo-section-card-full {
+        margin-top: 12px;
+    }
+
     .pob-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
@@ -285,6 +341,18 @@
         flex-direction: column;
         gap: 4px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .pob-card-edad {
+        border-left-color: #7c3aed;
+    }
+
+    .pob-card-sexo {
+        border-left-color: #0d9488;
+    }
+
+    .pob-card-atencion {
+        border-left-color: #d97706;
     }
 
     .pob-card-top {
@@ -310,6 +378,21 @@
         white-space: nowrap;
     }
 
+    .pob-count-edad {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+    .pob-count-sexo {
+        background: #ccfbf1;
+        color: #0f766e;
+    }
+
+    .pob-count-atencion {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
     .pob-desc {
         font-size: 10px;
         color: #64748b;
@@ -330,6 +413,49 @@
     .pob-subtotal {
         font-weight: 700;
         color: #059669;
+    }
+
+    /* Bloque de reporte detallado para impresión */
+    .print-only-report {
+        display: none;
+    }
+
+    .report-section {
+        margin-bottom: 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .report-section-title {
+        background: #f1f5f9;
+        color: #0f172a;
+        font-weight: 800;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        padding: 6px 10px;
+        border-bottom: 1px solid #cbd5e1;
+    }
+
+    .report-desc-table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: normal;
+    }
+
+    .report-desc-table th,
+    .report-desc-table td {
+        padding: 6px 8px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 9.5px;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .report-desc-table th {
+        background: #f8fafc;
+        font-weight: 800;
+        color: #334155;
     }
 
     table {
@@ -591,8 +717,14 @@
     }
 
     /* =============================================================================
-       ADAPTACIÓN RESPONSIVA GLOBAL (PANTALLAS MÓVILES Y TABLETAS)
+       ADAPTACIÓN RESPONSIVA GLOBAL Y REGLAS DE IMPRESIÓN
        ============================================================================= */
+    @media (max-width: 960px) {
+        .demographics-split-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
     @media (max-width: 768px) {
         header {
             flex-direction: column;
@@ -648,6 +780,55 @@
         #f-buscar, #f-filtro-folio {
             max-width: 100% !important;
             box-sizing: border-box;
+        }
+    }
+
+    @media print {
+        @page {
+            size: portrait;
+            margin: 10mm;
+        }
+
+        body {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            font-size: 10px !important;
+        }
+
+        .no-print,
+        .pob-summary-box,
+        table:not(.report-desc-table),
+        .btn-salir,
+        .toast-container,
+        .modal-overlay {
+            display: none !important;
+        }
+
+        .print-only-report {
+            display: block !important;
+            padding: 6px;
+        }
+
+        header {
+            box-shadow: none !important;
+            border-bottom: 2px solid #991b1b !important;
+            padding: 6px 10px !important;
+        }
+
+        .container {
+            max-width: 100% !important;
+            margin: 6px 0 !important;
+            padding: 0 !important;
+        }
+
+        .table-wrap {
+            overflow: visible !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        .report-section {
+            break-inside: avoid;
         }
     }
 </style>
@@ -901,6 +1082,14 @@
                 <button type="button" onclick="limpiarFiltrosTabla()" class="btn-reset-filters">
                     <i class="fas fa-filter-circle-xmark"></i> Limpiar filtros
                 </button>
+
+                <button type="button" onclick="imprimirFiltroActual()" class="btn-print-report">
+                    <i class="fas fa-print"></i> Imprimir reporte
+                </button>
+
+                <button type="button" onclick="exportarReporteWord()" class="btn-word-report">
+                    <i class="fas fa-file-word"></i> Exportar a Word
+                </button>
             </div>
         </div>
     </div>
@@ -914,9 +1103,118 @@
             <span id="pob-total-badge" style="font-size: 11px; color: #64748b; font-weight: 600;">0 tipos en el filtro actual</span>
         </div>
         <div id="pob-grid" class="pob-grid"></div>
+
+        <div class="demographics-split-grid">
+            <div class="demo-section-card">
+                <div class="pob-summary-header">
+                    <div class="pob-summary-title">
+                        <i class="fas fa-hourglass-half" style="color: #7c3aed;"></i>
+                        Conteo por edad (folios filtrados)
+                    </div>
+                    <span id="edad-total-badge" style="font-size: 11px; color: #64748b; font-weight: 600;">0 grupos en el filtro actual</span>
+                </div>
+                <div id="edad-grid" class="pob-grid"></div>
+            </div>
+
+            <div class="demo-section-card">
+                <div class="pob-summary-header">
+                    <div class="pob-summary-title">
+                        <i class="fas fa-venus-mars" style="color: #0d9488;"></i>
+                        Conteo por sexo (folios filtrados)
+                    </div>
+                    <span id="sexo-total-badge" style="font-size: 11px; color: #64748b; font-weight: 600;">0 grupos en el filtro actual</span>
+                </div>
+                <div id="sexo-grid" class="pob-grid"></div>
+            </div>
+        </div>
+
+        <div class="demo-section-card demo-section-card-full">
+            <div class="pob-summary-header">
+                <div class="pob-summary-title">
+                    <i class="fas fa-stethoscope" style="color: #d97706;"></i>
+                    Conteo por categoría y tipo de atención (folios filtrados)
+                </div>
+                <span id="atencion-total-badge" style="font-size: 11px; color: #64748b; font-weight: 600;">0 conceptos en el filtro actual</span>
+            </div>
+            <div id="atencion-grid" class="pob-grid"></div>
+        </div>
     </div>
 
-<table>
+    <!-- REPORTE DETALLADO PARA IMPRESIÓN Y WORD -->
+    <div id="reporte-impresion-resumen" class="print-only-report">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #94a3b8; padding-bottom:6px;">
+            <div>
+                <div style="font-weight:800; font-size:12px; color:#0f172a;">REPORTE DE ATENCIÓN MÉDICA — FOLIOS FILTRADOS</div>
+                <div id="print-filtro-resumen" style="font-size:9.5px; color:#475569;">Filtro aplicado: Todos los registros</div>
+            </div>
+            <div style="text-align:right; font-size:9.5px;">
+                <div><strong>Total folios filtrados:</strong> <span id="print-total-folios">0</span></div>
+                <div><strong>Total con costo (sin cancelados):</strong> <span id="print-total-costo">$0.00</span></div>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <div class="report-section-title">Descripción y conteo por tipo de población</div>
+            <table class="report-desc-table">
+                <thead>
+                    <tr>
+                        <th style="width:24%;">Tipo de población</th>
+                        <th style="width:52%;">Descripción</th>
+                        <th style="width:10%;">Cantidad</th>
+                        <th style="width:14%;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="print-tbody-pob"></tbody>
+            </table>
+        </div>
+
+        <div class="report-section">
+            <div class="report-section-title">Conteo por edad (folios filtrados)</div>
+            <table class="report-desc-table">
+                <thead>
+                    <tr>
+                        <th style="width:24%;">Rango de edad</th>
+                        <th style="width:52%;">Descripción</th>
+                        <th style="width:10%;">Cantidad</th>
+                        <th style="width:14%;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="print-tbody-edad"></tbody>
+            </table>
+        </div>
+
+        <div class="report-section">
+            <div class="report-section-title">Conteo por sexo (folios filtrados)</div>
+            <table class="report-desc-table">
+                <thead>
+                    <tr>
+                        <th style="width:24%;">Sexo</th>
+                        <th style="width:52%;">Descripción</th>
+                        <th style="width:10%;">Cantidad</th>
+                        <th style="width:14%;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="print-tbody-sexo"></tbody>
+            </table>
+        </div>
+
+        <div class="report-section">
+            <div class="report-section-title">Conteo por categoría y tipo de atención (folios filtrados)</div>
+            <table class="report-desc-table">
+                <thead>
+                    <tr>
+                        <th style="width:28%;">Categoría / Tipo de atención</th>
+                        <th style="width:48%;">Descripción</th>
+                        <th style="width:10%;">Cantidad</th>
+                        <th style="width:14%;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="print-tbody-atencion"></tbody>
+            </table>
+        </div>
+    </div>
+
+<table class="no-print">
     <thead>
         <tr>
             <th>Folio</th>
@@ -958,6 +1256,126 @@
         "FAM. POLICIAS": "Familiar directo de elemento de policía municipal; atención exenta ($0).",
         "TRANSITO": "Elementos de tránsito vial municipal; atención exenta ($0).",
         "FAM. TRANSITOS": "Familiar directo de elemento de tránsito municipal; atención exenta ($0)."
+    };
+
+    const DESCRIPCIONES_ATENCION = {
+        "CONSULTA / MEDICA": "Consulta médica general o interna registrada en recepción.",
+        "CONSULTA / OCULISTA": "Atención o valoración de optometría / oculista.",
+        "CONSULTA / GLUCOSA": "Toma y control de glucosa en sangre.",
+        "CONSULTA / CURACION": "Curación de heridas o seguimiento de enfermería.",
+        "CONSULTA / CERTIFICADO MEDICO": "Expedición de certificado médico general.",
+        "CONSULTA / CERTIFICADO DE DISCAPACIDAD": "Trámite o valoración para certificado de discapacidad.",
+        "ESTUDIOS_APOYOS / RADIOGRAFIAS": "Envío o solicitud de estudio radiográfico.",
+        "ESTUDIOS_APOYOS / ULTRASONIDOS": "Envío o solicitud de estudio de ultrasonido.",
+        "ESTUDIOS_APOYOS / ANALISIS": "Envío o solicitud de análisis clínicos / laboratorio.",
+        "ESTUDIOS_APOYOS / ELECTROCARDIOGRAMAS": "Envío o solicitud de electrocardiograma.",
+        "ESTUDIOS_APOYOS / DENTAL": "Atención o apoyo odontológico / dental.",
+        "ESTUDIOS_APOYOS / OTROS": "Otros estudios o apoyos médicos registrados."
+    };
+
+    window.imprimirFiltroActual = () => {
+        window.print();
+    };
+
+    window.exportarReporteWord = () => {
+        const filtroTxt = document.getElementById('print-filtro-resumen')?.textContent || 'Filtro aplicado: Todos los registros';
+        const totalFolios = document.getElementById('print-total-folios')?.textContent || '0';
+        const totalCosto = document.getElementById('print-total-costo')?.textContent || '$0.00';
+        const pobRows = document.getElementById('print-tbody-pob')?.innerHTML || '';
+        const edadRows = document.getElementById('print-tbody-edad')?.innerHTML || '';
+        const sexoRows = document.getElementById('print-tbody-sexo')?.innerHTML || '';
+        const atencionRows = document.getElementById('print-tbody-atencion')?.innerHTML || '';
+
+        const htmlWord = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="utf-8">
+                <title>Reporte Área Médica DIF 2026</title>
+                <style>
+                    body { font-family: Arial, sans-serif; font-size: 11pt; color: #0f172a; }
+                    h2 { color: #991b1b; margin-bottom: 4px; }
+                    .meta { font-size: 10pt; color: #475569; margin-bottom: 14px; }
+                    h3 { font-size: 11pt; background: #f1f5f9; padding: 6px 8px; border: 1px solid #cbd5e1; margin: 14px 0 0 0; }
+                    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+                    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; font-size: 9.5pt; text-align: left; vertical-align: top; }
+                    th { background: #f8fafc; font-weight: bold; }
+                </style>
+            </head>
+            <body>
+                <h2>REPORTE DE ATENCIÓN MÉDICA — FOLIOS FILTRADOS</h2>
+                <div class="meta">
+                    <div>${filtroTxt}</div>
+                    <div><strong>Total folios filtrados:</strong> ${totalFolios} &nbsp;|&nbsp; <strong>Total con costo (sin cancelados):</strong> ${totalCosto}</div>
+                </div>
+
+                <h3>Descripción y conteo por tipo de población</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:24%;">Tipo de población</th>
+                            <th style="width:52%;">Descripción</th>
+                            <th style="width:10%;">Cantidad</th>
+                            <th style="width:14%;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>${pobRows}</tbody>
+                </table>
+
+                <h3>Conteo por edad (folios filtrados)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:24%;">Rango de edad</th>
+                            <th style="width:52%;">Descripción</th>
+                            <th style="width:10%;">Cantidad</th>
+                            <th style="width:14%;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>${edadRows}</tbody>
+                </table>
+
+                <h3>Conteo por sexo (folios filtrados)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:24%;">Sexo</th>
+                            <th style="width:52%;">Descripción</th>
+                            <th style="width:10%;">Cantidad</th>
+                            <th style="width:14%;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>${sexoRows}</tbody>
+                </table>
+
+                <h3>Conteo por categoría y tipo de atención (folios filtrados)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:28%;">Categoría / Tipo de atención</th>
+                            <th style="width:48%;">Descripción</th>
+                            <th style="width:10%;">Cantidad</th>
+                            <th style="width:14%;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>${atencionRows}</tbody>
+                </table>
+            </body>
+            </html>
+        `;
+
+        const blob = new Blob(['\ufeff', htmlWord], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement('a');
+        const fechaHoy = new Date().toISOString().split('T')[0];
+        enlace.href = url;
+        enlace.download = `Reporte_Area_Medica_${fechaHoy}.doc`;
+        document.body.appendChild(enlace);
+        enlace.click();
+        document.body.removeChild(enlace);
+        URL.revokeObjectURL(url);
+        mostrarToast("El reporte se descargó en formato Word (.doc).", "success", "Exportado a Word");
     };
 
     const mostrarToast = (mensaje, tipo = "info", tituloPersonalizado = null) => {
@@ -1089,7 +1507,8 @@
     const actualizarSumaConCosto = (registros) => {
         const totalEl = document.getElementById('total-costo-activo');
         const conteoEl = document.getElementById('conteo-costo-activo');
-        if (!totalEl || !conteoEl) return;
+        const printTotalFolios = document.getElementById('print-total-folios');
+        const printTotalCosto = document.getElementById('print-total-costo');
 
         let suma = 0;
         let cantidadConCosto = 0;
@@ -1103,18 +1522,232 @@
             }
         });
 
-        totalEl.textContent = `$${suma.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        conteoEl.textContent = `(${cantidadConCosto} ${cantidadConCosto === 1 ? 'registro' : 'registros'})`;
+        const textoMonto = `$${suma.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        if (totalEl) totalEl.textContent = textoMonto;
+        if (conteoEl) conteoEl.textContent = `(${cantidadConCosto} ${cantidadConCosto === 1 ? 'registro' : 'registros'})`;
+        if (printTotalFolios) printTotalFolios.textContent = `${registros.length}`;
+        if (printTotalCosto) printTotalCosto.textContent = `${textoMonto} (${cantidadConCosto} con costo)`;
+    };
+
+    const clasificarEdad = (edadRaw) => {
+        const num = parseFloat(edadRaw);
+        if (edadRaw === undefined || edadRaw === null || String(edadRaw).trim() === '' || Number.isNaN(num) || num < 0) {
+            return { grupo: "SIN EDAD", desc: "Edad no capturada o pendiente en el registro." };
+        }
+        if (num <= 5) return { grupo: "0 - 5 AÑOS", desc: "Primera infancia y etapa preescolar." };
+        if (num <= 11) return { grupo: "6 - 11 AÑOS", desc: "Niñez en edad escolar básica." };
+        if (num <= 17) return { grupo: "12 - 17 AÑOS", desc: "Adolescentes y jóvenes." };
+        if (num <= 29) return { grupo: "18 - 29 AÑOS", desc: "Adultos jóvenes." };
+        if (num <= 59) return { grupo: "30 - 59 AÑOS", desc: "Adultos en etapa productiva." };
+        return { grupo: "60+ AÑOS", desc: "Adultos mayores / tercera edad." };
+    };
+
+    const actualizarResumenAtencion = (registros) => {
+        const atencionGrid = document.getElementById('atencion-grid');
+        const atencionBadge = document.getElementById('atencion-total-badge');
+        const printTbodyAtencion = document.getElementById('print-tbody-atencion');
+        if (!atencionGrid || !atencionBadge) return;
+
+        if (!registros || registros.length === 0) {
+            atencionBadge.textContent = "0 conceptos · 0 registros filtrados";
+            atencionGrid.innerHTML = `<div style="color:#64748b; font-size:11px;">Sin datos de categoría y tipo de atención en el filtro actual.</div>`;
+            if (printTbodyAtencion) printTbodyAtencion.innerHTML = `<tr><td colspan="4" style="color:#64748b;">Sin datos en el filtro actual.</td></tr>`;
+            return;
+        }
+
+        const mapaAtencion = {};
+
+        registros.forEach(d => {
+            const cat = (d.consulta_estudios || "SIN CATEGORIA").toString().trim().toUpperCase() || "SIN CATEGORIA";
+            const arrTipos = Array.isArray(d.tipo_estudio) && d.tipo_estudio.length > 0
+                ? d.tipo_estudio
+                : [d.tipo_estudio || "SIN TIPO"];
+
+            const cancelado = esRegistroCancelado(d);
+            const montoTotal = cancelado ? 0 : (parseFloat(d.costo) || 0);
+            const parteMonto = arrTipos.length > 0 ? montoTotal / arrTipos.length : 0;
+
+            arrTipos.forEach(tipoRaw => {
+                const tipo = (tipoRaw || "SIN TIPO").toString().trim().toUpperCase() || "SIN TIPO";
+                const clave = `${cat} / ${tipo}`;
+
+                if (!mapaAtencion[clave]) {
+                    mapaAtencion[clave] = {
+                        total: 0,
+                        conCosto: 0,
+                        cancelados: 0,
+                        subtotal: 0,
+                        desc: DESCRIPCIONES_ATENCION[clave] || `Atención registrada en ${cat} para ${tipo}.`
+                    };
+                }
+
+                mapaAtencion[clave].total++;
+                if (cancelado) {
+                    mapaAtencion[clave].cancelados++;
+                } else if (parteMonto > 0) {
+                    mapaAtencion[clave].conCosto++;
+                    mapaAtencion[clave].subtotal += parteMonto;
+                }
+            });
+        });
+
+        const entradas = Object.entries(mapaAtencion).sort((a, b) => b[1].total - a[1].total);
+        atencionBadge.textContent = `${entradas.length} ${entradas.length === 1 ? 'concepto' : 'conceptos'} · ${registros.length} registros filtrados`;
+
+        atencionGrid.innerHTML = entradas.map(([clave, info]) => {
+            const extraCancel = info.cancelados > 0 ? ` · <span style="color:#dc2626;">${info.cancelados} canc.</span>` : "";
+            return `
+                <div class="pob-card pob-card-atencion">
+                    <div class="pob-card-top">
+                        <span class="pob-name">${clave}</span>
+                        <span class="pob-count pob-count-atencion">${info.total}</span>
+                    </div>
+                    <div class="pob-desc">${info.desc}</div>
+                    <div class="pob-meta">
+                        <span>Con costo: <b>${info.conCosto}</b>${extraCancel}</span>
+                        <span class="pob-subtotal">$${info.subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        if (printTbodyAtencion) {
+            printTbodyAtencion.innerHTML = entradas.map(([clave, info]) => {
+                const cancelTxt = info.cancelados > 0 ? ` (${info.cancelados} cancelados)` : "";
+                return `
+                    <tr>
+                        <td><strong>${clave}</strong></td>
+                        <td>${info.desc}</td>
+                        <td><strong>${info.total}</strong>${cancelTxt}</td>
+                        <td>$${info.subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    };
+
+    const actualizarResumenEdadYSexo = (registros) => {
+        const edadGrid = document.getElementById('edad-grid');
+        const edadBadge = document.getElementById('edad-total-badge');
+        const sexoGrid = document.getElementById('sexo-grid');
+        const sexoBadge = document.getElementById('sexo-total-badge');
+        const printTbodyEdad = document.getElementById('print-tbody-edad');
+        const printTbodySexo = document.getElementById('print-tbody-sexo');
+        if (!edadGrid || !edadBadge || !sexoGrid || !sexoBadge) return;
+
+        if (!registros || registros.length === 0) {
+            edadBadge.textContent = "0 grupos · 0 registros filtrados";
+            edadGrid.innerHTML = `<div style="color:#64748b; font-size:11px;">Sin datos de edad en el filtro actual.</div>`;
+            sexoBadge.textContent = "0 grupos · 0 registros filtrados";
+            sexoGrid.innerHTML = `<div style="color:#64748b; font-size:11px;">Sin datos de sexo en el filtro actual.</div>`;
+            if (printTbodyEdad) printTbodyEdad.innerHTML = `<tr><td colspan="4" style="color:#64748b;">Sin datos en el filtro actual.</td></tr>`;
+            if (printTbodySexo) printTbodySexo.innerHTML = `<tr><td colspan="4" style="color:#64748b;">Sin datos en el filtro actual.</td></tr>`;
+            return;
+        }
+
+        const mapaEdad = {};
+        const mapaSexo = {};
+
+        registros.forEach(d => {
+            const cancelado = esRegistroCancelado(d);
+            const monto = cancelado ? 0 : (parseFloat(d.costo) || 0);
+            const conCosto = !cancelado && monto > 0;
+
+            const infoEdad = clasificarEdad(d.edad);
+            if (!mapaEdad[infoEdad.grupo]) {
+                mapaEdad[infoEdad.grupo] = { total: 0, conCosto: 0, subtotal: 0, desc: infoEdad.desc };
+            }
+            mapaEdad[infoEdad.grupo].total++;
+            if (conCosto) {
+                mapaEdad[infoEdad.grupo].conCosto++;
+                mapaEdad[infoEdad.grupo].subtotal += monto;
+            }
+
+            const sexoKey = (d.genero || "SIN ESPECIFICAR").toString().trim().toUpperCase() || "SIN ESPECIFICAR";
+            if (!mapaSexo[sexoKey]) {
+                mapaSexo[sexoKey] = {
+                    total: 0,
+                    conCosto: 0,
+                    subtotal: 0,
+                    desc: sexoKey === "HOMBRE"
+                        ? "Beneficiarios registrados como hombre."
+                        : sexoKey === "MUJER"
+                            ? "Beneficiarias registradas como mujer."
+                            : "Sexo o género no especificado en el registro."
+                };
+            }
+            mapaSexo[sexoKey].total++;
+            if (conCosto) {
+                mapaSexo[sexoKey].conCosto++;
+                mapaSexo[sexoKey].subtotal += monto;
+            }
+        });
+
+        const entradasEdad = Object.entries(mapaEdad).sort((a, b) => b[1].total - a[1].total);
+        edadBadge.textContent = `${entradasEdad.length} ${entradasEdad.length === 1 ? 'grupo' : 'grupos'} · ${registros.length} registros filtrados`;
+        edadGrid.innerHTML = entradasEdad.map(([grupo, info]) => `
+            <div class="pob-card pob-card-edad">
+                <div class="pob-card-top">
+                    <span class="pob-name">${grupo}</span>
+                    <span class="pob-count pob-count-edad">${info.total}</span>
+                </div>
+                <div class="pob-desc">${info.desc}</div>
+                <div class="pob-meta">
+                    <span>Con costo: <b>${info.conCosto}</b></span>
+                    <span class="pob-subtotal">$${info.subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</span>
+                </div>
+            </div>
+        `).join('');
+
+        if (printTbodyEdad) {
+            printTbodyEdad.innerHTML = entradasEdad.map(([grupo, info]) => `
+                <tr>
+                    <td><strong>${grupo}</strong></td>
+                    <td>${info.desc}</td>
+                    <td><strong>${info.total}</strong></td>
+                    <td>$${info.subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+                </tr>
+            `).join('');
+        }
+
+        const entradasSexo = Object.entries(mapaSexo).sort((a, b) => b[1].total - a[1].total);
+        sexoBadge.textContent = `${entradasSexo.length} ${entradasSexo.length === 1 ? 'grupo' : 'grupos'} · ${registros.length} registros filtrados`;
+        sexoGrid.innerHTML = entradasSexo.map(([sexo, info]) => `
+            <div class="pob-card pob-card-sexo">
+                <div class="pob-card-top">
+                    <span class="pob-name">${sexo}</span>
+                    <span class="pob-count pob-count-sexo">${info.total}</span>
+                </div>
+                <div class="pob-desc">${info.desc}</div>
+                <div class="pob-meta">
+                    <span>Con costo: <b>${info.conCosto}</b></span>
+                    <span class="pob-subtotal">$${info.subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</span>
+                </div>
+            </div>
+        `).join('');
+
+        if (printTbodySexo) {
+            printTbodySexo.innerHTML = entradasSexo.map(([sexo, info]) => `
+                <tr>
+                    <td><strong>${sexo}</strong></td>
+                    <td>${info.desc}</td>
+                    <td><strong>${info.total}</strong></td>
+                    <td>$${info.subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+                </tr>
+            `).join('');
+        }
     };
 
     const actualizarResumenPoblacion = (registros) => {
         const gridEl = document.getElementById('pob-grid');
         const badgeEl = document.getElementById('pob-total-badge');
+        const printTbodyPob = document.getElementById('print-tbody-pob');
         if (!gridEl || !badgeEl) return;
 
         if (!registros || registros.length === 0) {
             badgeEl.textContent = "0 tipos en el filtro actual";
             gridEl.innerHTML = `<div style="color:#64748b; font-size:11px;">No hay registros que coincidan con los filtros seleccionados.</div>`;
+            if (printTbodyPob) printTbodyPob.innerHTML = `<tr><td colspan="4" style="color:#64748b;">No hay registros que coincidan con los filtros seleccionados.</td></tr>`;
             return;
         }
 
@@ -1163,6 +1796,56 @@
                 </div>
             `;
         }).join('');
+
+        if (printTbodyPob) {
+            printTbodyPob.innerHTML = entradas.map(([tipo, info]) => {
+                const desc = DESCRIPCIONES_POBLACION[tipo] || "Segmento de atención registrado en el área médica.";
+                const cancelTxt = info.cancelados > 0 ? ` (${info.cancelados} cancelados)` : "";
+                return `
+                    <tr>
+                        <td><strong>${tipo}</strong></td>
+                        <td>${desc}</td>
+                        <td><strong>${info.total}</strong>${cancelTxt}</td>
+                        <td>$${info.subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    };
+
+    const actualizarTextoFiltroImpresion = () => {
+        const el = document.getElementById('print-filtro-resumen');
+        if (!el) return;
+
+        const partes = [];
+        const termino = (document.getElementById('f-buscar')?.value || '').trim();
+        const filtroFolio = document.getElementById('f-filtro-folio')?.value || 'ALL';
+        const fechaDesde = document.getElementById('f-fecha-desde')?.value || '';
+        const fechaHasta = document.getElementById('f-fecha-hasta')?.value || '';
+        const folioDesde = (document.getElementById('f-folio-desde')?.value || '').trim().toUpperCase();
+        const folioHasta = (document.getElementById('f-folio-hasta')?.value || '').trim().toUpperCase();
+
+        if (filtroFolio.startsWith('EXACT:')) {
+            partes.push(`Folio exacto: ${filtroFolio.replace('EXACT:', '')}`);
+        } else if (filtroFolio === 'CON_FOLIO') {
+            partes.push('Solo con folio');
+        } else if (filtroFolio === 'SIN_FOLIO') {
+            partes.push('Sin folio / Pendientes');
+        }
+
+        if (folioDesde || folioHasta) {
+            partes.push(`Rango de folios: ${folioDesde || 'inicio'} a ${folioHasta || 'fin'}`);
+        }
+
+        if (fechaDesde || fechaHasta) {
+            partes.push(`Fechas: ${fechaDesde || 'inicio'} a ${fechaHasta || 'fin'}`);
+        }
+
+        if (termino) {
+            partes.push(`Búsqueda: "${termino}"`);
+        }
+
+        el.textContent = partes.length > 0 ? `Filtro aplicado: ${partes.join(' · ')}` : 'Filtro aplicado: Todos los registros';
     };
 
     const actualizarOpcionesFolios = (registros) => {
@@ -1596,8 +2279,11 @@
                    genero.includes(termino);
         });
 
+        actualizarTextoFiltroImpresion();
         actualizarSumaConCosto(currentFilteredList);
         actualizarResumenPoblacion(currentFilteredList);
+        actualizarResumenEdadYSexo(currentFilteredList);
+        actualizarResumenAtencion(currentFilteredList);
         renderizarTabla();
     };
 
