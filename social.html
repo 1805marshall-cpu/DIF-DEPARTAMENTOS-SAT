@@ -139,7 +139,7 @@
                     <div class="form-group" id="container-detalle-especifico" style="display:none;"><label id="label-detalle">Tipo de Apoyo / Cita</label><select id="detalle_asunto"></select></div>
                     <div class="form-group" id="container-fecha-entrega-apoyo" style="display:none;">
                         <label id="label-fecha-entrega-apoyo">Fecha de Entrega</label>
-                        <input type="date" id="fecha_entrega_apoyo" onchange="validarEstatusFechaEntrega()">
+                        <input type="date" id="fecha_entrega_apoyo">
                     </div>
                     <div class="form-group" id="container-folio-expediente"><label>Folio Expediente</label><input type="text" id="folio_expediente" placeholder="Opcional"></div>
                     <div class="form-group" id="container-detalles-especificos" style="grid-column: span 2;"><label>Detalles Específicos</label><input type="text" id="detalles" placeholder="Breve descripción"></div>
@@ -308,7 +308,7 @@
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px;">
                     <div class="form-group">
                         <label>Estatus General</label>
-                        <select id="estatus" style="background: #fffbeb; font-weight: 500;" onchange="verificarCambioEstadoOcupado(); validarEstatusFechaEntrega();">
+                        <select id="estatus" style="background: #fffbeb; font-weight: 500;" onchange="verificarCambioEstadoOcupado()">
                             <option value="PENDIENTE">PENDIENTE</option>
                             <option value="EN PROCESO">EN PROCESO</option>
                             <option value="ATENDIDO">ATENDIDO</option>
@@ -417,7 +417,7 @@
                     <th>Evidencia(s)</th>
                     <th>Fecha</th>
                     <th>Beneficiario / Evento / Recibe / Teléfono</th>
-                    <th>Edad / Cita CRISVER / Entrega</th>
+                    <th>Edad</th>
                     <th>Solicitante / Lugar / Tipo Exp</th>
                     <th>Col / Loc / Dirección / Tema / Cantidad</th>
                     <th>Programa, Asunto y Tipo de Apoyo</th>
@@ -525,23 +525,6 @@
         const asu = (document.getElementById('asunto')?.value || "").toUpperCase().trim();
         return prog === "ATENCION CIUDADANA" && asu === "PLATICAS PREVENTIVAS";
     }
-
-    window.validarEstatusFechaEntrega = () => {
-        if (!esApoyoEstudioSocioeconomicoMunicipalEstatal()) return true;
-        const estatus = (document.getElementById('estatus')?.value || "").toUpperCase().trim();
-        const fechaEntrega = document.getElementById('fecha_entrega_apoyo')?.value || "";
-        const estatusValidos = ["ENTREGADO", "CANCELADO", "NEGATIVO"];
-
-        if (fechaEntrega && !estatusValidos.includes(estatus)) {
-            Swal.fire({
-                icon: 'warning',
-                title: 'Validación de Estatus',
-                text: 'Al capturar una Fecha de Entrega en Apoyos Municipales/Estatales, el Estatus General debe ser ENTREGADO, CANCELADO o NEGATIVO.'
-            });
-            return false;
-        }
-        return true;
-    };
 
     // --- SISTEMA DE RECEPCIÓN Y ESTADO OCUPADO / LIBRE EN TIEMPO REAL ---
     const AREA_RECEPCION = 'social';
@@ -842,6 +825,22 @@
         });
     }
 
+    async function urlABase64(url) {
+        try {
+            const resp = await fetch(url);
+            if (!resp.ok) return "";
+            const blob = await resp.blob();
+            return await new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result || "");
+                reader.onerror = () => resolve("");
+                reader.readAsDataURL(blob);
+            });
+        } catch (_) {
+            return "";
+        }
+    }
+
     window.procesarNuevasFotos = async (e) => {
         const files = Array.from(e.target.files);
         if(!files.length) return;
@@ -1101,7 +1100,7 @@
         const dataAsuntos = {
             "CAPACITACION AL PERSONAL SMDIF": ["CAPACITACION", "ENTREGA DE EXPEDIENTES"],
             "SOLICITUD": ["GESTION DE CITAS"],
-            "V.D./E. SOCIOECONOMICO": ["ASILO", "ADOPCIÓN", "DESCUENTO CMAPS", "INVESTIGACION"],
+            "V.D./E. SOCIOECONOMICO": ["ASILO", "ADOPCIÓN", "DESCUENTO CMAPS"],
             "VISITA DOMICILIARIA": ["INVESTIGACION/PROCURADURIA", "CERCIORAMIENTO DE TUTOR/PROCURADURIA"],
             "ATENCION CIUDADANA": ["CAPACITACION", "ENTREGA DE EXPEDIENTES DIF ESTATAL", "ENTREGA DE APOYOS FUNCIONALES ESTATALES", "ENTREGA DE APOYOS FUNCIONALES MUNICIPALES", "TRASLADO Y ACOMPAÑAMIENTO A CRISVER", "PLATICAS PREVENTIVAS", "PACIENTES RECURRENTES", "DESPENSA MENSUAL"],
             "ESTUDIO SOCIOECONOMICO": ["DESCUENTO TRANSPORTE", "APOYO ATAUD", "APOYO FUNCIONAL MUNICIPAL", "APOYO FUNCIONAL ESTATAL", "ESTUDIOS CLINICOS", "TRASLADO DE CUERPO", "REGISTRO CIVIL", "TERAPIAS CRISAT", "APOYO AL INMIGRANTE", "CONDONACIÓN DE LENTES", "DESPENSA MENSUAL", "DESCUENTO SERVICIO DE AMBULANCIA", "APOYO A LA CIUDADANIA", "APOYO PARA TESTAMENTO"]
@@ -1125,19 +1124,18 @@
         }
 
         const tiposApoyoFuncional = [
-            " DE RUEDAS ESTANDAR ADULTO", 
-            " DE RUEDAS SOBREPESO", 
+            "SILLA DE RUEDAS ESTANDAR ADULTO", 
+            "SILLA DE RUEDAS SOBREPESO", 
             "SILLA DE RUEDAS PCI", 
             "SILLA DE RUEDAS PCA", 
             "SILLA DE RUEDAS JUVENIL", 
-            "SILLA DE RUEDAS INFANTIL", 
-            "SILLA SCOOTER",
+            "SILLA DE RUEDAS INFANTIL",
+            "SILLA SCOOTER", 
             "SILLA DE BAÑO CON CÓMODO PARA ADULTO",
             "BASTÓN PUÑO ALEMÁN", 
             "BASTÓN 4 PUNTOS", 
             "MULETAS", 
             "ANDADERA"
-            
         ];
 
         const opcionesGestionCitas = [
@@ -1309,7 +1307,7 @@
         XLSX.writeFile(wb, "Reporte_Trabajo_Social.xlsx");
     };
     
-    window.generarReporteWordMensual = () => {
+    window.generarReporteWordMensual = async () => {
         const mesAnio = document.getElementById('mes-reporte').value;
         if(!mesAnio) {
             Swal.fire({ icon: 'warning', title: 'Seleccione un mes' });
@@ -1325,55 +1323,266 @@
         const ultimoDia = new Date(parseInt(anio), parseInt(mesNum), 0).getDate();
         const registrosMes = todosLosDatos.filter(r => coincideMes(r.fecha_registro, mesAnio));
 
-        let cSolEstatalTram = 0, cSolEstatalRec = 0, cSolEstatalEnt = 0, cSolEstatalBen = 0;
-        let cFuncPropioTram = 0, cFuncPropioRec = 0, cFuncPropioEnt = 0, cFuncPropioBen = 0;
-        let cTransporte = 0;
-        let cAtaud = 0;
-        let cRegCivil = 0;
-        let cAtencionCiudadana = 0;
-        let cCrisverAutismo = 0;
-        let cCrisverHipoacusia = 0;
-        let cCrisverProtesis = 0;
-        let cVisitasDom = 0;
-        let cCrisverVisitas = 0;
+        const stats = {
+            solEstatal: { tram: 0, rec: 0, ent: 0, ben: 0 },
+            funcPropio: { tram: 0, rec: 0, ent: 0, ben: 0 },
+            transporte: 0,
+            ataud: 0,
+            regCivil: 0,
+            atencionCiudadana: 0,
+            crisverAutismo: 0,
+            crisverHipoacusia: 0,
+            crisverProtesis: 0,
+            visitasDom: 0,
+            crisverVisitas: 0,
+            estudiosClinicos: 0,
+            trasladoCuerpo: 0,
+            terapiasCrisat: 0,
+            apoyoInmigrante: 0,
+            condonacionLentes: 0,
+            despensaMensual: 0,
+            descuentoAmbulancia: 0,
+            apoyoCiudadania: 0,
+            apoyoTestamento: 0,
+            asiloAdopcionCmaps: 0,
+            capacitacionExpedientes: 0,
+            otrosApoyos: 0
+        };
+
+        // Conteos demográficos y territoriales del mes
+        const demo = {
+            mujeresAdultas: 0,
+            hombresAdultos: 0,
+            ninas: 0,
+            ninos: 0,
+            menoresSinGenero: 0,
+            adultosSinGenero: 0,
+            sinEdad: 0,
+            edades: {},
+            colonias: {},
+            localidades: {}
+        };
+
+        const obtenerAniosRegistro = (reg) => {
+            if (reg.edad !== undefined && reg.edad !== null && String(reg.edad).trim() !== "") {
+                const match = String(reg.edad).match(/\d+/);
+                if (match) return parseInt(match[0], 10);
+            }
+            if (reg.fecha_nacimiento) {
+                const fn = new Date(reg.fecha_nacimiento);
+                if (!isNaN(fn.getTime())) {
+                    const hoy = new Date();
+                    let años = hoy.getFullYear() - fn.getFullYear();
+                    const m = hoy.getMonth() - fn.getMonth();
+                    if (m < 0 || (m === 0 && hoy.getDate() < fn.getDate())) años--;
+                    if (años >= 0) return años;
+                }
+            }
+            return null;
+        };
+
+        const incrementarConteo = (mapa, clave, etiquetaDefault = "NO ESPECIFICADA") => {
+            const limpia = (clave || "").toString().trim().toUpperCase() || etiquetaDefault;
+            mapa[limpia] = (mapa[limpia] || 0) + 1;
+        };
 
         registrosMes.forEach(r => {
-            const prog = (r.programa || "").toUpperCase();
-            const asu = (r.asunto || "").toUpperCase();
-            const det = (r.detalle_asunto || "").toUpperCase();
-            const obs = (r.observaciones || "").toUpperCase();
-            const dts = (r.detalles || "").toUpperCase();
-            const est = (r.estatus || "").toUpperCase();
+            const prog = (r.programa || "").toUpperCase().trim();
+            const asu = (r.asunto || "").toUpperCase().trim();
+            const det = (r.detalle_asunto || "").toUpperCase().trim();
+            const obs = (r.observaciones || "").toUpperCase().trim();
+            const dts = (r.detalles || "").toUpperCase().trim();
+            const est = (r.estatus || "").toUpperCase().trim();
+            const textoFull = `${prog} ${asu} ${det} ${dts} ${obs}`;
+            const fueEntregado = est === "ENTREGADO" || est === "ATENDIDO" || est === "REALIZADO" || Boolean(r.fecha_entrega_apoyo);
 
             if ((prog === "SOLICITUD" && (asu.includes("APOYO") || asu.includes("FUNCIONAL"))) || asu.includes("ESTATAL")) {
-                cSolEstatalTram++;
-                if (r.respuesta_correo === "APROBADO" || est === "ENTREGADO" || est === "ATENDIDO") cSolEstatalRec++;
-                if (est === "ENTREGADO" || est === "ATENDIDO") cSolEstatalEnt++;
-                cSolEstatalBen++;
+                stats.solEstatal.tram++;
+                if (r.respuesta_correo === "APROBADO" || fueEntregado) stats.solEstatal.rec++;
+                if (fueEntregado) stats.solEstatal.ent++;
+                stats.solEstatal.ben++;
+            } else if (asu.includes("MUNICIPAL") || asu.includes("PROPIO")) {
+                stats.funcPropio.tram++;
+                stats.funcPropio.rec++;
+                if (fueEntregado) stats.funcPropio.ent++;
+                stats.funcPropio.ben++;
+            } else if (asu.includes("TRANSPORTE")) {
+                stats.transporte++;
+            } else if (asu.includes("ATAUD")) {
+                stats.ataud++;
+            } else if (asu.includes("REGISTRO CIVIL")) {
+                stats.regCivil++;
+            } else if (textoFull.includes("AUTISMO")) {
+                stats.crisverAutismo++;
+            } else if (textoFull.includes("HIPOACUSIA")) {
+                stats.crisverHipoacusia++;
+            } else if (textoFull.includes("PROTESIS") || textoFull.includes("PRÓTESIS")) {
+                stats.crisverProtesis++;
+            } else if (prog.includes("VISITA DOMICILIARIA")) {
+                stats.visitasDom++;
+            } else if (asu.includes("CRISVER") || det.includes("CRISVER") || dts.includes("CRISVER")) {
+                stats.crisverVisitas++;
+            } else if (asu.includes("ESTUDIOS CLINICOS") || asu.includes("ESTUDIOS CLÍNICOS")) {
+                stats.estudiosClinicos++;
+            } else if (asu.includes("TRASLADO DE CUERPO")) {
+                stats.trasladoCuerpo++;
+            } else if (asu.includes("TERAPIAS CRISAT")) {
+                stats.terapiasCrisat++;
+            } else if (asu.includes("INMIGRANTE")) {
+                stats.apoyoInmigrante++;
+            } else if (asu.includes("LENTES")) {
+                stats.condonacionLentes++;
+            } else if (asu.includes("DESPENSA")) {
+                stats.despensaMensual++;
+            } else if (asu.includes("AMBULANCIA")) {
+                stats.descuentoAmbulancia++;
+            } else if (asu.includes("CIUDADANIA") || asu.includes("CIUDADANÍA")) {
+                stats.apoyoCiudadania++;
+            } else if (asu.includes("TESTAMENTO")) {
+                stats.apoyoTestamento++;
+            } else if (prog === "ATENCION CIUDADANA" || prog === "ATENCIÓN CIUDADANA") {
+                stats.atencionCiudadana++;
+            } else if (prog.includes("ASILO") || asu.includes("ASILO") || asu.includes("ADOPCIÓN") || asu.includes("ADOPCION") || asu.includes("CMAPS")) {
+                stats.asiloAdopcionCmaps++;
+            } else if (asu.includes("CAPACITACION") || asu.includes("CAPACITACIÓN") || asu.includes("EXPEDIENTES")) {
+                stats.capacitacionExpedientes++;
+            } else {
+                stats.otrosApoyos++;
             }
-            if (asu.includes("MUNICIPAL") || asu.includes("PROPIO")) {
-                cFuncPropioTram++;
-                cFuncPropioRec++;
-                if (est === "ENTREGADO" || est === "ATENDIDO") cFuncPropioEnt++;
-                cFuncPropioBen++;
+
+            // Colonias y localidades (solo si hay dato de beneficiario o colonia/localidad)
+            if (r.nombre || r.colonia || r.localidad) {
+                incrementarConteo(demo.colonias, r.colonia, "SIN COLONIA");
+                incrementarConteo(demo.localidades, r.localidad, "SIN LOCALIDAD");
             }
-            if (asu.includes("TRANSPORTE")) cTransporte++;
-            if (asu.includes("ATAUD")) cAtaud++;
-            if (asu.includes("REGISTRO CIVIL")) cRegCivil++;
-            if (prog === "ATENCION CIUDADANA" || asu.includes("CIUDADANIA")) cAtencionCiudadana++;
-            if (det.includes("AUTISMO") || asu.includes("AUTISMO") || dts.includes("AUTISMO") || obs.includes("AUTISMO")) cCrisverAutismo++;
-            if (det.includes("HIPOACUSIA") || asu.includes("HIPOACUSIA") || dts.includes("HIPOACUSIA") || obs.includes("HIPOACUSIA")) cCrisverHipoacusia++;
-            if (det.includes("PROTESIS") || asu.includes("PROTESIS") || dts.includes("PROTESIS") || obs.includes("PROTESIS")) cCrisverProtesis++;
-            if (prog.includes("VISITA DOMICILIARIA")) cVisitasDom++;
-            if (asu.includes("CRISVER") || det.includes("CRISVER") || dts.includes("CRISVER")) cCrisverVisitas++;
+
+            // Género y edades (mujeres, hombres, niñas, niños)
+            const genero = (r.genero || "").toUpperCase().trim();
+            const anios = obtenerAniosRegistro(r);
+
+            if (anios !== null) {
+                const etiquetaEdad = `${anios} ${anios === 1 ? "AÑO" : "AÑOS"}`;
+                demo.edades[etiquetaEdad] = (demo.edades[etiquetaEdad] || 0) + 1;
+
+                if (anios < 18) {
+                    if (genero === "FEMENINO") demo.ninas++;
+                    else if (genero === "MASCULINO") demo.ninos++;
+                    else demo.menoresSinGenero++;
+                } else {
+                    if (genero === "FEMENINO") demo.mujeresAdultas++;
+                    else if (genero === "MASCULINO") demo.hombresAdultos++;
+                    else demo.adultosSinGenero++;
+                }
+            } else {
+                demo.sinEdad++;
+            }
         });
 
-        const totalPersonas = registrosMes.length;
+        const totalBeneficiarios =
+            stats.solEstatal.ben +
+            stats.funcPropio.ben +
+            stats.transporte +
+            stats.ataud +
+            stats.regCivil +
+            stats.atencionCiudadana +
+            stats.crisverAutismo +
+            stats.crisverHipoacusia +
+            stats.crisverProtesis +
+            stats.visitasDom +
+            stats.crisverVisitas +
+            stats.estudiosClinicos +
+            stats.trasladoCuerpo +
+            stats.terapiasCrisat +
+            stats.apoyoInmigrante +
+            stats.condonacionLentes +
+            stats.despensaMensual +
+            stats.descuentoAmbulancia +
+            stats.apoyoCiudadania +
+            stats.apoyoTestamento +
+            stats.asiloAdopcionCmaps +
+            stats.capacitacionExpedientes +
+            stats.otrosApoyos;
+
         const valOrEmpty = (v) => v > 0 ? v : "";
 
-        const logoAyuntamiento = "https://i.imgur.com/2Y0qQo2.png";
-        const logoDif = "https://i.imgur.com/4l5O4nB.png";
-        const logoPie = "https://i.imgur.com/8xLqP1z.png";
+        const ordenarEntradasDesc = (obj) =>
+            Object.entries(obj).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+        const ordenarEdadesAsc = (obj) =>
+            Object.entries(obj).sort((a, b) => {
+                const numA = parseInt(a[0], 10) || 0;
+                const numB = parseInt(b[0], 10) || 0;
+                return numA - numB;
+            });
+
+        const renderFilasConteo = (entries, etiquetaVacia) => {
+            if (!entries.length) {
+                return `<tr><td colspan="2" style="border: 1px solid #000; text-align: center; color: #555;">${etiquetaVacia}</td></tr>`;
+            }
+            return entries.map(([clave, cant]) => `
+                <tr>
+                    <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">${clave}</td>
+                    <td style="border: 1px solid #000; text-align: center; vertical-align: middle; font-weight: bold;">${cant}</td>
+                </tr>
+            `).join('');
+        };
+
+        const filasColoniasHtml = renderFilasConteo(ordenarEntradasDesc(demo.colonias), "SIN REGISTROS DE COLONIAS EN EL MES");
+        const filasLocalidadesHtml = renderFilasConteo(ordenarEntradasDesc(demo.localidades), "SIN REGISTROS DE LOCALIDADES EN EL MES");
+        const filasEdadesHtml = renderFilasConteo(ordenarEdadesAsc(demo.edades), "SIN REGISTROS CON EDAD CAPTURADA");
+
+        const logoMunicipio = "./logo_municipio.png";
+        const logoDif = "./logo_dif.png";
+        const logoPie = "./Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png";
+
+        const [b64Municipio, b64Dif, b64Pie] = await Promise.all([
+            urlABase64(logoMunicipio),
+            urlABase64(logoDif),
+            urlABase64(logoPie)
+        ]);
+
+        const renderLogoWord = (b64, fallbackSrc, widthPx, heightPx, altText) => {
+            const src = b64 || fallbackSrc;
+            if (!src) return "";
+            return `<img src="${src}" width="${widthPx}" height="${heightPx}" style="width:${widthPx}px;height:${heightPx}px;" alt="${altText}">`;
+        };
+
+        const filasApoyos = [
+            { num: 1, apoyo: "SOLICITUD DE APOYOS FUNCIONALES ESTATAL", tram: `<b>${stats.solEstatal.tram}</b>`, rec: valOrEmpty(stats.solEstatal.rec), ent: `<b>${stats.solEstatal.ent}</b>`, ben: `<b>${stats.solEstatal.ben}</b>` },
+            { num: 2, apoyo: "FUNCIONALES RECURSO PROPIO ENTREGADOS", tram: stats.funcPropio.tram, rec: valOrEmpty(stats.funcPropio.rec), ent: stats.funcPropio.ent, ben: stats.funcPropio.ben },
+            { num: 3, apoyo: "EST. SOC. TRANSPORTE", tram: stats.transporte, rec: "", ent: "", ben: stats.transporte },
+            { num: 4, apoyo: "ESTUDIOS SOC. ATAUD", tram: stats.ataud, rec: "", ent: "", ben: stats.ataud },
+            { num: 5, apoyo: "EST. SOC. REGISTRO CIVIL", tram: stats.regCivil, rec: "", ent: "", ben: stats.regCivil },
+            { num: 6, apoyo: "EST. SOC. ATENCION CIUDADANIA", tram: stats.atencionCiudadana, rec: "", ent: "", ben: stats.atencionCiudadana },
+            { num: 7, apoyo: "MENORES AUTISMO CRISVER", tram: stats.crisverAutismo, rec: "", ent: "", ben: stats.crisverAutismo },
+            { num: 8, apoyo: "MENORES CON HIPOACUSIA CRISVER", tram: stats.crisverHipoacusia, rec: "", ent: "", ben: stats.crisverHipoacusia },
+            { num: 9, apoyo: "ADULTO PROTESIS CRISVER", tram: stats.crisverProtesis, rec: "", ent: "", ben: stats.crisverProtesis },
+            { num: 10, apoyo: "VISITAS DOMICILIARIAS", tram: stats.visitasDom, rec: "", ent: "", ben: stats.visitasDom },
+            { num: 11, apoyo: "VISITAS A CRISVER", tram: stats.crisverVisitas, rec: "", ent: "", ben: stats.crisverVisitas },
+            { num: 12, apoyo: "ESTUDIOS CLINICOS", tram: stats.estudiosClinicos, rec: "", ent: "", ben: stats.estudiosClinicos },
+            { num: 13, apoyo: "TRASLADO DE CUERPO", tram: stats.trasladoCuerpo, rec: "", ent: "", ben: stats.trasladoCuerpo },
+            { num: 14, apoyo: "TERAPIAS CRISAT", tram: stats.terapiasCrisat, rec: "", ent: "", ben: stats.terapiasCrisat },
+            { num: 15, apoyo: "APOYO AL INMIGRANTE", tram: stats.apoyoInmigrante, rec: "", ent: "", ben: stats.apoyoInmigrante },
+            { num: 16, apoyo: "CONDONACIÓN DE LENTES", tram: stats.condonacionLentes, rec: "", ent: "", ben: stats.condonacionLentes },
+            { num: 17, apoyo: "DESPENSA MENSUAL", tram: stats.despensaMensual, rec: "", ent: "", ben: stats.despensaMensual },
+            { num: 18, apoyo: "DESCUENTO SERVICIO DE AMBULANCIA", tram: stats.descuentoAmbulancia, rec: "", ent: "", ben: stats.descuentoAmbulancia },
+            { num: 19, apoyo: "APOYO A LA CIUDADANIA", tram: stats.apoyoCiudadania, rec: "", ent: "", ben: stats.apoyoCiudadania },
+            { num: 20, apoyo: "APOYO PARA TESTAMENTO", tram: stats.apoyoTestamento, rec: "", ent: "", ben: stats.apoyoTestamento },
+            { num: 21, apoyo: "ASILO / ADOPCIÓN / DESCUENTO CMAPS", tram: stats.asiloAdopcionCmaps, rec: "", ent: "", ben: stats.asiloAdopcionCmaps },
+            { num: 22, apoyo: "CAPACITACION / ENTREGA DE EXPEDIENTES", tram: stats.capacitacionExpedientes, rec: "", ent: "", ben: stats.capacitacionExpedientes },
+            { num: 23, apoyo: "OTROS APOYOS / REGISTROS", tram: stats.otrosApoyos, rec: "", ent: "", ben: stats.otrosApoyos }
+        ];
+
+        const filasHtml = filasApoyos.map(f => `
+            <tr>
+                <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${f.num}</td>
+                <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">${f.apoyo}</td>
+                <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${f.tram}</td>
+                <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${f.rec}</td>
+                <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${f.ent}</td>
+                <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${f.ben}</td>
+            </tr>
+        `).join('');
 
         const contenidoHtml = `
             <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
@@ -1382,11 +1591,11 @@
                 <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
                     <tr>
                         <td style="width: 35%; text-align: left; vertical-align: middle;">
-                            <img src="${logoAyuntamiento}" style="max-height: 70px; width: auto;" alt="Ayuntamiento">
+                            ${renderLogoWord(b64Municipio, logoMunicipio, 140, 70, "Municipio")}
                         </td>
                         <td style="width: 30%;"></td>
                         <td style="width: 35%; text-align: right; vertical-align: middle;">
-                            <img src="${logoDif}" style="max-height: 60px; width: auto;" alt="DIF Municipal">
+                            ${renderLogoWord(b64Dif, logoDif, 150, 60, "DIF")}
                         </td>
                     </tr>
                 </table>
@@ -1419,102 +1628,93 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">1</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">SOLICITUD DE APOYOS FUNCIONALES ESTATAL</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"><b>${cSolEstatalTram}</b></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${valOrEmpty(cSolEstatalRec)}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"><b>${cSolEstatalEnt}</b></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"><b>${cSolEstatalBen}</b></td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">2</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">FUNCIONALES RECURSO PROPIO ENTREGADOS</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cFuncPropioTram}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${valOrEmpty(cFuncPropioRec)}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cFuncPropioEnt}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cFuncPropioBen}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">3</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">EST. SOC. TRANSPORTE</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cTransporte}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cTransporte}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">4</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">ESTUDIOS SOC. ATAUD</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cAtaud}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cAtaud}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">5</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">EST. SOC. REGISTRO CIVIL</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cRegCivil}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cRegCivil}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">6</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">EST. SOC. ATENCION CIUDADANIA</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cAtencionCiudadana}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cAtencionCiudadana}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">7</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">MENORES AUTISMO CRISVER</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cCrisverAutismo}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cCrisverAutismo}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">8</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">MENORES CON HIPOACUSIA CRISVER</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cCrisverHipoacusia}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cCrisverHipoacusia}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">9</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">ADULTO PROTESIS CRISVER</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cCrisverProtesis}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cCrisverProtesis}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">10</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">VISITAS DOMICILIARIAS</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cVisitasDom}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cVisitasDom}</td>
-                        </tr>
-                        <tr>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">11</td>
-                            <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">VISITAS A CRISVER</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cCrisverVisitas}</td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle;">${cCrisverVisitas}</td>
-                        </tr>
+                        ${filasHtml}
                         <tr>
                             <td style="border: 1px solid #000;"></td>
                             <td style="border: 1px solid #000; text-align: left; vertical-align: middle;">TOTAL DE PERSONAS ATENDIDAS</td>
                             <td style="border: 1px solid #000;"></td>
                             <td style="border: 1px solid #000;"></td>
                             <td style="border: 1px solid #000;"></td>
-                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle; font-weight: bold;">${totalPersonas}<br>PERSONAS</td>
+                            <td style="border: 1px solid #000; text-align: center; vertical-align: middle; font-weight: bold;">${totalBeneficiarios}<br>PERSONAS</td>
                         </tr>
+                    </tbody>
+                </table>
+
+                <br>
+                <div style="font-weight: bold; margin-bottom: 8px;">DESGLOSE POR GÉNERO Y NIÑEZ (MES DE ${nombreMesStr}):</div>
+                <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 9.5pt; margin-bottom: 16px;">
+                    <thead>
+                        <tr style="background-color: #e6b8b7; font-weight: bold; text-align: center;">
+                            <th style="width: 65%; border: 1px solid #000; text-align: left;">RUBRO</th>
+                            <th style="width: 35%; border: 1px solid #000; text-align: center;">CANTIDAD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid #000;">MUJERES (18 AÑOS O MÁS)</td>
+                            <td style="border: 1px solid #000; text-align: center; font-weight: bold;">${demo.mujeresAdultas}</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #000;">HOMBRES (18 AÑOS O MÁS)</td>
+                            <td style="border: 1px solid #000; text-align: center; font-weight: bold;">${demo.hombresAdultos}</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #000;">NIÑAS (MENORES DE 18 AÑOS)</td>
+                            <td style="border: 1px solid #000; text-align: center; font-weight: bold;">${demo.ninas}</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #000;">NIÑOS (MENORES DE 18 AÑOS)</td>
+                            <td style="border: 1px solid #000; text-align: center; font-weight: bold;">${demo.ninos}</td>
+                        </tr>
+                        ${(demo.menoresSinGenero + demo.adultosSinGenero) > 0 ? `
+                        <tr>
+                            <td style="border: 1px solid #000;">SIN GÉNERO ESPECIFICADO (CON EDAD REGISTRADA)</td>
+                            <td style="border: 1px solid #000; text-align: center; font-weight: bold;">${demo.menoresSinGenero + demo.adultosSinGenero}</td>
+                        </tr>` : ""}
+                        ${demo.sinEdad > 0 ? `
+                        <tr>
+                            <td style="border: 1px solid #000;">SIN EDAD / FECHA DE NACIMIENTO REGISTRADA</td>
+                            <td style="border: 1px solid #000; text-align: center; font-weight: bold;">${demo.sinEdad}</td>
+                        </tr>` : ""}
+                    </tbody>
+                </table>
+
+                <div style="font-weight: bold; margin-bottom: 8px;">CONTEO POR EDADES:</div>
+                <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 9.5pt; margin-bottom: 16px;">
+                    <thead>
+                        <tr style="background-color: #e6b8b7; font-weight: bold;">
+                            <th style="width: 65%; border: 1px solid #000; text-align: left;">EDAD</th>
+                            <th style="width: 35%; border: 1px solid #000; text-align: center;">CANTIDAD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filasEdadesHtml}
+                    </tbody>
+                </table>
+
+                <div style="font-weight: bold; margin-bottom: 8px;">CONTEO POR COLONIAS:</div>
+                <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 9.5pt; margin-bottom: 16px;">
+                    <thead>
+                        <tr style="background-color: #e6b8b7; font-weight: bold;">
+                            <th style="width: 65%; border: 1px solid #000; text-align: left;">COLONIA</th>
+                            <th style="width: 35%; border: 1px solid #000; text-align: center;">CANTIDAD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filasColoniasHtml}
+                    </tbody>
+                </table>
+
+                <div style="font-weight: bold; margin-bottom: 8px;">CONTEO POR LOCALIDADES:</div>
+                <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 9.5pt; margin-bottom: 16px;">
+                    <thead>
+                        <tr style="background-color: #e6b8b7; font-weight: bold;">
+                            <th style="width: 65%; border: 1px solid #000; text-align: left;">LOCALIDAD</th>
+                            <th style="width: 35%; border: 1px solid #000; text-align: center;">CANTIDAD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filasLocalidadesHtml}
                     </tbody>
                 </table>
 
@@ -1528,7 +1728,7 @@
                 </div>
 
                 <div style="text-align: center; margin-top: 50px;">
-                    <img src="${logoPie}" style="max-height: 45px; width: auto;" alt="Amor que protege">
+                    ${renderLogoWord(b64Pie, logoPie, 220, 45, "Pie de página")}
                 </div>
             </body>
             </html>
@@ -1545,11 +1745,12 @@
         Swal.fire({
             icon: 'success',
             title: '¡Reporte Word Generado!',
-            text: `Se descargó el reporte de ${nombreMesStr} ${anio} con formato oficial y logos.`,
+            text: `Se descargó el reporte de ${nombreMesStr} ${anio} con desglose de género, niñez, edades, colonias y localidades.`,
             timer: 2500,
             showConfirmButton: false
         });
     };
+
 
     window.cambiarPagina = (d) => { paginaActual += d; renderTabla(); };
     window.actualizarFilasPorPagina = () => { filasPorPagina = parseInt(document.getElementById('rows-per-page').value); paginaActual = 1; renderTabla(); };
