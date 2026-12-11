@@ -23,12 +23,40 @@
     
     header { 
         background: #fff; 
-        padding: 16px 24px; 
+        padding: 12px 24px; 
         border-bottom: 1px solid var(--border); 
         display: flex; 
         flex-direction: row;
         justify-content: space-between; 
         align-items: center; 
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        padding: 6px 12px;
+        border-radius: 6px;
+    }
+
+    .header-controls label {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--text-light);
+        text-transform: uppercase;
+        margin-bottom: 0;
+    }
+
+    .header-controls select {
+        padding: 4px 8px;
+        font-size: 11px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        background: #fff;
     }
     
     .container { 
@@ -94,7 +122,6 @@
         box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.05); 
     }
 
-    /* ESTILOS PARA SWITCH / TOGGLE MODERNO */
     .toggle-container {
         display: flex;
         align-items: center;
@@ -123,11 +150,7 @@
         margin-bottom: 0;
     }
 
-    .switch input { 
-        opacity: 0;
-        width: 0;
-        height: 0;
-    }
+    .switch input { opacity: 0; width: 0; height: 0; }
 
     .slider {
         position: absolute;
@@ -150,15 +173,9 @@
         border-radius: 50%;
     }
 
-    input:checked + .slider {
-        background-color: var(--primary);
-    }
-
-    input:checked + .slider:before {
-        transform: translateX(16px);
-    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(16px); }
     
-    /* CAMPOS CONDICIONALES ANIMADOS */
     #grupo-cant-menores, #grupo-asunto-personalizado {
         max-height: 0;
         opacity: 0;
@@ -197,27 +214,11 @@
         transition: background 0.2s, border-color 0.2s, opacity 0.2s; 
     }
 
-    .btn:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+    .btn:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary:hover:not(:disabled) { background: #1e293b; }
 
-    .btn-primary {
-        background: var(--primary);
-        color: white;
-        border-color: var(--primary);
-    }
-    
-    .btn:hover:not(:disabled) { 
-        background: #f8fafc; 
-        border-color: #cbd5e1;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-        background: #1e293b;
-    }
-
-    /* REJILLA DE BÚSQUEDA Y FILTROS */
     .search-box { 
         background: #fafafa; 
         padding: 16px; 
@@ -238,35 +239,11 @@
         width: 100%;
     }
     
-    table { 
-        width: 100%; 
-        border-collapse: collapse; 
-    }
-    
-    th { 
-        background: #fafafa; 
-        padding: 12px 16px; 
-        text-align: left; 
-        font-size: 10px; 
-        color: var(--text-light); 
-        border-bottom: 1px solid var(--border); 
-        text-transform: uppercase; 
-        letter-spacing: 0.5px;
-    }
-    
-    td { 
-        padding: 12px 16px; 
-        border-bottom: 1px solid var(--border); 
-        vertical-align: middle; 
-    }
-    
-    tr:last-child td {
-        border-bottom: none;
-    }
-
-    tr:hover { 
-        background-color: #fafafa; 
-    }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #fafafa; padding: 12px 16px; text-align: left; font-size: 10px; color: var(--text-light); border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.5px; }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover { background-color: #fafafa; }
     
     .paginacion-bar { 
         display: flex; 
@@ -283,32 +260,14 @@
         color: var(--text-light);
     }
     
-    .btn-pag { 
-        padding: 6px 12px; 
-        border: 1px solid var(--border); 
-        background: white; 
-        border-radius: 6px; 
-        cursor: pointer; 
-        font-size: 11px; 
-        color: var(--text);
-    }
-    
-    .btn-pag:disabled { 
-        opacity: 0.4; 
-        cursor: not-allowed; 
-    }
+    .btn-pag { padding: 6px 12px; border: 1px solid var(--border); background: white; border-radius: 6px; cursor: pointer; font-size: 11px; color: var(--text); }
+    .btn-pag:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    @media (max-width: 992px) {
-        .search-box { grid-template-columns: 1fr 1fr; }
-    }
+    @media (max-width: 992px) { .search-box { grid-template-columns: 1fr 1fr; } }
 
     @media (max-width: 768px) {
-        header {
-            flex-direction: column;
-            gap: 12px;
-            text-align: center;
-            padding: 16px;
-        }
+        header { flex-direction: column; align-items: stretch; text-align: center; }
+        .header-controls { justify-content: center; }
         .container { padding: 0 10px; }
         .card { padding: 16px; }
         .search-box { grid-template-columns: 1fr; }
@@ -319,22 +278,17 @@
         td { border: none; border-bottom: 1px solid #f8fafc; position: relative; padding-left: 45% !important; text-align: right; font-size: 12px; min-height: 32px; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; }
         td:last-child { border-bottom: 0; padding-top: 10px; }
         td:before { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); width: 40%; padding-right: 10px; white-space: nowrap; text-align: left; font-weight: 600; color: var(--text-light); font-size: 10px; text-transform: uppercase; content: attr(data-label); }
-        td input, td select, td textarea { text-align: left; width: 100% !important; }
-        td button { width: 100%; }
-        .paginacion-bar { flex-direction: column; text-align: center; }
     }
 
-    @media print { 
-        .no-print { display: none !important; } 
-    }
+    @media print { .no-print { display: none !important; } }
 </style>
 </head>
 <body>
 
 <header class="no-print">
     <div style="display: flex; align-items: center; gap: 16px;">
-        <h2 style="margin: 0; color: var(--primary); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;">
-            <i class="fas fa-balance-scale"></i> Procuraduría DIF | Sistema 2026-2029
+        <h2 style="margin: 0; color: var(--primary); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-balance-scale"></i> Procuraduría DIF | 2026-2029
         </h2>
         <div id="user-display" style="font-size: 11px; font-weight: 500; color: var(--text); background: #f8fafc; border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px; display: flex; align-items: center; gap: 6px;">
             <i class="fas fa-user-circle" style="font-size: 13px; color: var(--text-light);"></i>
@@ -342,7 +296,35 @@
         </div>
     </div>
 
-    <div style="display: flex; gap: 8px;">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <div class="header-controls">
+            <label><i class="fas fa-calendar-alt"></i> Mes:</label>
+            <select id="header-mes" onchange="actualizarDiasMesHeader()">
+                <option value="TODOS">Todos</option>
+                <option value="01">Enero</option>
+                <option value="02">Febrero</option>
+                <option value="03">Marzo</option>
+                <option value="04">Abril</option>
+                <option value="05">Mayo</option>
+                <option value="06">Junio</option>
+                <option value="07">Julio</option>
+                <option value="08">Agosto</option>
+                <option value="09">Septiembre</option>
+                <option value="10" selected>Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+            </select>
+
+            <label style="margin-left: 6px;"><i class="fas fa-calendar-day"></i> Día:</label>
+            <select id="header-dia">
+                <option value="TODOS">Todo el mes</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary" style="background: #2563eb; border-color: #2563eb;" onclick="generarInformeWord()">
+            <i class="fas fa-file-word"></i> Informe Word (Oficio)
+        </button>
+
         <button class="btn" onclick="location.href='admin_global.html'">
             <i class="fa-solid fa-chart-pie"></i> Dashboard
         </button>
@@ -360,8 +342,6 @@
     <input type="hidden" id="edit-id">
     
     <div class="form-grid" style="display: flex; flex-direction: column; gap: 16px;">
-        
-        <!-- SECCIÓN 1: DATOS GENERALES DEL EXPEDIENTE -->
         <fieldset style="border: 1px solid var(--border); border-radius: 8px; padding: 16px; background-color: #fff; margin: 0;">
             <legend style="padding: 0 8px; font-weight: 600; color: var(--text-light); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
                 <i class="fas fa-id-card"></i> Información del Folio
@@ -400,7 +380,6 @@
             </div>
         </fieldset>
 
-        <!-- SECCIÓN 2: UBICACIÓN Y CONTACTO -->
         <fieldset style="border: 1px solid var(--border); border-radius: 8px; padding: 16px; background-color: #fff; margin: 0;">
             <legend style="padding: 0 8px; font-weight: 600; color: var(--text-light); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
                 <i class="fas fa-map-marker-alt"></i> Domicilio y Procedencia
@@ -417,7 +396,6 @@
             </div>
         </fieldset>
 
-        <!-- SECCIÓN 3: DETALLES JURÍDICOS / ASUNTO -->
         <fieldset style="border: 1px solid var(--border); border-radius: 8px; padding: 16px; background-color: #fff; margin: 0;">
             <legend style="padding: 0 8px; font-weight: 600; color: var(--text-light); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
                 <i class="fas fa-gavel"></i> Información del Caso
@@ -495,16 +473,21 @@
         </fieldset>
     </div>
 
-    <!-- BOTONERA -->
     <div class="btn-box" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
         <button class="btn btn-primary" id="btn-save" onclick="guardar()"><i class="fas fa-save"></i> Guardar</button>
         <button class="btn" id="btn-update" style="background: var(--warning); border-color: var(--warning); color: white; display:none;" onclick="actualizar()"><i class="fas fa-sync"></i> Actualizar</button>
         <button class="btn" onclick="exportarExcel()"><i class="fas fa-download"></i> Excel</button>
-        <button class="btn" onclick="limpiarForm()"><i class="fas fa-plus"></i> Nuevo</button>
+        
+        <label class="btn" style="cursor:pointer;">
+            <i class="fas fa-file-import"></i> Importar
+            <input type="file" id="import-excel" accept=".xlsx, .xls" style="display:none" onchange="importarDesdeExcel(event)">
+        </label>
+
+        <button class="btn" onclick="limpiarForm()"><i class="fas fa-broom"></i> Limpiar</button>
+        <button class="btn" style="color: var(--danger); border-color: #fecaca;" onclick="borrarTodaLaBase()"><i class="fas fa-trash-alt"></i> Vaciar</button>
     </div>
 </div>
 
-    <!-- BUSCADOR CON FILTROS DE MES Y ASUNTO -->
     <div class="search-box no-print">
         <div class="form-group">
             <label><i class="fas fa-search"></i> Buscador Inteligente</label>
@@ -683,7 +666,35 @@
         } else {
             document.getElementById('user-text').innerText = "MODO: INVITADO";
         }
+
+        window.actualizarDiasMesHeader();
     });
+
+    window.actualizarDiasMesHeader = () => {
+        const mesVal = document.getElementById('header-mes').value;
+        const selectDia = document.getElementById('header-dia');
+        selectDia.innerHTML = '<option value="TODOS">Todo el mes</option>';
+
+        if (mesVal === "TODOS") return;
+
+        const diasSet = new Set();
+        todosLosDatos.forEach(r => {
+            if (r.fecha) {
+                const partes = r.fecha.split('-');
+                if (partes[1] === mesVal) {
+                    diasSet.add(r.fecha);
+                }
+            }
+        });
+
+        const diasOrdenados = Array.from(diasSet).sort();
+        diasOrdenados.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = `Día ${d.split('-')[2]} (${d})`;
+            selectDia.appendChild(opt);
+        });
+    };
 
     window.actualizarTextoToggle = (idCheckbox, idLabel) => {
         const checked = document.getElementById(idCheckbox).checked;
@@ -1054,7 +1065,6 @@
         document.getElementById('domicilio').value = reg.domicilio || '';
         document.getElementById('lugar').value = reg.lugar || '';
         
-        // Manejo del selector de asuntos al editar
         const selectAsunto = document.getElementById('asuntos');
         const opcionesValidas = Array.from(selectAsunto.options).map(o => o.value);
         const asuntoReg = (reg.asuntos || '').trim().toUpperCase();
@@ -1132,6 +1142,166 @@
         mostrarNotificacion("Archivo Excel exportado con éxito.", 'success');
     };
 
+    // GENERADOR DE INFORME WORD CON REDACCIÓN INSTITUCIONAL Y LOGOS EXACTOS
+    window.generarInformeWord = () => {
+        const mesSel = document.getElementById('header-mes').value;
+        const diaSel = document.getElementById('header-dia').value;
+
+        let filtrados = todosLosDatos.filter(r => {
+            if (!r.fecha) return false;
+            const partes = r.fecha.split('-');
+            const mesR = partes[1];
+            if (mesSel !== "TODOS" && mesR !== mesSel) return false;
+            if (diaSel !== "TODOS" && r.fecha !== diaSel) return false;
+            return true;
+        });
+
+        if (filtrados.length === 0) {
+            mostrarNotificacion("No hay registros para el periodo seleccionado.", "warning");
+            return;
+        }
+
+        // Agrupar registros por tipo de Asunto
+        const gruposAsuntos = {};
+        filtrados.forEach(r => {
+            const asuntoKey = (r.asuntos || 'OTRO').trim().toUpperCase();
+            if (!gruposAsuntos[asuntoKey]) {
+                gruposAsuntos[asuntoKey] = [];
+            }
+            gruposAsuntos[asuntoKey].push(r);
+        });
+
+        let filasHtml = '';
+
+        for (const [asunto, registros] of Object.entries(gruposAsuntos)) {
+            // Estilo de redacción corrida institucional idéntica a tus oficios
+            let textoRedaccion = `Se han atendido a <b>${registros.length}</b> ciudadano(s) que acuden a solicitar este servicio, descritos de la siguiente manera:<br><br>`;
+            
+            registros.forEach((reg, idx) => {
+                const nombreCiudadano = reg.nombre || "CIUDADANO";
+                const detalleCaso = reg.detalles || "Sin observaciones adicionales.";
+                const fechaCaso = reg.fecha ? ` (Fecha: ${reg.fecha})` : '';
+                textoRedaccion += `<b>${String.fromCharCode(65 + idx)}. -</b> Para el caso de <b>${nombreCiudadano}</b>${fechaCaso}: ${detalleCaso}<br>`;
+            });
+
+            filasHtml += `
+                <tr>
+                    <td style="border: 1px solid #000; padding: 12px; width: 35%; vertical-align: top; font-size: 11px; text-align: center; font-weight: bold; text-transform: uppercase;">
+                        ${asunto}.
+                    </td>
+                    <td style="border: 1px solid #000; padding: 12px; width: 65%; vertical-align: top; font-size: 11px; text-align: justify; line-height: 1.4;">
+                        ${textoRedaccion}
+                    </td>
+                </tr>
+            `;
+        }
+
+        const nombreMesTexto = mesSel !== "TODOS" ? `del mes ${mesSel} de 2026` : "del periodo actual";
+
+        const contenidoWord = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/1999/xlink'>
+            <head>
+                <meta charset='utf-8'>
+                <title>Informe Oficial - Procuraduría</title>
+                <style>
+                    @page WordSection1 {
+                        size: 612.0pt 936.0pt; /* Tamaño Oficio Legal */
+                        margin: 54.0pt 54.0pt 54.0pt 54.0pt;
+                    }
+                    div.WordSection1 { page: WordSection1; }
+                    body { font-family: 'Segoe UI', Arial, sans-serif; color: #000; }
+                    table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+                    th, td { border: 1px solid #000; padding: 8px; font-size: 11px; }
+                </style>
+            </head>
+            <body>
+            <div class='WordSection1'>
+                <!-- ENCABEZADO CON LOGOS: logo_municipio.png (Izquierda) y logo_dif.png (Derecha) -->
+                <div style="border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 15px;">
+                    <table style="border:none; width:100%;">
+                        <tr>
+                            <td style="border:none; width: 30%; text-align: left; vertical-align: middle;">
+                                <img src="logo_municipio.png" width="120" style="max-height: 50px; object-fit: contain;" />
+                            </td>
+                            <td style="border:none; width: 40%; text-align: center; font-size: 10px; font-weight: bold; text-transform: uppercase; vertical-align: middle;">
+                                Procuraduría Municipal de Protección<br>de Niñas, Niños y Adolescentes
+                            </td>
+                            <td style="border:none; width: 30%; text-align: right; vertical-align: middle;">
+                                <img src="logo_dif.png" width="110" style="max-height: 50px; object-fit: contain;" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- DESTINATARIO -->
+                <div style="font-size: 11px; margin-bottom: 15px; line-height: 1.4;">
+                    <b>C. LIC. LORENA GONZALEZ KEGEL</b><br>
+                    <b>DIRECTORA DEL SISTEMA DIF MUNICIPAL</b><br>
+                    <b>SAN ANDRÉS TUXTLA, VERACRUZ.</b><br>
+                    <b>PRESENTE:</b>
+                </div>
+
+                <div style="font-size: 11px; text-align: justify; margin-bottom: 15px; line-height: 1.5;">
+                    Por medio del presente ocurso, reciba un cordial saludo, así mismo, me sirvo informarle A USTED, de las actividades realizadas por esta Procuraduría Municipal de Protección de Niñas, Niños y Adolescentes, Sistema DIF, durante el periodo <b>${diaSel !== "TODOS" ? 'del día ' + diaSel : nombreMesTexto}</b>, describiendo las mismas, de la forma siguiente:
+                </div>
+
+                <!-- TABLA ESTILO OFICIO INSTITUCIONAL -->
+                <table>
+                    <thead>
+                        <tr style="background-color: #f1f5f9;">
+                            <th style="border: 1px solid #000; text-align: center;">RUBRO / ASUNTO</th>
+                            <th style="border: 1px solid #000; text-align: center;">DESCRIPCIÓN Y ACTIVIDADES REALIZADAS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filasHtml}
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 30px; font-size: 11px;">
+                    Sin otro particular, quedo de Usted, para cualquier aclaración al respecto.
+                </div>
+
+                <div style="margin-top: 40px; text-align: center; font-weight: bold; font-size: 11px;">
+                    A T E N T A M E N T E :
+                </div>
+
+                <div style="margin-top: 50px; text-align: center; font-size: 11px; line-height: 1.3;">
+                    <b>LIC. EDMUNDO PECHI SINTA</b><br>
+                    <b>PROCURADOR MUNICIPAL DE PROTECCION A</b><br>
+                    <b>NIÑAS, NIÑOS Y ADOLESCENTES DEPENDIENTE DEL DIF</b><br>
+                    <b>SAN ANDRES TUXTLA, VERACRUZ.</b>
+                </div>
+
+                <!-- PIE DE PÁGINA CON Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png -->
+                <div style="margin-top: 50px; text-align: center; border-top: 1px solid #000; padding-top: 10px;">
+                    <table style="border:none; width:100%;">
+                        <tr>
+                            <td style="border:none; text-align: left; vertical-align: middle;">
+                                <img src="Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png" width="130" style="max-height: 45px; object-fit: contain;" />
+                            </td>
+                            <td style="border:none; text-align: right; vertical-align: middle; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: #881337; font-weight: bold;">
+                                Amor que protege
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            </body>
+            </html>
+        `;
+
+        const blob = new Blob(['\ufeff' + contenidoWord], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Informe_Oficial_Procuraduria_${mesSel}_${diaSel}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        mostrarNotificacion("Informe Word con formato institucional generado con éxito.", "success");
+    };
+
     onSnapshot(dataRef, (snapshot) => {
         todosLosDatos = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
         if(todosLosDatos.length > 0) {
@@ -1146,6 +1316,7 @@
         }
 
         actualizarOpcionesAsuntosFiltro();
+        window.actualizarDiasMesHeader();
         window.filtrar();
     });
 
