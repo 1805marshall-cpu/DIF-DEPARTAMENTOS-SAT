@@ -624,7 +624,8 @@
     position: absolute;
     right: calc(100% + 12px);
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(-50%) scale(1);
+    transform-origin: right center;
     background: #0f172a;
     color: #fff;
     border: 2px solid var(--secondary);
@@ -638,11 +639,15 @@
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
     cursor: pointer;
     display: none;
+    will-change: transform;
 }
 
 .ts-globito.visible {
     display: block;
-    animation: fadeIn 0.2s ease;
+}
+
+.ts-globito.visible.alerta-activa {
+    animation: tsGloboPulsoCentrado 2.6s ease-in-out infinite;
 }
 
 .ts-globito::after {
@@ -661,6 +666,20 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes tsGloboPulsoCentrado {
+    0%, 100% {
+        transform: translateY(-50%) scale(1);
+    }
+    25% {
+        transform: translateY(calc(-50% - 2px)) scale(1.015);
+    }
+    50% {
+        transform: translateY(-50%) scale(1);
+    }
+    75% {
+        transform: translateY(calc(-50% + 2px)) scale(1.015);
+    }
+}
 
     </style>
 </head>
@@ -1812,13 +1831,6 @@
     <div class="ts-modal-card" style="max-width: 1220px;">
         <div class="ts-modal-header">
             <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-                <div class="ts-mini-cal-card" title="Agenda con días agendados">
-                    <div>
-                        <div style="font-size:10px; font-weight:800; color:var(--primary); text-transform:uppercase;">Agenda</div>
-                        <div id="ts-mini-cal-mes" style="font-size:10px; color:#64748b; font-weight:700;">-</div>
-                    </div>
-                    <div id="ts-mini-cal-grid" class="ts-mini-cal-grid"></div>
-                </div>
                 <div>
                     <h3 style="margin:0; color:var(--primary); font-size:18px; font-weight:900;">
                         <i class="fas fa-calendar-alt"></i> Agenda de Viajes y Seguimiento — Trabajo Social
@@ -6643,6 +6655,8 @@ let tsToastTimer = null;
 let tsDockTimer = null;
 let tsProximaSalidaFecha = null;
 let tsFirebaseListenerActivo = false;
+let tsAudioCtx = null;
+let tsUltimaSalidaNotificada = '';
 
 let tsCitasCache = [];
 try {
@@ -6650,6 +6664,37 @@ try {
     tsCitasCache = Array.isArray(inicial) ? inicial : [];
 } catch {
     tsCitasCache = [];
+}
+
+function tsSonarAlarmaSutil() {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!tsAudioCtx) tsAudioCtx = new AudioCtx();
+        if (tsAudioCtx.state === 'suspended') tsAudioCtx.resume();
+
+        const ahora = tsAudioCtx.currentTime;
+
+        function tocarNota(frec, inicio, dur, vol = 0.04) {
+            const osc = tsAudioCtx.createOscillator();
+            const gain = tsAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(frec, inicio);
+
+            gain.gain.setValueAtTime(0.0001, inicio);
+            gain.gain.exponentialRampToValueAtTime(vol, inicio + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, inicio + dur);
+
+            osc.connect(gain);
+            gain.connect(tsAudioCtx.destination);
+            osc.start(inicio);
+            osc.stop(inicio + dur + 0.02);
+        }
+
+        // Doble tono suave
+        tocarNota(880, ahora, 0.22, 0.04);
+        tocarNota(1318.5, ahora + 0.24, 0.28, 0.035);
+    } catch (_) {}
 }
 
 function tsObtenerRtdb() {
@@ -7244,11 +7289,21 @@ function tsActualizarDockSalida() {
         const prox = citas[0];
         tsProximaSalidaFecha = prox.fecha;
         const horaSalida = prox.salidaSugerida ? ` • Salida ${prox.salidaSugerida}` : '';
-        textoGlobito.innerText = `Salida ${prox.fecha} (${prox.destino || 'Viaje'})${horaSalida}`;
+        const textoFinal = `Salida ${prox.fecha} (${prox.destino || 'Viaje'})${horaSalida}`;
+        textoGlobito.innerText = textoFinal;
         globito.classList.add('visible');
+        globito.classList.add('alerta-activa');
+
+        const claveAviso = `${prox.id || ''}|${textoFinal}`;
+        if (tsUltimaSalidaNotificada !== claveAviso) {
+            tsUltimaSalidaNotificada = claveAviso;
+            tsSonarAlarmaSutil();
+        }
     } else if (globito) {
         tsProximaSalidaFecha = null;
+        tsUltimaSalidaNotificada = '';
         globito.classList.remove('visible');
+        globito.classList.remove('alerta-activa');
     }
 
     const year = tsFechaCursor.getFullYear();
@@ -7286,6 +7341,7 @@ if (document.readyState === 'loading') {
 } else {
     setTimeout(window.tsEscucharCitasFirebase, 300);
 }
+
 
 </script>
 </body>
