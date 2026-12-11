@@ -10,12 +10,657 @@
 :root{--primary:#8a1538;--secondary:#c5a059;--accent:#5a7d65;--bg:#f8fafc;--sidebar-bg:#2d1e22}*,*::before,*::after{box-sizing:border-box}body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);margin:0;display:flex;height:100vh;height:100dvh;overflow:hidden;color:#1e293b}.app-container{display:flex;flex-direction:column;height:100vh;width:100%;overflow:hidden}.main-content{flex-grow:1;overflow-y:auto;display:flex;flex-direction:column;padding:15px;width:100%;gap:20px}.view-container{padding:15px;display:none;flex-direction:column;gap:20px}.view-container.active{display:flex;animation:fadeIn .4s ease}.sidebar{width:260px;background:var(--sidebar-bg);color:#fff;display:flex;flex-direction:column;flex-shrink:0;transition:all .3s ease;z-index:1050;position:fixed;top:0;left:-260px;height:100vh;height:100dvh}.sidebar.collapsed,.sidebar.active{left:0!important}.sidebar-header{padding:20px 15px;text-align:center;border-bottom:1px solid #1e293b}.sidebar-header h3{font-size:1.1rem;margin:0;letter-spacing:1px;font-weight:800}.sidebar-close-btn{display:none!important}.nav-menu{flex-grow:1;padding:10px 0;overflow-y:auto}.nav-item{padding:12px 20px;display:flex;align-items:center;gap:15px;color:#94a3b8;cursor:pointer;transition:.3s;font-size:13px;border-left:4px solid transparent}.nav-item:hover,.nav-item.active{background:#1e293b;color:#fff;border-left-color:var(--primary)}.user-profile-box{padding:20px;display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.15);border-top:1px solid #1e293b;color:#fff;margin-top:auto}.nav-exit{padding:15px 25px;display:flex;align-items:center;gap:15px;background:#7f1d1d;color:#f87171;cursor:pointer;transition:all .3s ease;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}.nav-exit i{font-size:16px}.nav-exit:hover{background:#ef4444;color:#fff}.top-bar{background:#fff;padding:10px 15px 10px 65px;min-height:70px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.05);position:sticky;top:0;z-index:1000}.search-container{display:flex;gap:15px;flex-grow:1;max-width:900px;margin:0 15px;flex:1 1 100%}.search-wrapper{position:relative;flex:1}.search-wrapper i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:14px}.search-wrapper input{width:100%;padding:10px 15px 10px 40px;border-radius:10px;border:1px solid #e2e8f0;outline:none;font-size:12px;font-weight:600;transition:.2s;background:#f8fafc}.search-wrapper input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}.filter-bar{display:flex;flex-direction:column;gap:15px;margin-bottom:20px}.top-bar-filter-item select{width:100%;padding:8px 12px;border-radius:10px;border:1px solid #cbd5e1;background-color:#f8fafc;color:#1e293b;font-size:12px;font-weight:700;outline:none;cursor:pointer;transition:all .2s ease;box-shadow:0 1px 2px rgba(0,0,0,.03)}.top-bar-filter-item select:hover{border-color:var(--primary);background-color:#fff}.top-bar-filter-item select:focus{border-color:var(--primary);background-color:#fff;box-shadow:0 0 0 3px rgba(138,21,56,.1)}.access-card{padding:18px 25px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:#fff;background:var(--primary);border-bottom:3px solid var(--secondary);box-shadow:0 4px 12px rgba(0,0,0,.1)}.access-card b{font-size:16px;letter-spacing:.5px}.btn-open{background:rgba(255,255,255,.2);color:#fff;padding:8px 18px;border-radius:8px;text-decoration:none;font-size:11px;font-weight:800;border:1px solid rgba(255,255,255,.4);transition:.3s;text-transform:uppercase}.btn-open:hover{background:#fff;color:#0f172a}.panel-grid,.stats-grid,#stats-dinamicas,.grid-container{display:flex;flex-direction:column;gap:15px;width:100%;margin-top:20px}.panel{display:flex;flex-direction:column;background:#fff;border-radius:15px;padding:20px;border:1px solid #e2e8f0;min-height:420px;max-height:500px;overflow-y:auto;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-bottom:20px}.panel b{display:block;margin-bottom:15px;font-size:10px;text-transform:uppercase;color:#94a3b8;border-bottom:2px solid #f8fafc;padding-bottom:10px;letter-spacing:1px}.card{background:#fff;padding:20px;border-radius:15px;border-top:5px solid #991b1b;box-shadow:0 2px 4px rgba(0,0,0,.05);margin-bottom:20px}.card.money{border-top-color:#059669}.card.valid{border-top-color:#0369a1}.monto{font-size:20px;font-weight:800;display:block;margin-top:5px}.stat-box{background:#fff;padding:15px;border-radius:12px;border:1px solid #e2e8f0;text-align:center;margin-bottom:15px}.stat-box small{color:#64748b;font-weight:800;text-transform:uppercase;font-size:9px;letter-spacing:.5px;margin-bottom:5px;display:block}.stat-box div{font-size:22px;font-weight:800;color:#0f172a;transition:color .3s ease}@media (max-width:767px){.sidebar{position:fixed;top:0;left:-260px;width:260px;height:100vh;height:100dvh;z-index:1050;transition:left .3s ease}.sidebar.active{left:0!important}.sidebar-close-btn{display:flex!important;justify-content:center!important;align-items:center!important;padding:10px 15px!important;margin:10px 15px!important;gap:8px;color:#cbd5e1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;text-align:center}.sidebar-close-btn:hover{background:rgba(255,255,255,.15)!important;color:#fff!important}.panel,.card,.stat-box,.access-card{width:100%!important;margin:0 0 15px 0!important}div[style*="grid-template-columns"]{display:flex!important;flex-direction:column!important;gap:15px!important}}@media (min-width:768px){.app-container{flex-direction:row}.sidebar{position:relative;left:0;width:260px;height:100vh;height:100dvh;z-index:1000}.sidebar.collapsed{width:70px}.sidebar.collapsed .sidebar-header h3,.sidebar.collapsed .sidebar-header small,.sidebar.collapsed .nav-item span,.sidebar.collapsed .user-profile-box :is(span,div,p),.sidebar.collapsed .nav-exit span{display:none!important}.sidebar.collapsed .nav-item,.sidebar.collapsed .user-profile-box,.sidebar.collapsed .nav-exit{justify-content:center!important;padding:15px 0!important}.main-content{padding:25px}}#btn-toggle{position:fixed!important;top:14px;left:15px;z-index:999999!important;background:var(--sidebar-bg,#2d1e22);color:#fff;width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:background .2s ease,transform .2s ease}#btn-toggle:hover{background:var(--primary,#8a1538);transform:scale(1.05)}
     /* Ajuste de 3 columnas que pasa a bloques en pantallas pequeñas */
 .panel-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 15px;
-    width: 100%;
-    margin-bottom: 20px;
+.ts-fab-btn{position:fixed;bottom:24px;right:24px;z-index:999985;background:linear-gradient(135deg,var(--primary) 0%,#5e0d25 100%);color:#fff;border:2px solid var(--secondary);border-radius:999px;padding:12px 18px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.25);transition:transform .2s ease,box-shadow .2s ease}.ts-fab-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,0,0,.32)}.ts-fab-btn.ts-oculto{display:none!important}.ts-badge-alerta{background:var(--secondary);color:#1e293b;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}.ts-modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:999990;display:none;align-items:center;justify-content:center;padding:16px}.ts-modal-backdrop.active{display:flex}.ts-modal-card{background:#fff;color:#1e293b;width:100%;max-width:1050px;max-height:92vh;overflow-y:auto;border-radius:16px;border-top:6px solid var(--primary);box-shadow:0 24px 60px rgba(0,0,0,.35);padding:20px}.ts-modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap}.ts-alerta-5dias{background:#fffbeb;border:1px solid #f59e0b;border-left:5px solid #d97706;color:#78350f;padding:10px 14px;border-radius:10px;margin-bottom:16px;font-size:12.5px;line-height:1.5}.ts-grid-principal{display:grid;grid-template-columns:330px 1fr;gap:20px}@media (max-width:860px){.ts-grid-principal{grid-template-columns:1fr}}.ts-calendario-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px}.ts-cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;color:var(--primary);font-size:14px}.ts-cal-dias-semana,.ts-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.ts-cal-dias-semana span{font-size:11px;font-weight:700;color:#64748b;padding:4px 0}.ts-dia-btn{border:1px solid #e2e8f0;background:#fff;border-radius:8px;padding:7px 2px;font-size:12px;font-weight:600;cursor:pointer;position:relative;min-height:36px}.ts-dia-btn.seleccionado{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:800}.ts-dia-btn.tiene-citas::after{content:"";width:6px;height:6px;background:var(--secondary);border-radius:50%;position:absolute;bottom:3px;left:50%;transform:translateX(-50%)}.ts-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;background:#f8fafc;padding:14px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:14px}.ts-form-grid label{display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px}.ts-form-grid input{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;background:#fff;outline:none}.ts-form-grid input:focus{border-color:var(--primary)}.ts-btn-primario{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer}.ts-btn-secundario{background:#e2e8f0;color:#1e293b;border:none;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer}.ts-tabla{width:100%;border-collapse:collapse;font-size:12px}.ts-tabla th,.ts-tabla td{border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top}.ts-tabla th{background:#f1f5f9;color:#0f172a;font-weight:800}@media print{body *{visibility:hidden}#ts-area-impresion,#ts-area-impresion *{visibility:visible}#ts-area-impresion{position:fixed;left:0;top:0;width:100%;padding:16px;background:#fff}.ts-no-print{display:none!important}}
 }
+/* === ESTILOS NUEVOS: AGENDA DE VIAJES Y SEGUIMIENTO TRABAJO SOCIAL === */
+.ts-fab-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999985;
+    background: linear-gradient(135deg, var(--primary) 0%, #5e0d25 100%);
+    color: #fff;
+    border: 2px solid var(--secondary);
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.ts-fab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .32);
+}
+
+.ts-fab-btn.ts-oculto {
+    display: none !important;
+}
+
+.ts-badge-alerta {
+    background: var(--secondary);
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.ts-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .65);
+    z-index: 999990;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.ts-modal-backdrop.active {
+    display: flex;
+}
+
+.ts-modal-card {
+    background: #fff;
+    color: #1e293b;
+    width: 100%;
+    max-width: 1220px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    border-top: 6px solid var(--primary);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    padding: 20px;
+}
+
+.ts-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.ts-alerta-5dias,
+.ts-alerta-grande {
+    background: #fef2f2;
+    border: 2px solid #dc2626;
+    border-left: 10px solid #991b1b;
+    color: #7f1d1d;
+    padding: 16px 20px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 0 8px 20px rgba(153, 27, 27, 0.12);
+}
+
+.ts-alerta-grande.ts-alerta-bloqueo {
+    background: #fff1f2;
+    border-color: #e11d48;
+    border-left-color: #be123c;
+    color: #881337;
+    animation: fadeIn 0.25s ease;
+}
+
+.ts-alerta-grande .ts-alerta-titulo {
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.ts-ruta-info {
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    border-left: 6px solid #0284c7;
+    color: #0c4a6e;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Calendario grande y formulario oculto hasta hacer clic en un día */
+.ts-grid-principal,
+.ts-grid-agenda-grande {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.ts-form-panel {
+    display: none;
+}
+
+.ts-form-panel.visible {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+.ts-calendario-box,
+.ts-calendario-grande {
+    width: 100%;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.ts-cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.ts-cal-dias-semana,
+.ts-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.ts-cal-dias-semana span {
+    font-size: 12px;
+    font-weight: 800;
+    color: #475569;
+    padding: 8px 0;
+    text-transform: uppercase;
+}
+
+.ts-dia-btn {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    border-radius: 12px;
+    padding: 6px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    min-height: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: all 0.15s ease;
+}
+
+.ts-dia-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.ts-dia-btn.seleccionado {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 800;
+}
+
+.ts-dia-btn.tiene-citas::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--secondary);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+}
+
+.ts-dia-num-agendado {
+    align-self: flex-end;
+    background: var(--secondary);
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    line-height: 1.2;
+}
+
+.ts-dia-btn.seleccionado .ts-dia-num-agendado {
+    background: #ffffff;
+    color: var(--primary);
+}
+
+.ts-mini-cal-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.ts-mini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    width: 112px;
+}
+
+.ts-mini-cal-cell {
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+    padding: 2px 0;
+    border-radius: 3px;
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.ts-mini-cal-cell.con-num {
+    background: var(--primary);
+    color: #fff;
+}
+
+.ts-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+}
+
+.ts-form-grid label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 4px;
+}
+
+.ts-form-grid input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 12.5px;
+    background: #fff;
+    outline: none;
+}
+
+.ts-form-grid input:focus {
+    border-color: var(--primary);
+}
+
+.ts-btn-primario {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ts-btn-secundario {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ts-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.ts-tabla th,
+.ts-tabla td {
+    border: 1px solid #e2e8f0;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ts-tabla th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.ts-solo-print {
+    display: none;
+}
+
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    #ts-lista-imprimible,
+    #ts-lista-imprimible * {
+        visibility: visible !important;
+    }
+
+    #ts-lista-imprimible {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 16px 24px 70px 24px;
+        background: #fff;
+        overflow: visible !important;
+    }
+
+    .ts-solo-print {
+        display: flex;
+    }
+
+    .ts-print-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #cbd5e1;
+    }
+
+    .ts-print-titulo-centro {
+        text-align: center;
+        flex: 1;
+    }
+
+    .ts-print-titulo-centro h4 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .ts-print-titulo-centro small {
+        color: #475569;
+        font-size: 11px;
+    }
+
+    .ts-print-logo {
+        height: 58px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    .ts-print-footer {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        bottom: 10px;
+        left: 0;
+        width: 100%;
+        padding: 6px 24px;
+        background: #fff;
+    }
+
+    .ts-print-footer-img {
+        max-height: 52px;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .ts-no-print {
+        display: none !important;
+    }
+}
+
+
+/* Toast / alerta flotante bonita */
+.ts-toast {
+    position: fixed;
+    top: 22px;
+    right: 24px;
+    z-index: 999999;
+    max-width: 440px;
+    background: #fff1f2;
+    color: #881337;
+    border: 2px solid #e11d48;
+    border-left: 8px solid var(--primary);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.ts-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.ts-toast.info {
+    background: #f0f9ff;
+    color: #0c4a6e;
+    border-color: #0284c7;
+    border-left-color: #0369a1;
+}
+
+.ts-toast-titulo {
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ts-toast-msg {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ts-toast-cerrar {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 0 2px;
+    opacity: 0.75;
+}
+
+.ts-toast-cerrar:hover {
+    opacity: 1;
+}
+
+/* Modal de edición de pasajero / viaje */
+.ts-edit-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 999995;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.ts-edit-backdrop.active {
+    display: flex;
+}
+
+.ts-edit-card {
+    background: #fff;
+    color: #1e293b;
+    width: 100%;
+    max-width: 680px;
+    border-radius: 16px;
+    border-top: 6px solid var(--primary);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    padding: 20px;
+}
+
+/* Calendario flotante a la mitad de la pantalla (auto-ocultable) */
+.ts-dock {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translate(calc(100% - 48px), -50%);
+    z-index: 999988;
+    display: flex;
+    align-items: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ts-dock.abierto {
+    transform: translate(0, -50%);
+}
+
+.ts-dock.oculto {
+    display: none !important;
+}
+
+.ts-dock-tab {
+    width: 48px;
+    min-height: 92px;
+    padding: 8px 4px;
+    border-radius: 14px 0 0 14px;
+    border: 2px solid var(--secondary);
+    border-right: none;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-weight: 800;
+    box-shadow: -6px 8px 24px rgba(15, 23, 42, 0.22);
+}
+
+.ts-dock-panel {
+    width: 240px;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-right: none;
+    border-radius: 0 0 0 14px;
+    padding: 12px;
+    box-shadow: -10px 14px 30px rgba(15, 23, 42, 0.2);
+}
+
+.ts-dock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.ts-dock-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.ts-dock-dia {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 0;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+}
+
+.ts-dock-dia.con-salida {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+/* Globito tipo burbuja junto al calendario */
+.ts-globito {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: #0f172a;
+    color: #fff;
+    border: 2px solid var(--secondary);
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    max-width: 210px;
+    white-space: normal;
+    line-height: 1.3;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+    cursor: pointer;
+    display: none;
+}
+
+.ts-globito.visible {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+.ts-globito::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    border-width: 7px;
+    border-style: solid;
+    border-color: transparent transparent transparent var(--secondary);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 
     </style>
 </head>
@@ -1135,6 +1780,244 @@
 
     </div>
 
+<!-- Calendario flotante a la mitad de la pantalla con globito de aviso (se esconde solo) -->
+<div id="ts-dock-calendario" class="ts-dock ts-no-print" onmouseenter="tsDockExpandir(true)" onmouseleave="tsDockProgramarOcultar()">
+    <div id="ts-globito-salida" class="ts-globito" onclick="tsDockIrAProximaSalida()" title="Clic para ver salida agendada">
+        <i class="fas fa-bell" style="color:var(--secondary); margin-right:6px;"></i>
+        <span id="ts-globito-texto">Tienes una salida agendada</span>
+    </div>
+
+    <button type="button" class="ts-dock-tab" onclick="tsDockAlternar()" title="Calendario rápido de salidas">
+        <i class="fas fa-calendar-alt" style="font-size:16px;"></i>
+        <span id="ts-dock-dia-hoy" style="font-size:13px;">--</span>
+        <span id="ts-badge-alertas" class="ts-badge-alerta" style="font-size:10px; padding:1px 6px;">0</span>
+    </button>
+
+    <div class="ts-dock-panel">
+        <div class="ts-dock-header">
+            <span id="ts-dock-mes">Mes</span>
+            <button type="button" class="ts-btn-primario" style="padding:4px 9px; font-size:11px;" onclick="tsAbrirAgenda()">
+                Abrir Agenda
+            </button>
+        </div>
+        <div id="ts-dock-mini-grid" class="ts-dock-grid"></div>
+        <div style="margin-top:8px; font-size:10.5px; color:#64748b; text-align:center;">
+            Toca un día o "Abrir Agenda"
+        </div>
+    </div>
+</div>
+
+<!-- Modal Principal de Agenda de Trabajo Social -->
+<div id="ts-modal-agenda" class="ts-modal-backdrop" onclick="if(event.target===this) tsCerrarAgenda()">
+    <div class="ts-modal-card" style="max-width: 1220px;">
+        <div class="ts-modal-header">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                <div class="ts-mini-cal-card" title="Agenda con días agendados">
+                    <div>
+                        <div style="font-size:10px; font-weight:800; color:var(--primary); text-transform:uppercase;">Agenda</div>
+                        <div id="ts-mini-cal-mes" style="font-size:10px; color:#64748b; font-weight:700;">-</div>
+                    </div>
+                    <div id="ts-mini-cal-grid" class="ts-mini-cal-grid"></div>
+                </div>
+                <div>
+                    <h3 style="margin:0; color:var(--primary); font-size:18px; font-weight:900;">
+                        <i class="fas fa-calendar-alt"></i> Agenda de Viajes y Seguimiento — Trabajo Social
+                    </h3>
+                    <small style="color:#64748b; font-weight:600;">Máximo 5 pasajeros por viaje • Haz clic en un día del calendario para abrir el formulario</small>
+                </div>
+            </div>
+            <div class="ts-no-print" style="display:flex; gap:8px;">
+                <button class="ts-btn-primario" onclick="tsImprimirAgenda()"><i class="fas fa-print"></i> Imprimir Lista</button>
+                <button class="ts-btn-secundario" onclick="tsCerrarAgenda()"><i class="fas fa-times"></i> Cerrar</button>
+            </div>
+        </div>
+
+        <div id="ts-alerta-5dias" class="ts-alerta-grande">
+            Cargando alertas de seguimiento y cupo de viajes...
+        </div>
+
+        <div class="ts-ruta-info ts-no-print">
+            <div>
+                <b>Ruta base:</b> <span id="ts-ruta-origen-txt">San Andrés Tuxtla, Ver.</span> → <span id="ts-ruta-destino-txt">Xalapa, Ver.</span>
+                <span style="color:#475569;">(~3h 15m traslado + 30m margen)</span>
+            </div>
+            <div id="ts-hora-salida-sugerida" style="font-weight:800; color:#0369a1;">
+                Salida sugerida: Sin cita temprana registrada
+            </div>
+        </div>
+
+        <div class="ts-grid-agenda-grande">
+            <div class="ts-calendario-grande ts-no-print">
+                <div class="ts-cal-header">
+                    <button class="ts-btn-secundario" onclick="tsCambiarMes(-1)">‹ Mes ant.</button>
+                    <span id="ts-cal-titulo">Mes Año</span>
+                    <button class="ts-btn-secundario" onclick="tsCambiarMes(1)">Mes sig. ›</button>
+                </div>
+                <div class="ts-cal-dias-semana">
+                    <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+                </div>
+                <div id="ts-cal-grid" class="ts-cal-grid"></div>
+                <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#334155; background:#f8fafc; padding:10px 12px; border-radius:10px; border:1px solid #e2e8f0;">
+                    <span>Día seleccionado: <b id="ts-fecha-seleccionada-label">-</b></span>
+                    <span>Cupo del viaje: <b id="ts-cupo-viaje-label" style="color:var(--primary);">0 / 5 pasajeros en Urvan</b></span>
+                </div>
+            </div>
+
+            <!-- Formulario oculto hasta hacer clic en un día -->
+            <div id="ts-form-panel" class="ts-form-panel ts-no-print">
+                <div class="ts-form-grid">
+                    <div>
+                        <label>Pasajero / Beneficiario</label>
+                        <input type="text" id="ts-cita-nombre" placeholder="Nombre del pasajero">
+                    </div>
+                    <div>
+                        <label>Sale de (Origen)</label>
+                        <input type="text" id="ts-cita-origen" value="San Andrés Tuxtla, Ver." onchange="tsActualizarSalidaSugerida()">
+                    </div>
+                    <div>
+                        <label>Va a (Destino)</label>
+                        <input type="text" id="ts-cita-destino" value="Xalapa, Ver." onchange="tsActualizarSalidaSugerida()">
+                    </div>
+                    <div>
+                        <label>Responsable del Viaje</label>
+                        <input type="text" id="ts-cita-responsable" placeholder="Nombre del responsable">
+                    </div>
+                    <div>
+                        <label>Nombre del Conductor</label>
+                        <input type="text" id="ts-cita-conductor" placeholder="Nombre del conductor">
+                    </div>
+                    <div>
+                        <label>Fecha del Viaje</label>
+                        <input type="date" id="ts-cita-fecha" onchange="tsAlCambiarFechaFormulario(this.value)">
+                    </div>
+                    <div>
+                        <label>Hora de Cita del Pasajero</label>
+                        <input type="time" id="ts-cita-hora" onchange="tsActualizarIndicadorCupo(); tsActualizarSalidaSugerida()">
+                    </div>
+                    <div>
+                        <label>Destino / Motivo</label>
+                        <input type="text" id="ts-cita-motivo" placeholder="Consulta, trámite, visita...">
+                    </div>
+                    <div style="grid-column: 1 / -1; display:flex; gap:8px;">
+                        <button class="ts-btn-primario" style="flex:1; padding:11px 16px; font-size:13px;" onclick="tsGuardarCita()">
+                            <i class="fas fa-user-plus"></i> Agendar Pasajero al Viaje (Máx. 5)
+                        </button>
+                        <button type="button" class="ts-btn-secundario" onclick="tsOcultarFormulario()">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista imprimible -->
+            <div id="ts-lista-imprimible" style="overflow-x:auto;">
+                <div class="ts-print-header ts-solo-print">
+                    <img src="logo_municipio.png" alt="Logo Municipio Izquierda" class="ts-print-logo">
+                    <div class="ts-print-titulo-centro">
+                        <h4>Lista de Viajes Agendados — Trabajo Social</h4>
+                        <small>Ruta base: San Andrés Tuxtla, Ver. → Xalapa, Ver.</small>
+                    </div>
+                    <img src="logo_municipio.png" alt="Logo Municipio Derecha" class="ts-print-logo">
+                </div>
+
+                <h4 class="ts-no-print" style="margin:0 0 10px 0; font-size:14px; font-weight:800;">Lista de Viajes Agendados</h4>
+
+                <table class="ts-tabla">
+                    <thead>
+                        <tr>
+                            <th>Fecha / Cita</th>
+                            <th>Salida Sugerida</th>
+                            <th>Ruta (Sale de → Va a)</th>
+                            <th>Pasajero</th>
+                            <th>Responsable</th>
+                            <th>Conductor</th>
+                            <th>Motivo</th>
+                            <th class="ts-no-print">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ts-tabla-citas-body"></tbody>
+                </table>
+
+                <div class="ts-print-footer ts-solo-print">
+                    <img src="Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png" alt="Pie de página institucional" class="ts-print-footer-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Aviso flotante bonito (fuera del modal para que siempre sea visible) -->
+<div id="ts-toast" class="ts-toast" role="alert" aria-live="polite">
+    <div style="font-size:18px; line-height:1; margin-top:2px;">
+        <i id="ts-toast-icon" class="fas fa-exclamation-triangle"></i>
+    </div>
+    <div style="flex:1;">
+        <div id="ts-toast-titulo" class="ts-toast-titulo">AVISO DE URVAN</div>
+        <div id="ts-toast-msg" class="ts-toast-msg"></div>
+    </div>
+    <button type="button" class="ts-toast-cerrar" onclick="tsOcultarToast()" title="Cerrar">
+        <i class="fas fa-times"></i>
+    </button>
+</div>
+
+<!-- Modal para editar registro -->
+<div id="ts-modal-editar" class="ts-edit-backdrop" onclick="if(event.target===this) tsCerrarEditar()">
+    <div class="ts-edit-card">
+        <div class="ts-modal-header" style="margin-bottom:14px;">
+            <h3 style="margin:0; color:var(--primary); font-size:17px; font-weight:900;">
+                <i class="fas fa-user-edit"></i> Editar Registro de Viaje
+            </h3>
+            <button type="button" class="ts-btn-secundario" onclick="tsCerrarEditar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <input type="hidden" id="ts-edit-id">
+        <div class="ts-form-grid" style="margin-bottom:16px;">
+            <div>
+                <label>Pasajero / Beneficiario</label>
+                <input type="text" id="ts-edit-nombre">
+            </div>
+            <div>
+                <label>Sale de (Origen)</label>
+                <input type="text" id="ts-edit-origen">
+            </div>
+            <div>
+                <label>Va a (Destino)</label>
+                <input type="text" id="ts-edit-destino">
+            </div>
+            <div>
+                <label>Responsable del Viaje</label>
+                <input type="text" id="ts-edit-responsable">
+            </div>
+            <div>
+                <label>Nombre del Conductor</label>
+                <input type="text" id="ts-edit-conductor">
+            </div>
+            <div>
+                <label>Fecha del Viaje</label>
+                <input type="date" id="ts-edit-fecha">
+            </div>
+            <div>
+                <label>Hora de Cita</label>
+                <input type="time" id="ts-edit-hora">
+            </div>
+            <div>
+                <label>Destino / Motivo</label>
+                <input type="text" id="ts-edit-motivo">
+            </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="ts-btn-secundario" onclick="tsCerrarEditar()">Cancelar</button>
+            <button type="button" class="ts-btn-primario" onclick="tsGuardarEdicion()">
+                <i class="fas fa-save"></i> Guardar Cambios
+            </button>
+        </div>
+    </div>
+</div>
+</div>
+
+</div>
+
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -1948,6 +2831,54 @@ window.reprocesarTrabSoc = function() {
 
     const dataSocial = window.store?.social || [];
 
+    // Helper para obtener edad numérica o texto limpio
+    const obtenerEdadRegistro = (item) => {
+        let edadNum = parseInt(item?.edad ?? item?.age ?? "", 10);
+
+        if ((isNaN(edadNum) || edadNum <= 0) && item?.fecha_nacimiento) {
+            const fechaNac = new Date(item.fecha_nacimiento);
+            if (!isNaN(fechaNac.getTime())) {
+                const hoy = new Date();
+                let calc = hoy.getFullYear() - fechaNac.getFullYear();
+                const mesDiff = hoy.getMonth() - fechaNac.getMonth();
+                if (mesDiff < 0 || (mesDiff === 0 && hoy.getDate() < fechaNac.getDate())) {
+                    calc--;
+                }
+                if (calc > 0 && calc < 130) edadNum = calc;
+            }
+        }
+
+        return (!isNaN(edadNum) && edadNum > 0) ? edadNum : null;
+    };
+
+    // Helper para obtener zona / colonia / localidad sin caer en N/A cuando sí existe dato
+    const obtenerZonaLocalidad = (item) => {
+        const directas = [
+            item?.col_loc,
+            item?.locality,
+            item?.zona,
+            item?.colonia,
+            item?.localidad,
+            item?.platica_lugar,
+            item?.apoyo_lugar_evento,
+            item?.cap_lugar
+        ]
+            .map(v => (v === undefined || v === null) ? "" : String(v).trim())
+            .filter(v => v !== "" && v.toUpperCase() !== "N/A");
+
+        // Si existen colonia y localidad por separado, las combinamos si no son idénticas
+        const col = item?.colonia ? String(item.colonia).trim() : "";
+        const loc = item?.localidad ? String(item.localidad).trim() : "";
+
+        if (col && loc && col.toLowerCase() !== loc.toLowerCase()) {
+            return `${col} / ${loc}`;
+        }
+        if (directas.length > 0) {
+            return directas[0];
+        }
+        return "N/A";
+    };
+
     // Helper para extraer y normalizar fechas (Año, Mes y Fecha en formato YYYY-MM-DD)
     const obtenerAnioMesYFecha = (fechaCruda) => {
         if (!fechaCruda) return { anio: "", mes: "", fechaStr: "" };
@@ -1965,14 +2896,14 @@ window.reprocesarTrabSoc = function() {
         let anioReg = "", mesReg = "";
         if (fStr.includes('-')) {
             const p = fStr.split('-');
-            if (p[0].length === 4) { anioReg = p[0]; mesReg = p[1] || ""; } 
+            if (p[0].length === 4) { anioReg = p[0]; mesReg = p[1] || ""; }
             else if (p[2] && p[2].length === 4) { anioReg = p[2]; mesReg = p[1] || ""; }
         } else if (fStr.includes('/')) {
             const p = fStr.split('/');
-            if (p[0].length === 4) { anioReg = p[0]; mesReg = p[1] || ""; } 
+            if (p[0].length === 4) { anioReg = p[0]; mesReg = p[1] || ""; }
             else if (p[2] && p[2].length === 4) { anioReg = p[2]; mesReg = p[1] || ""; }
         }
-        
+
         let fechaEstandar = fStr;
         if (anioReg && mesReg && fStr.length >= 8) {
             const partes = fStr.includes('-') ? fStr.split('-') : fStr.split('/');
@@ -1982,10 +2913,10 @@ window.reprocesarTrabSoc = function() {
             }
         }
 
-        return { 
-            anio: anioReg, 
-            mes: mesReg ? String(mesReg).padStart(2, '0') : "", 
-            fechaStr: fechaEstandar 
+        return {
+            anio: anioReg,
+            mes: mesReg ? String(mesReg).padStart(2, '0') : "",
+            fechaStr: fechaEstandar
         };
     };
 
@@ -1997,26 +2928,25 @@ window.reprocesarTrabSoc = function() {
         const detalleAsunto = (item.detalle_asunto || "").toLowerCase();
         const folio = (item.folio || "").toLowerCase();
         const curp = (item.curp || "").toLowerCase();
-        
-        const z = (item.col_loc || item.locality || item.zona || item.localidad || item.colonia || "").toLowerCase();
+
+        const z = obtenerZonaLocalidad(item).toLowerCase();
         const direccion = (item.direccion || "").toLowerCase();
-        
+
         const fechaRaw = item.fecha_registro || item.fecha || item.createdAt || item.date || "";
         const infoFecha = obtenerAnioMesYFecha(fechaRaw);
-        
-        const coincideBusqueda = busqueda === "" || 
-                                 nombre.includes(busqueda) || 
-                                 programa.includes(busqueda) || 
-                                 asunto.includes(busqueda) || 
+
+        const coincideBusqueda = busqueda === "" ||
+                                 nombre.includes(busqueda) ||
+                                 programa.includes(busqueda) ||
+                                 asunto.includes(busqueda) ||
                                  detalleAsunto.includes(busqueda) ||
                                  folio.includes(busqueda) ||
                                  curp.includes(busqueda);
-                                 
+
         const cumpleZona = zona === "" || z.includes(zona) || direccion.includes(zona);
         const cumpleAnio = (anio === 'all' || infoFecha.anio === "" || infoFecha.anio === anio);
         const cumpleMes = (mes === 'all' || infoFecha.mes === "" || infoFecha.mes === mes);
 
-        // Validación de Rango de Fechas exactas (DEL / AL)
         let cumpleRangoFecha = true;
         if (infoFecha.fechaStr.length >= 8) {
             if (fechaInicio && infoFecha.fechaStr < fechaInicio) cumpleRangoFecha = false;
@@ -2036,7 +2966,7 @@ window.reprocesarTrabSoc = function() {
         if (col2) col2.innerHTML = `<div style="text-align:center; padding:15px; color:#64748b; font-size:11px;">Sin datos cruzados</div>`;
         const col3 = document.getElementById('col-3');
         if (col3) col3.innerHTML = `<div style="text-align:center; padding:15px; color:#64748b; font-size:11px;">Sin registros geográficos</div>`;
-        
+
         ['grafico-programa-contenedor', 'grafico-asunto-contenedor', 'grafico-detalle-contenedor', 'grafico-genero-contenedor', 'grafico-edades-contenedor', 'social-pastel-contenedor'].forEach(id => {
             const cont = document.getElementById(id);
             if (cont) cont.innerHTML = '<div style="text-align:center; padding:10px; color:#64748b; font-size:10px;">Sin datos</div>';
@@ -2074,23 +3004,19 @@ window.reprocesarTrabSoc = function() {
 
     // Contadores analíticos
     const contPrograma = {}, contAsunto = {}, contDetalle = {}, contPersonal = {}, contGenero = {}, contEdades = { "0-17 (Menores)": 0, "18-29 (Jóvenes)": 0, "30-59 (Adultos)": 0, "60+ (Adultos Mayores)": 0, "No especificada": 0 };
-    
+
     filtrados.forEach(i => {
         const p = (i.programa || i.supportType || "SIN PROG.").trim().toUpperCase();
         const a = (i.asunto || "SIN ASUNTO").trim().toUpperCase();
         const d = (i.detalle_asunto || "SIN DETALLE").trim().toUpperCase();
         const trabajador = (i.usuario_atendio || i.usuario || i.atendido_por || "NO ASIGNADO").trim().toUpperCase();
-        
+
         const g = (i.gender || i.genero || "NO ESPECIFICADO").trim().toUpperCase();
         contGenero[g] = (contGenero[g] || 0) + 1;
 
-        let edad = parseInt(i.edad || i.age || 0, 10);
-        if (!edad && i.fecha_nacimiento) {
-            const anioNac = new Date(i.fecha_nacimiento).getFullYear();
-            if (!isNaN(anioNac)) edad = new Date().getFullYear() - anioNac;
-        }
+        const edad = obtenerEdadRegistro(i);
 
-        if (isNaN(edad) || edad <= 0) {
+        if (!edad) {
             contEdades["No especificada"]++;
         } else if (edad < 18) {
             contEdades["0-17 (Menores)"]++;
@@ -2115,7 +3041,7 @@ window.reprocesarTrabSoc = function() {
     if (document.getElementById('s-hombres')) document.getElementById('s-hombres').innerText = hombres;
     if (document.getElementById('s-atendidos')) document.getElementById('s-atendidos').innerText = atendidosCount;
     if (document.getElementById('s-pendientes')) document.getElementById('s-pendientes').innerText = pendientesCount;
-    
+
     if (document.getElementById('stat-programa')) document.getElementById('stat-programa').innerText = Object.keys(contPrograma).length;
     if (document.getElementById('stat-asunto')) document.getElementById('stat-asunto').innerText = Object.keys(contAsunto).length;
     if (document.getElementById('stat-detalle')) document.getElementById('stat-detalle').innerText = Object.keys(contDetalle).length;
@@ -2184,57 +3110,106 @@ window.reprocesarTrabSoc = function() {
     renderGraficoInferior('grafico-genero-contenedor', 'Género', contGenero, totalRegistros);
     renderGraficoInferior('grafico-edades-contenedor', 'Rangos de Edad', contEdades, totalRegistros);
 
-    // Listados en columnas principales
+    // -------------------------------------------------------------------------
+    // COLUMNA 1: Últimos registros incluyendo EDAD
+    // -------------------------------------------------------------------------
+    col1.innerHTML = filtrados.slice(-15).reverse().map(i => {
+        const edadVal = obtenerEdadRegistro(i);
+        const edadTexto = edadVal ? `${edadVal} años` : 'Edad: N/A';
+
+        return `
+            <div class="member-line" style="margin-bottom:10px; padding-bottom:8px; border-bottom: 1px solid #f1f5f9;">
+                <div style="flex-grow:1; overflow:hidden;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <span style="font-weight:800; font-size:11px; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${i.nombre || i.fullName || 'N/A'}</span>
+                        <span style="background:#f1f5f9; color:#334155; font-size:9px; font-weight:800; padding:2px 6px; border-radius:6px; flex-shrink:0;">${edadTexto}</span>
+                    </div>
+                    <div style="font-size:9px; color:#64748b;">${i.fecha_registro || i.fecha || ''}</div>
+                    <div style="font-size:9px; color:var(--primary, #0284c7); font-weight:700;">${i.asunto || i.programa || ''}</div>
+                    <div style="font-size:8px; color:${getColor(i.estatus)}; font-weight:900; margin-top:2px; text-transform:uppercase;">${i.estatus || 'SIN ESTADO'}</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+        // -------------------------------------------------------------------------
+    // COLUMNA 2: Tipo de Apoyo Específico / Asunto / Programa (con prioridad)
+    // -------------------------------------------------------------------------
+    const normalizarTexto = (txt) => String(txt || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const obtenerPesoPrioridad = (textoCombinado) => {
+        const t = normalizarTexto(textoCombinado);
+        let score = 0;
+        if (t.includes('silla de ruedas estandar adulto') || (t.includes('silla de ruedas') && t.includes('adulto'))) score += 300;
+        if (t.includes('apoyo funcional municipal')) score += 200;
+        if (t.includes('estudio socioeconomico')) score += 100;
+        return score;
+    };
+
     const contCruzado = {};
     filtrados.forEach(i => {
-        const asuntoVal = (i.asunto || "SIN ASUNTO").trim();
-        const programaVal = (i.programa || i.supportType || "SIN PROG.").trim();
-        const detalleVal = (i.detalle_asunto || "SIN DETALLE").trim();
-        const key = `${asuntoVal}|${programaVal}|${detalleVal}`;
+        const apoyoEspecificoVal = (
+            i.detalle_asunto ||
+            i.tipo_apoyo ||
+            i.apoyo_especifico ||
+            "SIN APOYO ESPECÍFICO"
+        ).trim().toUpperCase();
+        const asuntoVal = (i.asunto || "SIN ASUNTO").trim().toUpperCase();
+        const programaVal = (i.programa || i.supportType || "SIN PROG.").trim().toUpperCase();
+
+        // Clave ordenada: Tipo de Apoyo Específico | Asunto | Programa
+        const key = `${apoyoEspecificoVal}|${asuntoVal}|${programaVal}`;
         contCruzado[key] = (contCruzado[key] || 0) + 1;
     });
-    const ordenadoCruzado = Object.entries(contCruzado).sort((a, b) => b[1] - a[1]);
 
-    col1.innerHTML = filtrados.slice(-15).reverse().map(i => `
-        <div class="member-line" style="margin-bottom:10px; padding-bottom:8px; border-bottom: 1px solid #f1f5f9;">
-            <div style="flex-grow:1; overflow:hidden;">
-                <div style="font-weight:800; font-size:11px; color:#1e293b;">${i.nombre || i.fullName || 'N/A'}</div>
-                <div style="font-size:9px; color:#64748b;">${i.fecha_registro || i.fecha || ''}</div>
-                <div style="font-size:9px; color:var(--primary, #0284c7); font-weight:700;">${i.asunto || i.programa || ''}</div>
-                <div style="font-size:8px; color:${getColor(i.estatus)}; font-weight:900; margin-top:2px; text-transform:uppercase;">${i.estatus || 'SIN ESTADO'}</div>
-            </div>
-        </div>
-    `).join('');
-    
+    const ordenadoCruzado = Object.entries(contCruzado).sort((a, b) => {
+        const pesoA = obtenerPesoPrioridad(a[0].replace(/\|/g, ' '));
+        const pesoB = obtenerPesoPrioridad(b[0].replace(/\|/g, ' '));
+        if (pesoB !== pesoA) return pesoB - pesoA;
+        return b[1] - a[1];
+    });
+
     const col2 = document.getElementById('col-2');
     if (col2) {
         col2.innerHTML = ordenadoCruzado.length === 0
             ? `<div style="text-align:center; padding:15px; color:#64748b; font-size:11px;">Sin datos cruzados</div>`
             : ordenadoCruzado.map(([key, count]) => {
-                const [asunto, programa, detalle] = key.split('|');
+                const [apoyoEspecifico, asunto, programa] = key.split('|');
+                const esPrioritario = obtenerPesoPrioridad(`${apoyoEspecifico} ${asunto} ${programa}`) > 0;
                 return `
-                    <div class="member-line" style="display:flex; justify-content:space-between; align-items:center; padding: 6px 0; border-bottom: 1px solid #f1f5f9;">
+                    <div class="member-line" style="display:flex; justify-content:space-between; align-items:center; padding: 8px 4px; border-bottom: 1px solid #f1f5f9; ${esPrioritario ? 'background:#f8fafc;' : ''}">
                         <div style="flex-grow:1; overflow:hidden;">
-                            <div style="font-weight:800; font-size:11px; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${asunto}">${asunto}</div>
-                            <div style="font-size:9px; color:var(--primary, #0284c7); font-weight:700;">${programa}</div>
-                            <div style="font-size:9px; color:#64748b; font-style:italic;">${detalle}</div>
+                            <div style="font-weight:800; font-size:11px; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${apoyoEspecifico}">${apoyoEspecifico}</div>
+                            <div style="font-size:9px; color:#be123c; font-weight:800; text-transform:uppercase;">${asunto}</div>
+                            <div style="font-size:9px; color:#64748b; font-style:italic;">${programa}</div>
                         </div>
-                        <div style="background:#f8fafc; padding:2px 8px; border-radius:10px; font-weight:800; font-size:12px; border:1px solid #e2e8f0; margin-left:10px; flex-shrink:0;">${count}</div>
+                        <div style="background:#f8fafc; padding:3px 9px; border-radius:12px; font-weight:800; font-size:12px; color:#0f172a; border:1px solid #e2e8f0; margin-left:10px; flex-shrink:0;">${count}</div>
                     </div>`;
             }).join('');
     }
 
+    // -------------------------------------------------------------------------
+    // COLUMNA 3: Zona / Localidad (mostrando localidad y colonia)
+    // -------------------------------------------------------------------------
     const col3 = document.getElementById('col-3');
     if (col3) {
-        col3.innerHTML = filtrados.slice(-15).reverse().map(i => `
-            <div class="member-line" style="margin-bottom:10px; padding-bottom:8px; border-bottom: 1px solid #f1f5f9;">
-                <div style="flex-grow:1; overflow:hidden;">
-                    <div style="font-weight:800; font-size:11px; color:#1e293b;">${i.col_loc || i.locality || 'N/A'}</div>
-                    <div style="font-size:9px; color:#64748b;">${i.direccion || ''}</div>
-                    <div style="font-size:8px; color:${getColor(i.estatus)}; font-weight:900; margin-top:2px; text-transform:uppercase;">${i.estatus || 'SIN ESTADO'}</div>
+        col3.innerHTML = filtrados.slice(-15).reverse().map(i => {
+            const zonaDisplay = obtenerZonaLocalidad(i);
+            return `
+                <div class="member-line" style="margin-bottom:10px; padding-bottom:8px; border-bottom: 1px solid #f1f5f9;">
+                    <div style="flex-grow:1; overflow:hidden;">
+                        <div style="font-weight:800; font-size:11px; color:#1e293b;">${zonaDisplay}</div>
+                        <div style="font-size:9px; color:#64748b;">${i.direccion || ''}</div>
+                        <div style="font-size:8px; color:${getColor(i.estatus)}; font-weight:900; margin-top:2px; text-transform:uppercase;">${i.estatus || 'SIN ESTADO'}</div>
+                    </div>
                 </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
     }
 
     // Gráfico General (Personal)
@@ -2247,7 +3222,7 @@ window.reprocesarTrabSoc = function() {
             const coloresPaleta = ['#6366f1', '#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#ef4444', '#14b8a6', '#f43f5e', '#a855f7'];
             let gradienteEstilo = "conic-gradient(";
             let acumuladoPorcentaje = 0;
-            
+
             let htmlLeyenda = `<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; max-height: 160px; overflow-y: auto; padding-right: 5px; width: 60%;">`;
 
             personalOrdenado.forEach(([trabajador, cantidad], indice) => {
@@ -5608,7 +6583,7 @@ function dispararReprocesoActivo() {
 
     for (const [idVista, fnReprocesar] of Object.entries(vistasMap)) {
         const elVista = document.getElementById(idVista);
-        
+
         if (elVista) {
             const displayStyle = window.getComputedStyle(elVista).display;
             // Si la vista está visible en pantalla en este momento
@@ -5630,6 +6605,605 @@ function dispararReprocesoActivo() {
     }
 }
 
+// === LÓGICA DE AGENDA DE VIAJES Y ALERTAS DE 5 DÍAS (TRABAJO SOCIAL) ===
+const TS_VISTA_ID = "view-social";
+const TS_STORAGE_KEY = 'dif_ts_agenda_citas_v1';
+const MAX_PASAJEROS_POR_VIAJE = 5;
+const MENSAJE_LIMITE_5_PASAJEROS =
+    'YA ESTÁN LOS 5 PASAJEROS EN LA URVAN. ES BAJO SU RESPONSABILIDAD SI DESEA CAPTURAR UNO O MÁS.';
+const MINUTOS_TRASLADO_XALAPA = 195; // ~3h 15m San Andrés Tuxtla -> Xalapa
+const MINUTOS_MARGEN = 30;
+
+let tsFechaCursor = new Date();
+let tsFechaSeleccionada = new Date().toISOString().slice(0, 10);
+let tsMensajeBloqueoCupo = '';
+let tsFormularioVisible = false;
+let tsToastTimer = null;
+let tsDockTimer = null;
+let tsProximaSalidaFecha = null;
+
+window.tsMostrarToast = function(mensaje, titulo = 'AVISO DE URVAN', tipo = 'alerta') {
+    const toast = document.getElementById('ts-toast');
+    const titEl = document.getElementById('ts-toast-titulo');
+    const msgEl = document.getElementById('ts-toast-msg');
+    const iconEl = document.getElementById('ts-toast-icon');
+    if (!toast || !msgEl) return;
+
+    toast.classList.toggle('info', tipo === 'info');
+    if (titEl) titEl.innerText = titulo;
+    msgEl.innerText = mensaje;
+    if (iconEl) {
+        iconEl.className = tipo === 'info' ? 'fas fa-info-circle' : 'fas fa-exclamation-triangle';
+    }
+
+    toast.classList.add('show');
+    clearTimeout(tsToastTimer);
+    tsToastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 5200);
+};
+
+window.tsOcultarToast = function() {
+    clearTimeout(tsToastTimer);
+    document.getElementById('ts-toast')?.classList.remove('show');
+};
+
+function tsLeerCitas() {
+    try {
+        return JSON.parse(localStorage.getItem(TS_STORAGE_KEY) || '[]');
+    } catch {
+        return [];
+    }
+}
+
+function tsGuardarCitasLista(lista) {
+    localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(lista));
+}
+
+function tsCalcularSalidaSugerida(horaCitaStr, origenStr, destinoStr) {
+    if (!horaCitaStr || !/^\d{2}:\d{2}$/.test(horaCitaStr)) return null;
+    const [hh, mm] = horaCitaStr.split(':').map(Number);
+    const totalMin = hh * 60 + mm;
+    const ruta = `${origenStr || ''} ${destinoStr || ''}`.toLowerCase();
+    const traslado = (ruta.includes('xalapa') || ruta.includes('san andrés') || ruta.includes('san andres'))
+        ? MINUTOS_TRASLADO_XALAPA
+        : 180;
+    const salidaMin = totalMin - (traslado + MINUTOS_MARGEN);
+    const normMin = salidaMin < 0 ? (salidaMin + 1440) % 1440 : salidaMin;
+    const sh = String(Math.floor(normMin / 60)).padStart(2, '0');
+    const sm = String(normMin % 60).padStart(2, '0');
+    return salidaMin < 0 ? `${sh}:${sm} (día ant.)` : `${sh}:${sm}`;
+}
+
+window.tsActualizarSalidaSugerida = function() {
+    const el = document.getElementById('ts-hora-salida-sugerida');
+    const origEl = document.getElementById('ts-cita-origen');
+    const destEl = document.getElementById('ts-cita-destino');
+    if (origEl && document.getElementById('ts-ruta-origen-txt')) {
+        document.getElementById('ts-ruta-origen-txt').innerText = origEl.value || 'San Andrés Tuxtla, Ver.';
+    }
+    if (destEl && document.getElementById('ts-ruta-destino-txt')) {
+        document.getElementById('ts-ruta-destino-txt').innerText = destEl.value || 'Xalapa, Ver.';
+    }
+    if (!el) return;
+
+    const citasDia = tsLeerCitas()
+        .filter(c => c.fecha === tsFechaSeleccionada && /^\d{2}:\d{2}$/.test(c.hora || ''))
+        .sort((a, b) => a.hora.localeCompare(b.hora));
+
+    const horaInput = document.getElementById('ts-cita-hora')?.value || '';
+    const refCita = citasDia[0]?.hora || horaInput;
+    if (!refCita) {
+        el.innerText = 'Salida sugerida: Sin cita temprana registrada';
+        return;
+    }
+    const salida = tsCalcularSalidaSugerida(
+        refCita,
+        citasDia[0]?.origen || origEl?.value,
+        citasDia[0]?.destino || destEl?.value
+    );
+    el.innerHTML = `<i class="fas fa-clock"></i> Salida sugerida: <b>${salida}</b> (Cita: ${refCita})`;
+};
+
+// Capacidad en la Urvan por fecha (sin importar la hora de cada cita)
+function tsContarPasajerosViaje(fecha) {
+    if (!fecha) return 0;
+    return tsLeerCitas().filter(c => c.fecha === fecha).length;
+}
+
+function tsFormatearAvisoCupo(ocupados) {
+    if (ocupados < MAX_PASAJEROS_POR_VIAJE) return '';
+    if (ocupados === MAX_PASAJEROS_POR_VIAJE) return MENSAJE_LIMITE_5_PASAJEROS;
+    return `${MENSAJE_LIMITE_5_PASAJEROS} (Ya van ${ocupados} pasajeros en la Urvan).`;
+}
+
+function tsActualizarIndicadorCupo() {
+    const fecha = (document.getElementById('ts-cita-fecha')?.value || tsFechaSeleccionada || '').trim();
+    const lbl = document.getElementById('ts-cupo-viaje-label');
+    if (!lbl) return;
+
+    const ocupados = tsContarPasajerosViaje(fecha);
+    lbl.innerText = `${ocupados} / ${MAX_PASAJEROS_POR_VIAJE} pasajeros en Urvan`;
+    lbl.style.color = ocupados >= MAX_PASAJEROS_POR_VIAJE ? '#be123c' : 'var(--primary)';
+
+    const campos = [
+        'ts-cita-nombre',
+        'ts-cita-origen',
+        'ts-cita-destino',
+        'ts-cita-responsable',
+        'ts-cita-conductor',
+        'ts-cita-motivo'
+    ];
+    campos.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+    });
+
+    const btnGuardar = document.querySelector('#ts-form-panel button.ts-btn-primario');
+    if (btnGuardar) {
+        btnGuardar.disabled = false;
+        btnGuardar.style.opacity = '1';
+        btnGuardar.style.cursor = 'pointer';
+    }
+
+    if (ocupados >= MAX_PASAJEROS_POR_VIAJE) {
+        tsMensajeBloqueoCupo = tsFormatearAvisoCupo(ocupados);
+    } else if (tsMensajeBloqueoCupo.startsWith(MENSAJE_LIMITE_5_PASAJEROS)) {
+        tsMensajeBloqueoCupo = '';
+    }
+}
+
+window.tsOcultarFormulario = function() {
+    tsFormularioVisible = false;
+    document.getElementById('ts-form-panel')?.classList.remove('visible');
+};
+
+window.tsAlCambiarFechaFormulario = function(nuevaFecha) {
+    if (!nuevaFecha) return;
+    tsFechaSeleccionada = nuevaFecha;
+    const [y, m] = nuevaFecha.split('-').map(Number);
+    if (y && m) tsFechaCursor = new Date(y, m - 1, 1);
+
+    const ocupados = tsContarPasajerosViaje(nuevaFecha);
+    tsMensajeBloqueoCupo = tsFormatearAvisoCupo(ocupados);
+    tsRenderAgendaCompleta();
+
+    if (ocupados >= MAX_PASAJEROS_POR_VIAJE) {
+        tsMostrarToast(tsMensajeBloqueoCupo, 'CUPO DE URVAN COMPLETO');
+    }
+};
+
+function tsCalcularAlertas5Dias() {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const limite = new Date(hoy);
+    limite.setDate(limite.getDate() + 5);
+
+    const citasProximas = tsLeerCitas().filter(c => {
+        if (!c.fecha) return false;
+        const f = new Date(`${c.fecha}T00:00:00`);
+        return f >= hoy && f <= limite;
+    });
+
+    const pendientesTS = (window.store?.social || []).filter(item => {
+        if (typeof esAtendido === 'function' && esAtendido(item)) return false;
+        if (typeof esCancelado === 'function' && esCancelado(item)) return false;
+        const iso = typeof extraerFechaISO === 'function' ? extraerFechaISO(item) : (item.fecha || '');
+        if (!iso) return false;
+        const f = new Date(`${iso}T00:00:00`);
+        const diffDias = Math.round((hoy - f) / (1000 * 60 * 60 * 24));
+        return diffDias >= 5;
+    });
+
+    return { citasProximas, pendientesTS, total: citasProximas.length + pendientesTS.length };
+}
+
+function tsActualizarBadgeAlertas() {
+    const badge = document.getElementById('ts-badge-alertas');
+    if (!badge) return;
+    const { total } = tsCalcularAlertas5Dias();
+    badge.innerText = total;
+}
+
+window.tsAbrirAgenda = function() {
+    const modal = document.getElementById('ts-modal-agenda');
+    if (!modal) return;
+    tsMensajeBloqueoCupo = '';
+    modal.classList.add('active');
+    const inputFecha = document.getElementById('ts-cita-fecha');
+    if (inputFecha && !inputFecha.value) inputFecha.value = tsFechaSeleccionada;
+    document.getElementById('ts-form-panel')?.classList.toggle('visible', tsFormularioVisible);
+    tsRenderAgendaCompleta();
+};
+
+window.tsCerrarAgenda = function() {
+    const modal = document.getElementById('ts-modal-agenda');
+    if (modal) modal.classList.remove('active');
+};
+
+function tsActualizarVisibilidadBoton(vistaActual) {
+    const btn = document.getElementById("ts-fab-agenda") || document.getElementById("ts-btn-abrir");
+    const vista = document.getElementById(TS_VISTA_ID);
+
+    let esTrabajoSocial = false;
+    if (typeof vistaActual === "string" && vistaActual.length > 0) {
+        esTrabajoSocial = (vistaActual === "social" || vistaActual === TS_VISTA_ID);
+    } else if (vista) {
+        const visiblePorDisplay = window.getComputedStyle(vista).display !== "none";
+        esTrabajoSocial = visiblePorDisplay || vista.classList.contains("active");
+    }
+
+    if (btn) btn.classList.toggle("ts-oculto", !esTrabajoSocial);
+    if (esTrabajoSocial) {
+        tsActualizarBadgeAlertas();
+    } else {
+        window.tsCerrarAgenda();
+    }
+    tsActualizarDockSalida();
+}
+
+window.tsCambiarMes = function(delta) {
+    tsFechaCursor = new Date(tsFechaCursor.getFullYear(), tsFechaCursor.getMonth() + delta, 1);
+    tsRenderCalendario();
+    tsActualizarDockSalida();
+};
+
+window.tsSeleccionarDia = function(isoFecha) {
+    tsFechaSeleccionada = isoFecha;
+    tsFormularioVisible = true;
+
+    const inputFecha = document.getElementById('ts-cita-fecha');
+    if (inputFecha) inputFecha.value = isoFecha;
+
+    const ocupados = tsContarPasajerosViaje(isoFecha);
+    tsMensajeBloqueoCupo = tsFormatearAvisoCupo(ocupados);
+
+    const panel = document.getElementById('ts-form-panel');
+    if (panel) {
+        panel.classList.add('visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    tsRenderAgendaCompleta();
+
+    if (ocupados >= MAX_PASAJEROS_POR_VIAJE) {
+        tsMostrarToast(tsMensajeBloqueoCupo, 'CUPO DE URVAN COMPLETO');
+    }
+};
+
+window.tsGuardarCita = function() {
+    const nombre = (document.getElementById('ts-cita-nombre')?.value || '').trim();
+    const origen = (document.getElementById('ts-cita-origen')?.value || 'San Andrés Tuxtla, Ver.').trim();
+    const destino = (document.getElementById('ts-cita-destino')?.value || 'Xalapa, Ver.').trim();
+    const responsable = (document.getElementById('ts-cita-responsable')?.value || '').trim();
+    const conductor = (document.getElementById('ts-cita-conductor')?.value || '').trim();
+    const fecha = (document.getElementById('ts-cita-fecha')?.value || '').trim();
+    const hora = (document.getElementById('ts-cita-hora')?.value || '').trim() || 'Por definir';
+    const motivo = (document.getElementById('ts-cita-motivo')?.value || '').trim();
+
+    if (!nombre || !fecha || !responsable || !conductor) {
+        const msg = 'Completa Pasajero, Responsable del viaje, Nombre del conductor y Fecha para agendar.';
+        tsMensajeBloqueoCupo = msg;
+        tsRenderAgendaCompleta();
+        tsMostrarToast(msg, 'CAMPOS INCOMPLETOS', 'info');
+        return;
+    }
+
+    const ocupadosAntes = tsContarPasajerosViaje(fecha);
+    if (ocupadosAntes >= MAX_PASAJEROS_POR_VIAJE) {
+        tsMostrarToast(tsFormatearAvisoCupo(ocupadosAntes), 'BAJO SU RESPONSABILIDAD');
+    }
+
+    const salidaSugerida = tsCalcularSalidaSugerida(hora, origen, destino) || 'Por definir';
+    const lista = tsLeerCitas();
+    lista.push({
+        id: Date.now().toString(),
+        nombre,
+        origen,
+        destino,
+        responsable,
+        conductor,
+        fecha,
+        hora,
+        salidaSugerida,
+        motivo: motivo || 'Seguimiento Trabajo Social'
+    });
+    lista.sort((a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`));
+    tsGuardarCitasLista(lista);
+
+    document.getElementById('ts-cita-nombre').value = '';
+    document.getElementById('ts-cita-motivo').value = '';
+    tsFechaSeleccionada = fecha;
+
+    const ocupadosDespues = tsContarPasajerosViaje(fecha);
+    tsMensajeBloqueoCupo = tsFormatearAvisoCupo(ocupadosDespues);
+
+    if (ocupadosDespues === MAX_PASAJEROS_POR_VIAJE) {
+        tsMostrarToast(tsMensajeBloqueoCupo, 'CUPO DE URVAN COMPLETO');
+    } else if (ocupadosDespues < MAX_PASAJEROS_POR_VIAJE) {
+        tsMostrarToast(`Pasajero "${nombre}" agendado correctamente.`, 'REGISTRO GUARDADO', 'info');
+    }
+
+    tsRenderAgendaCompleta();
+};
+
+window.tsAbrirEditar = function(id) {
+    const item = tsLeerCitas().find(c => c.id === id);
+    if (!item) return;
+
+    document.getElementById('ts-edit-id').value = item.id;
+    document.getElementById('ts-edit-nombre').value = item.nombre || '';
+    document.getElementById('ts-edit-origen').value = item.origen || 'San Andrés Tuxtla, Ver.';
+    document.getElementById('ts-edit-destino').value = item.destino || 'Xalapa, Ver.';
+    document.getElementById('ts-edit-responsable').value = item.responsable || '';
+    document.getElementById('ts-edit-conductor').value = item.conductor || '';
+    document.getElementById('ts-edit-fecha').value = item.fecha || '';
+    document.getElementById('ts-edit-hora').value = /^\d{2}:\d{2}$/.test(item.hora || '') ? item.hora : '';
+    document.getElementById('ts-edit-motivo').value = item.motivo || '';
+
+    document.getElementById('ts-modal-editar')?.classList.add('active');
+};
+
+window.tsCerrarEditar = function() {
+    document.getElementById('ts-modal-editar')?.classList.remove('active');
+};
+
+window.tsGuardarEdicion = function() {
+    const id = document.getElementById('ts-edit-id')?.value;
+    const nombre = (document.getElementById('ts-edit-nombre')?.value || '').trim();
+    const origen = (document.getElementById('ts-edit-origen')?.value || 'San Andrés Tuxtla, Ver.').trim();
+    const destino = (document.getElementById('ts-edit-destino')?.value || 'Xalapa, Ver.').trim();
+    const responsable = (document.getElementById('ts-edit-responsable')?.value || '').trim();
+    const conductor = (document.getElementById('ts-edit-conductor')?.value || '').trim();
+    const fecha = (document.getElementById('ts-edit-fecha')?.value || '').trim();
+    const hora = (document.getElementById('ts-edit-hora')?.value || '').trim() || 'Por definir';
+    const motivo = (document.getElementById('ts-edit-motivo')?.value || '').trim();
+
+    if (!id || !nombre || !fecha || !responsable || !conductor) {
+        tsMostrarToast('Completa Pasajero, Responsable, Conductor y Fecha.', 'CAMPOS INCOMPLETOS', 'info');
+        return;
+    }
+
+    const salidaSugerida = tsCalcularSalidaSugerida(hora, origen, destino) || 'Por definir';
+    const lista = tsLeerCitas().map(c => c.id === id ? {
+        ...c,
+        nombre,
+        origen,
+        destino,
+        responsable,
+        conductor,
+        fecha,
+        hora,
+        salidaSugerida,
+        motivo: motivo || 'Seguimiento Trabajo Social'
+    } : c);
+
+    lista.sort((a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`));
+    tsGuardarCitasLista(lista);
+    tsCerrarEditar();
+    tsRenderAgendaCompleta();
+    tsMostrarToast('Registro actualizado correctamente.', 'CAMBIOS GUARDADOS', 'info');
+};
+
+window.tsEliminarCita = function(id) {
+    const nuevaLista = tsLeerCitas().filter(c => c.id !== id);
+    tsGuardarCitasLista(nuevaLista);
+    const ocupados = tsContarPasajerosViaje(tsFechaSeleccionada);
+    tsMensajeBloqueoCupo = tsFormatearAvisoCupo(ocupados);
+    tsRenderAgendaCompleta();
+    tsMostrarToast('Registro eliminado de la agenda.', 'ELIMINADO', 'info');
+};
+
+window.tsImprimirAgenda = function() {
+    window.print();
+};
+
+function tsRenderMiniCalendario(year, month, conteoPorDia) {
+    const miniGrid = document.getElementById('ts-mini-cal-grid');
+    const miniMes = document.getElementById('ts-mini-cal-mes');
+    if (!miniGrid) return;
+
+    const mesesCortos = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+    if (miniMes) miniMes.innerText = `${mesesCortos[month]} ${year}`;
+
+    const primerDia = new Date(year, month, 1).getDay();
+    const totalDias = new Date(year, month + 1, 0).getDate();
+    let html = '';
+
+    for (let i = 0; i < primerDia; i++) {
+        html += '<span class="ts-mini-cal-cell" style="background:transparent;"></span>';
+    }
+    for (let d = 1; d <= totalDias; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cant = conteoPorDia[iso] || 0;
+        html += `<span class="ts-mini-cal-cell ${cant > 0 ? 'con-num' : ''}" title="${cant} agendado(s)">${cant > 0 ? cant : d}</span>`;
+    }
+    miniGrid.innerHTML = html;
+}
+
+function tsRenderCalendario() {
+    const grid = document.getElementById('ts-cal-grid');
+    const titulo = document.getElementById('ts-cal-titulo');
+    const labelSel = document.getElementById('ts-fecha-seleccionada-label');
+    if (!grid || !titulo) return;
+
+    const year = tsFechaCursor.getFullYear();
+    const month = tsFechaCursor.getMonth();
+    const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    titulo.innerText = `${meses[month]} ${year}`;
+    if (labelSel) labelSel.innerText = tsFechaSeleccionada;
+
+    const conteoPorDia = {};
+    tsLeerCitas().forEach(c => {
+        if (!c.fecha) return;
+        conteoPorDia[c.fecha] = (conteoPorDia[c.fecha] || 0) + 1;
+    });
+
+    tsRenderMiniCalendario(year, month, conteoPorDia);
+
+    const primerDiaSemana = new Date(year, month, 1).getDay();
+    const diasEnMes = new Date(year, month + 1, 0).getDate();
+
+    let html = '';
+    for (let i = 0; i < primerDiaSemana; i++) html += '<span></span>';
+    for (let d = 1; d <= diasEnMes; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cant = conteoPorDia[iso] || 0;
+        const clases = ['ts-dia-btn'];
+        if (iso === tsFechaSeleccionada) clases.push('seleccionado');
+        if (cant > 0) clases.push('tiene-citas');
+
+        html += `
+            <button type="button" class="${clases.join(' ')}" onclick="tsSeleccionarDia('${iso}')">
+                <span>${d}</span>
+                ${cant > 0 ? `<span class="ts-dia-num-agendado">${cant} ag.</span>` : ''}
+            </button>
+        `;
+    }
+    grid.innerHTML = html;
+    tsActualizarIndicadorCupo();
+    tsActualizarSalidaSugerida();
+}
+
+function tsRenderAgendaCompleta() {
+    tsActualizarBadgeAlertas();
+    tsRenderCalendario();
+    tsActualizarDockSalida();
+
+    const { citasProximas, pendientesTS } = tsCalcularAlertas5Dias();
+    const alertaBox = document.getElementById('ts-alerta-5dias');
+    if (alertaBox) {
+        alertaBox.classList.toggle('ts-alerta-bloqueo', Boolean(tsMensajeBloqueoCupo));
+        alertaBox.innerHTML = `
+            <div class="ts-alerta-titulo">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>${tsMensajeBloqueoCupo ? 'AVISO: CAPACIDAD DE 5 PASAJEROS EN URVAN' : 'PENDIENTES Y CONTROL DE VIAJES (MÁX. 5 PASAJEROS)'}</span>
+            </div>
+            ${tsMensajeBloqueoCupo ? `<div style="font-size:14px; font-weight:900; margin-bottom:8px;">${tsMensajeBloqueoCupo}</div>` : ''}
+            <div>
+                Tienes <b>${citasProximas.length}</b> viaje(s)/cita(s) en los próximos 5 días y
+                <b>${pendientesTS.length}</b> pendiente(s) de Trabajo Social con 5 o más días.
+            </div>
+        `;
+    }
+
+    const tbody = document.getElementById('ts-tabla-citas-body');
+    if (!tbody) return;
+    const todas = tsLeerCitas();
+    if (!todas.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#94a3b8;">No hay pasajeros o viajes agendados.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = todas.map(c => `
+        <tr style="${c.fecha === tsFechaSeleccionada ? 'background:#fef2f2;' : ''}">
+            <td><b>${c.fecha}</b><br><small>Cita: ${c.hora}</small></td>
+            <td><b style="color:#0369a1;">${c.salidaSugerida || '-'}</b></td>
+            <td><small>${c.origen || 'San Andrés Tuxtla, Ver.'} → <b>${c.destino || 'Xalapa, Ver.'}</b></small></td>
+            <td><b>${c.nombre}</b></td>
+            <td>${c.responsable || '-'}</td>
+            <td>${c.conductor || '-'}</td>
+            <td>${c.motivo}</td>
+            <td class="ts-no-print" style="white-space:nowrap;">
+                <button onclick="tsAbrirEditar('${c.id}')" title="Editar" style="background:#e0f2fe; color:#0369a1; border:none; border-radius:6px; padding:4px 8px; cursor:pointer; font-size:11px; margin-right:4px;">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button onclick="tsEliminarCita('${c.id}')" title="Eliminar" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:6px; padding:4px 8px; cursor:pointer; font-size:11px;">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function tsDockExpandir(mostrar) {
+    clearTimeout(tsDockTimer);
+    const dock = document.getElementById('ts-dock-calendario');
+    if (dock) dock.classList.toggle('abierto', Boolean(mostrar));
+}
+
+function tsDockProgramarOcultar() {
+    clearTimeout(tsDockTimer);
+    tsDockTimer = setTimeout(() => {
+        document.getElementById('ts-dock-calendario')?.classList.remove('abierto');
+    }, 3500);
+}
+
+window.tsDockAlternar = function() {
+    const dock = document.getElementById('ts-dock-calendario');
+    if (!dock) return;
+    const abrir = !dock.classList.contains('abierto');
+    tsDockExpandir(abrir);
+    if (abrir) tsDockProgramarOcultar();
+};
+
+window.tsDockIrAProximaSalida = function() {
+    if (tsProximaSalidaFecha) {
+        tsAbrirAgenda();
+        tsSeleccionarDia(tsProximaSalidaFecha);
+    } else {
+        tsAbrirAgenda();
+    }
+};
+
+function tsActualizarDockSalida() {
+    const dock = document.getElementById('ts-dock-calendario');
+    const vista = document.getElementById(TS_VISTA_ID);
+    const visibleVista = vista && (window.getComputedStyle(vista).display !== 'none' || vista.classList.contains('active'));
+    if (dock) dock.classList.toggle('oculto', !visibleVista);
+    if (!visibleVista) return;
+
+    const hoy = new Date();
+    const hoyIso = hoy.toISOString().slice(0, 10);
+    const diaHoyEl = document.getElementById('ts-dock-dia-hoy');
+    if (diaHoyEl) diaHoyEl.innerText = String(hoy.getDate()).padStart(2, '0');
+
+    const citas = tsLeerCitas()
+        .filter(c => c.fecha && c.fecha >= hoyIso)
+        .sort((a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`));
+
+    const globito = document.getElementById('ts-globito-salida');
+    const textoGlobito = document.getElementById('ts-globito-texto');
+
+    if (citas.length > 0 && globito && textoGlobito) {
+        const prox = citas[0];
+        tsProximaSalidaFecha = prox.fecha;
+        const horaSalida = prox.salidaSugerida ? ` • Salida ${prox.salidaSugerida}` : '';
+        textoGlobito.innerText = `Salida ${prox.fecha} (${prox.destino || 'Viaje'})${horaSalida}`;
+        globito.classList.add('visible');
+    } else if (globito) {
+        tsProximaSalidaFecha = null;
+        globito.classList.remove('visible');
+    }
+
+    const year = tsFechaCursor.getFullYear();
+    const month = tsFechaCursor.getMonth();
+    const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const mesEl = document.getElementById('ts-dock-mes');
+    if (mesEl) mesEl.innerText = `${meses[month]} ${year}`;
+
+    const grid = document.getElementById('ts-dock-mini-grid');
+    if (!grid) return;
+
+    const conteo = {};
+    tsLeerCitas().forEach(c => {
+        if (c.fecha) conteo[c.fecha] = (conteo[c.fecha] || 0) + 1;
+    });
+
+    const diasMes = new Date(year, month + 1, 0).getDate();
+    let html = '';
+    for (let d = 1; d <= diasMes; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const tiene = Boolean(conteo[iso]);
+        html += `<button type="button" class="ts-dock-dia ${tiene ? 'con-salida' : ''}" onclick="tsAbrirAgenda(); tsSeleccionarDia('${iso}');">${d}</button>`;
+    }
+    grid.innerHTML = html;
+}
+
+const tsObserverVistas = new MutationObserver(() => tsActualizarVisibilidadBoton());
+document.querySelectorAll(".view-container").forEach((el) => {
+    tsObserverVistas.observe(el, { attributes: true, attributeFilter: ["class", "style"] });
+});
+tsActualizarVisibilidadBoton();
 </script>
 </body>
 </html>
