@@ -7118,18 +7118,19 @@ function tsRenderAgendaCompleta() {
     `).join('');
 }
 
-function tsDockExpandir(mostrar) {
+window.tsDockExpandir = function(mostrar) {
     clearTimeout(tsDockTimer);
     const dock = document.getElementById('ts-dock-calendario');
     if (dock) dock.classList.toggle('abierto', Boolean(mostrar));
-}
+};
 
-function tsDockProgramarOcultar() {
+window.tsDockProgramarOcultar = function() {
     clearTimeout(tsDockTimer);
     tsDockTimer = setTimeout(() => {
         document.getElementById('ts-dock-calendario')?.classList.remove('abierto');
     }, 3500);
-}
+};
+
 
 window.tsDockAlternar = function() {
     const dock = document.getElementById('ts-dock-calendario');
