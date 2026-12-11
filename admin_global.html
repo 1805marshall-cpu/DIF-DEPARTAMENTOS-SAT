@@ -6608,6 +6608,7 @@ function dispararReprocesoActivo() {
 // === LÓGICA DE AGENDA DE VIAJES Y ALERTAS DE 5 DÍAS (TRABAJO SOCIAL) ===
 const TS_VISTA_ID = "view-social";
 const TS_STORAGE_KEY = 'dif_ts_agenda_citas_v1';
+const TS_FIREBASE_RUTA = 'ts_agenda_citas';
 const MAX_PASAJEROS_POR_VIAJE = 5;
 const MENSAJE_LIMITE_5_PASAJEROS =
     'YA ESTÁN LOS 5 PASAJEROS EN LA URVAN. ES BAJO SU RESPONSABILIDAD SI DESEA CAPTURAR UNO O MÁS.';
@@ -6621,6 +6622,41 @@ let tsFormularioVisible = false;
 let tsToastTimer = null;
 let tsDockTimer = null;
 let tsProximaSalidaFecha = null;
+let tsFirebaseListenerActivo = false;
+
+let tsCitasCache = [];
+try {
+    const inicial = JSON.parse(localStorage.getItem(TS_STORAGE_KEY) || '[]');
+    tsCitasCache = Array.isArray(inicial) ? inicial : [];
+} catch {
+    tsCitasCache = [];
+}
+
+function tsObtenerRtdb() {
+    if (window.firebase && typeof window.firebase.database === 'function') {
+        return window.firebase.database();
+    }
+    if (window.db && typeof window.db.ref === 'function') {
+        return window.db;
+    }
+    return null;
+}
+
+function tsObtenerFirestore() {
+    if (window.firebase && typeof window.firebase.firestore === 'function') {
+        return window.firebase.firestore();
+    }
+    if (window.db && typeof window.db.collection === 'function') {
+        return window.db;
+    }
+    return null;
+}
+
+function tsOrdenarCitas(lista) {
+    return [...(lista || [])]
+        .filter(Boolean)
+        .sort((a, b) => `${a.fecha || ''} ${a.hora || ''}`.localeCompare(`${b.fecha || ''} ${b.hora || ''}`));
+}
 
 window.tsMostrarToast = function(mensaje, titulo = 'AVISO DE URVAN', tipo = 'alerta') {
     const toast = document.getElementById('ts-toast');
@@ -6649,16 +6685,69 @@ window.tsOcultarToast = function() {
 };
 
 function tsLeerCitas() {
-    try {
-        return JSON.parse(localStorage.getItem(TS_STORAGE_KEY) || '[]');
-    } catch {
-        return [];
-    }
+    return tsCitasCache;
 }
 
 function tsGuardarCitasLista(lista) {
-    localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(lista));
+    const ordenada = tsOrdenarCitas(lista);
+    tsCitasCache = ordenada;
+
+    try {
+        localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(ordenada));
+    } catch (_) {}
+
+    const rtdb = tsObtenerRtdb();
+    if (rtdb) {
+        rtdb.ref(TS_FIREBASE_RUTA).set(ordenada).catch((err) => {
+            console.warn('Error al guardar agenda TS en Realtime Database:', err);
+        });
+        return;
+    }
+
+    const fs = tsObtenerFirestore();
+    if (fs) {
+        fs.collection(TS_FIREBASE_RUTA).doc('lista_general').set({
+            items: ordenada,
+            actualizadoEn: new Date().toISOString()
+        }).catch((err) => {
+            console.warn('Error al guardar agenda TS en Firestore:', err);
+        });
+    }
 }
+
+window.tsEscucharCitasFirebase = function() {
+    if (tsFirebaseListenerActivo) return;
+
+    const rtdb = tsObtenerRtdb();
+    if (rtdb) {
+        tsFirebaseListenerActivo = true;
+        rtdb.ref(TS_FIREBASE_RUTA).on('value', (snap) => {
+            const val = snap.val();
+            const raw = Array.isArray(val) ? val : (val ? Object.values(val) : []);
+            tsCitasCache = tsOrdenarCitas(raw);
+            try {
+                localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(tsCitasCache));
+            } catch (_) {}
+            tsRenderAgendaCompleta();
+        });
+        return;
+    }
+
+    const fs = tsObtenerFirestore();
+    if (fs) {
+        tsFirebaseListenerActivo = true;
+        fs.collection(TS_FIREBASE_RUTA).doc('lista_general').onSnapshot((doc) => {
+            if (!doc.exists) return;
+            const data = doc.data() || {};
+            const raw = Array.isArray(data.items) ? data.items : [];
+            tsCitasCache = tsOrdenarCitas(raw);
+            try {
+                localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(tsCitasCache));
+            } catch (_) {}
+            tsRenderAgendaCompleta();
+        });
+    }
+};
 
 function tsCalcularSalidaSugerida(horaCitaStr, origenStr, destinoStr) {
     if (!horaCitaStr || !/^\d{2}:\d{2}$/.test(horaCitaStr)) return null;
@@ -6752,9 +6841,7 @@ function tsActualizarIndicadorCupo() {
         tsMensajeBloqueoCupo = '';
     }
 }
-
 window.tsActualizarIndicadorCupo = tsActualizarIndicadorCupo;
-
 
 window.tsOcultarFormulario = function() {
     tsFormularioVisible = false;
@@ -6910,7 +6997,6 @@ window.tsGuardarCita = function() {
         salidaSugerida,
         motivo: motivo || 'Seguimiento Trabajo Social'
     });
-    lista.sort((a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`));
     tsGuardarCitasLista(lista);
 
     document.getElementById('ts-cita-nombre').value = '';
@@ -6980,7 +7066,6 @@ window.tsGuardarEdicion = function() {
         motivo: motivo || 'Seguimiento Trabajo Social'
     } : c);
 
-    lista.sort((a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`));
     tsGuardarCitasLista(lista);
     tsCerrarEditar();
     tsRenderAgendaCompleta();
@@ -7131,7 +7216,6 @@ window.tsDockProgramarOcultar = function() {
     }, 3500);
 };
 
-
 window.tsDockAlternar = function() {
     const dock = document.getElementById('ts-dock-calendario');
     if (!dock) return;
@@ -7208,6 +7292,13 @@ document.querySelectorAll(".view-container").forEach((el) => {
     tsObserverVistas.observe(el, { attributes: true, attributeFilter: ["class", "style"] });
 });
 tsActualizarVisibilidadBoton();
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(window.tsEscucharCitasFirebase, 300));
+} else {
+    setTimeout(window.tsEscucharCitasFirebase, 300);
+}
+
 </script>
 </body>
 </html>
