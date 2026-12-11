@@ -2019,13 +2019,42 @@
 </div>
 
 
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, doc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const firebaseConfig = { apiKey: "AIzaSyCk6vNVA6mkYzcqdgSBE2akIMVkXYOwq0E", projectId: "poblacion-vulnerable---dif" };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+// --- PERSISTENCIA EN FIRESTORE PARA AGENDA DE TRABAJO SOCIAL ---
+const TS_FS_COLLECTION = "ts_agenda_citas";
+const TS_FS_DOC_ID = "lista_general";
+
+window.tsGuardarCitasFirestore = async function(ordenada) {
+    try {
+        await setDoc(doc(db, TS_FS_COLLECTION, TS_FS_DOC_ID), {
+            items: ordenada,
+            actualizadoEn: new Date().toISOString()
+        });
+    } catch (err) {
+        console.warn("Error al guardar agenda TS en Firestore:", err);
+    }
+};
+
+window.tsEscucharCitasFirestore = function(onActualizado) {
+    return onSnapshot(doc(db, TS_FS_COLLECTION, TS_FS_DOC_ID), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data() || {};
+        const items = Array.isArray(data.items) ? data.items.filter(Boolean) : [];
+        if (typeof onActualizado === "function") {
+            onActualizado(items);
+        }
+    }, (err) => {
+        console.warn("Error escuchando agenda TS en Firestore:", err);
+    });
+};
 
 // --- STORE INICIAL ACTUALIZADO PARA DIRECCIÓN Y DEPARTAMENTOS ---
 const store = { 
@@ -2139,8 +2168,6 @@ window.cumpleFiltrosGlobales = function(fechaItemRaw, textoBusquedaItem = "", zo
     return true;
 };
 
-
-
 // --- 🌟 RENDERIZADO POR LOTES (PAGINACIÓN VIRTUAL PARA EVITAR LENTITUD) ---
 window.paginarYRenderizar = function(containerId, dataArray, renderCallback, elementosPorLote = 50) {
     const contenedor = document.getElementById(containerId);
@@ -2176,6 +2203,7 @@ window.paginarYRenderizar = function(containerId, dataArray, renderCallback, ele
         if (paginadorDiv) paginadorDiv.remove();
     }
 };
+
 // --- FUNCIÓN GLOBAL PARA CAMBIAR DE VISTA ---
 window.mostrarVista = function(idVista) {
     document.querySelectorAll('.view-container').forEach(view => {
@@ -2191,7 +2219,6 @@ window.mostrarVista = function(idVista) {
     if (vistaDestino) {
         vistaDestino.style.display = 'block';
         
-        // Sincronización y reprocesamiento automático según el módulo activo
         if (vistaDestino.id === 'view-crisat') {
             if (typeof window.reprocesarCrisat === 'function') window.reprocesarCrisat();
         }
@@ -2219,7 +2246,7 @@ window.mostrarVista = function(idVista) {
     }
 };
 
-/// =============================================================================
+// =============================================================================
 // AUTO-ACTUALIZACIÓN INSTÁNTANEA PARA FILTROS GLOBALES (DEL, AL, MES, AÑO, ZONA)
 // =============================================================================
 document.addEventListener("DOMContentLoaded", () => {
@@ -2235,12 +2262,11 @@ document.addEventListener("DOMContentLoaded", () => {
     idsFiltrosGlobales.forEach(id => {
         const elemento = document.getElementById(id);
         if (elemento) {
-            elemento.addEventListener('input', dispararReprocesoActivo);
-            elemento.addEventListener('change', dispararReprocesoActivo);
+            elemento.addEventListener('input', () => window.reprocesarTodo?.());
+            elemento.addEventListener('change', () => window.reprocesarTodo?.());
         }
     });
 });
-
 
 // --- FUNCIÓN DE TOGGLE ADAPTADA ---
 window.toggleSidebar = function() {
@@ -2349,7 +2375,6 @@ if (document.readyState === 'loading') {
 // REPROCESO ACTIVO INTELIGENTE (ACTUALIZA SOLO LA VISTA VISIBLE EN PANTALLA)
 // =============================================================================
 window.reprocesarTodo = function() {
-    // Mapeo completo de todas las vistas del sistema con sus respectivas funciones
     const vistasMap = {
         'view-crisat': window.reprocesarCrisat,
         'view-direccion': window.reprocesarDireccion,
@@ -2371,16 +2396,14 @@ window.reprocesarTodo = function() {
 
     let vistaEncontrada = false;
 
-    // Recorremos las vistas para encontrar la que está visible actualmente en pantalla
     for (const [idVista, fnReprocesar] of Object.entries(vistasMap)) {
         const elVista = document.getElementById(idVista);
         
         if (elVista) {
             const displayStyle = window.getComputedStyle(elVista).display;
-            // Si la vista está visible (no está en 'none')
             if (displayStyle !== 'none') {
                 if (typeof fnReprocesar === 'function') {
-                    fnReprocesar(); // Ejecuta únicamente el reproceso de este departamento al instante
+                    fnReprocesar();
                     vistaEncontrada = true;
                     break;
                 }
@@ -2388,15 +2411,12 @@ window.reprocesarTodo = function() {
         }
     }
 
-    // Plan de respaldo por si ninguna vista matchea directamente
     if (!vistaEncontrada) {
         if (typeof window.reprocesarEstadisticasDIF === 'function') {
             window.reprocesarEstadisticasDIF();
         }
     }
 };
-
-
 
 window.borrarRegistro = async (coleccion, id) => {
     if (confirm("¿Eliminar este registro?")) {
@@ -6696,51 +6716,18 @@ function tsGuardarCitasLista(lista) {
         localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(ordenada));
     } catch (_) {}
 
-    const rtdb = tsObtenerRtdb();
-    if (rtdb) {
-        rtdb.ref(TS_FIREBASE_RUTA).set(ordenada).catch((err) => {
-            console.warn('Error al guardar agenda TS en Realtime Database:', err);
-        });
-        return;
-    }
-
-    const fs = tsObtenerFirestore();
-    if (fs) {
-        fs.collection(TS_FIREBASE_RUTA).doc('lista_general').set({
-            items: ordenada,
-            actualizadoEn: new Date().toISOString()
-        }).catch((err) => {
-            console.warn('Error al guardar agenda TS en Firestore:', err);
-        });
+    if (typeof window.tsGuardarCitasFirestore === 'function') {
+        window.tsGuardarCitasFirestore(ordenada);
     }
 }
 
 window.tsEscucharCitasFirebase = function() {
     if (tsFirebaseListenerActivo) return;
 
-    const rtdb = tsObtenerRtdb();
-    if (rtdb) {
+    if (typeof window.tsEscucharCitasFirestore === 'function') {
         tsFirebaseListenerActivo = true;
-        rtdb.ref(TS_FIREBASE_RUTA).on('value', (snap) => {
-            const val = snap.val();
-            const raw = Array.isArray(val) ? val : (val ? Object.values(val) : []);
-            tsCitasCache = tsOrdenarCitas(raw);
-            try {
-                localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(tsCitasCache));
-            } catch (_) {}
-            tsRenderAgendaCompleta();
-        });
-        return;
-    }
-
-    const fs = tsObtenerFirestore();
-    if (fs) {
-        tsFirebaseListenerActivo = true;
-        fs.collection(TS_FIREBASE_RUTA).doc('lista_general').onSnapshot((doc) => {
-            if (!doc.exists) return;
-            const data = doc.data() || {};
-            const raw = Array.isArray(data.items) ? data.items : [];
-            tsCitasCache = tsOrdenarCitas(raw);
+        window.tsEscucharCitasFirestore((items) => {
+            tsCitasCache = tsOrdenarCitas(items);
             try {
                 localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(tsCitasCache));
             } catch (_) {}
@@ -6748,6 +6735,7 @@ window.tsEscucharCitasFirebase = function() {
         });
     }
 };
+
 
 function tsCalcularSalidaSugerida(horaCitaStr, origenStr, destinoStr) {
     if (!horaCitaStr || !/^\d{2}:\d{2}$/.test(horaCitaStr)) return null;
