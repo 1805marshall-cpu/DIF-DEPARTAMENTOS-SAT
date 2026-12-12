@@ -477,8 +477,14 @@
         <button class="btn btn-primary" id="btn-save" onclick="guardar()"><i class="fas fa-save"></i> Guardar</button>
         <button class="btn" id="btn-update" style="background: var(--warning); border-color: var(--warning); color: white; display:none;" onclick="actualizar()"><i class="fas fa-sync"></i> Actualizar</button>
         <button class="btn" onclick="exportarExcel()"><i class="fas fa-download"></i> Excel</button>
-        <button class="btn" onclick="limpiarForm()"><i class="fas fa-broom"></i> Limpiar</button>
+        
+        <label class="btn" style="cursor:pointer;">
+            <i class="fas fa-file-import"></i> Importar
+            <input type="file" id="import-excel" accept=".xlsx, .xls" style="display:none" onchange="importarDesdeExcel(event)">
+        </label>
 
+        <button class="btn" onclick="limpiarForm()"><i class="fas fa-broom"></i> Limpiar</button>
+        <button class="btn" style="color: var(--danger); border-color: #fecaca;" onclick="borrarTodaLaBase()"><i class="fas fa-trash-alt"></i> Vaciar</button>
     </div>
 </div>
 
@@ -554,6 +560,94 @@
         </table>
     </div>
 </div>
+
+<script>
+    window._datosProcuraduria = [];
+
+    window.actualizarDiasMesHeader = window.actualizarDiasMesHeader || function () {
+        const mesVal = document.getElementById('header-mes')?.value;
+        const selectDia = document.getElementById('header-dia');
+        if (!selectDia) return;
+        selectDia.innerHTML = '<option value="TODOS">Todo el mes</option>';
+        if (!mesVal || mesVal === "TODOS") return;
+
+        const diasSet = new Set();
+        (window._datosProcuraduria || []).forEach(r => {
+            if (r.fecha) {
+                const partes = r.fecha.split('-');
+                if (partes[1] === mesVal) {
+                    diasSet.add(r.fecha);
+                }
+            }
+        });
+
+        Array.from(diasSet).sort().forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = `Día ${d.split('-')[2]} (${d})`;
+            selectDia.appendChild(opt);
+        });
+    };
+
+    window.actualizarTextoToggle = window.actualizarTextoToggle || function (idCheckbox, idLabel) {
+        const checked = document.getElementById(idCheckbox)?.checked;
+        const lbl = document.getElementById(idLabel);
+        if (lbl) lbl.innerText = checked ? "Sí" : "No";
+    };
+
+    window.toggleCampoMenores = window.toggleCampoMenores || function () {
+        const menorChecked = document.getElementById('menor_edad')?.checked;
+        const grupoCant = document.getElementById('grupo-cant-menores');
+        if (!grupoCant) return;
+        if (menorChecked) {
+            grupoCant.classList.add('visible');
+        } else {
+            grupoCant.classList.remove('visible');
+            const inputCant = document.getElementById('cant_menores');
+            if (inputCant) inputCant.value = '';
+        }
+    };
+
+    window.verificarAsuntoPersonalizado = window.verificarAsuntoPersonalizado || function () {
+        const select = document.getElementById('asuntos');
+        const grupoOtro = document.getElementById('grupo-asunto-personalizado');
+        if (!select || !grupoOtro) return;
+        if (select.value === 'OTRO') {
+            grupoOtro.classList.add('visible');
+        } else {
+            grupoOtro.classList.remove('visible');
+            const otroInput = document.getElementById('asunto_otro');
+            if (otroInput) otroInput.value = '';
+        }
+    };
+
+    window.calcularEdad = window.calcularEdad || function () {
+        const fechaNac = document.getElementById('fecha_nacimiento')?.value;
+        const edadEl = document.getElementById('edad');
+        const menorEl = document.getElementById('menor_edad');
+        if (!fechaNac) {
+            if (edadEl) edadEl.value = '';
+            if (menorEl) menorEl.checked = false;
+            window.actualizarTextoToggle('menor_edad', 'label-menor');
+            window.toggleCampoMenores();
+            return;
+        }
+
+        const hoy = new Date();
+        const nacimiento = new Date(fechaNac);
+        let edad = hoy.getFullYear() - nacimiento.getFullYear();
+        const m = hoy.getMonth() - nacimiento.getMonth();
+        if (m < 0 || (m === 0 && hoy.getDate() < nacimiento.getDate())) {
+            edad--;
+        }
+
+        if (edadEl) edadEl.value = edad >= 0 ? edad : 0;
+        const esMenor = edad < 18;
+        if (menorEl) menorEl.checked = esMenor;
+        window.actualizarTextoToggle('menor_edad', 'label-menor');
+        window.toggleCampoMenores();
+    };
+</script>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -664,84 +758,51 @@
         window.actualizarDiasMesHeader();
     });
 
-    window.actualizarDiasMesHeader = () => {
-        const mesVal = document.getElementById('header-mes').value;
-        const selectDia = document.getElementById('header-dia');
-        selectDia.innerHTML = '<option value="TODOS">Todo el mes</option>';
+    const BASE_GITHUB_PAGES = "https://1805marshall-cpu.github.io/DIF-DEPARTAMENTOS-SAT/";
 
-        if (mesVal === "TODOS") return;
+    async function urlABase64ConDimensiones(rutaRelativa, maxAncho = 140, maxAlto = 54) {
+        const nombreLimpio = rutaRelativa.replace(/^\.\//, "");
+        const urlCandidata = window.location.protocol.startsWith("http")
+            ? new URL(rutaRelativa, window.location.href).href
+            : `${BASE_GITHUB_PAGES}${encodeURIComponent(nombreLimpio)}`;
 
-        const diasSet = new Set();
-        todosLosDatos.forEach(r => {
-            if (r.fecha) {
-                const partes = r.fecha.split('-');
-                if (partes[1] === mesVal) {
-                    diasSet.add(r.fecha);
-                }
-            }
-        });
+        try {
+            const resp = await fetch(urlCandidata, { cache: "no-store" });
+            if (!resp.ok) return null;
+            const blob = await resp.blob();
+            const dataUrl = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
 
-        const diasOrdenados = Array.from(diasSet).sort();
-        diasOrdenados.forEach(d => {
-            const opt = document.createElement('option');
-            opt.value = d;
-            opt.textContent = `Día ${d.split('-')[2]} (${d})`;
-            selectDia.appendChild(opt);
-        });
-    };
+            const dims = await new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const natW = img.naturalWidth || maxAncho;
+                    const natH = img.naturalHeight || maxAlto;
+                    const ratio = Math.min(maxAncho / natW, maxAlto / natH);
+                    resolve({
+                        width: Math.max(24, Math.round(natW * ratio)),
+                        height: Math.max(24, Math.round(natH * ratio))
+                    });
+                };
+                img.onerror = () => resolve({ width: maxAncho, height: maxAlto });
+                img.src = dataUrl;
+            });
 
-    window.actualizarTextoToggle = (idCheckbox, idLabel) => {
-        const checked = document.getElementById(idCheckbox).checked;
-        document.getElementById(idLabel).innerText = checked ? "Sí" : "No";
-    };
-
-    window.toggleCampoMenores = () => {
-        const menorChecked = document.getElementById('menor_edad').checked;
-        const grupoCant = document.getElementById('grupo-cant-menores');
-        if (menorChecked) {
-            grupoCant.classList.add('visible');
-        } else {
-            grupoCant.classList.remove('visible');
-            document.getElementById('cant_menores').value = '';
+            return { dataUrl, ...dims };
+        } catch (e) {
+            console.warn("No se pudo convertir a Base64:", urlCandidata, e);
+            return null;
         }
-    };
+    }
 
-    window.verificarAsuntoPersonalizado = () => {
-        const select = document.getElementById('asuntos');
-        const grupoOtro = document.getElementById('grupo-asunto-personalizado');
-        if (select.value === 'OTRO') {
-            grupoOtro.classList.add('visible');
-        } else {
-            grupoOtro.classList.remove('visible');
-            document.getElementById('asunto_otro').value = '';
-        }
-    };
-
-    window.calcularEdad = () => {
-        const fechaNac = document.getElementById('fecha_nacimiento').value;
-        if (!fechaNac) {
-            document.getElementById('edad').value = '';
-            document.getElementById('menor_edad').checked = false;
-            window.actualizarTextoToggle('menor_edad', 'label-menor');
-            window.toggleCampoMenores();
-            return;
-        }
-
-        const hoy = new Date();
-        const nacimiento = new Date(fechaNac);
-        let edad = hoy.getFullYear() - nacimiento.getFullYear();
-        const m = hoy.getMonth() - nacimiento.getMonth();
-        if (m < 0 || (m === 0 && hoy.getDate() < nacimiento.getDate())) {
-            edad--;
-        }
-
-        document.getElementById('edad').value = edad >= 0 ? edad : 0;
-        
-        const esMenor = edad < 18;
-        document.getElementById('menor_edad').checked = esMenor;
-        window.actualizarTextoToggle('menor_edad', 'label-menor');
-        window.toggleCampoMenores();
-    };
+    async function urlABase64(rutaRelativa) {
+        const res = await urlABase64ConDimensiones(rutaRelativa);
+        return res ? res.dataUrl : null;
+    }
 
     function actualizarOpcionesAsuntosFiltro() {
         const selectAsuntos = document.getElementById('filtro-asunto');
@@ -1136,8 +1197,8 @@
         mostrarNotificacion("Archivo Excel exportado con éxito.", 'success');
     };
 
-    // GENERADOR DE INFORME WORD CON REDACCIÓN INSTITUCIONAL Y LOGOS EXACTOS
-    window.generarInformeWord = () => {
+    // GENERADOR DE INFORME WORD: ENCABEZADO/PIE REPETIBLES EN CADA HOJA, LOGOS PROPORCIONALES Y NUMERACIÓN
+    window.generarInformeWord = async () => {
         const mesSel = document.getElementById('header-mes').value;
         const diaSel = document.getElementById('header-dia').value;
 
@@ -1155,22 +1216,36 @@
             return;
         }
 
-        // Agrupar registros por tipo de Asunto
+        mostrarNotificacion("Generando informe Word...", "info");
+
+        const [imgMun, imgDif, imgPie] = await Promise.all([
+            urlABase64ConDimensiones("./logo_municipio.png", 165, 65),
+            urlABase64ConDimensiones("./logo_dif.png", 75, 65),
+            urlABase64ConDimensiones("./Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png", 150, 38)
+        ]);
+
+        const srcMunicipio = imgMun?.dataUrl || `${BASE_GITHUB_PAGES}logo_municipio.png`;
+        const wMunicipio = imgMun?.width || 155;
+        const hMunicipio = imgMun?.height || 62;
+
+        const srcDif = imgDif?.dataUrl || `${BASE_GITHUB_PAGES}logo_dif.png`;
+        const wDif = imgDif?.width || 68;
+        const hDif = imgDif?.height || 62;
+
+        const srcPie = imgPie?.dataUrl || `${BASE_GITHUB_PAGES}${encodeURIComponent("Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png")}`;
+        const wPie = imgPie?.width || 145;
+        const hPie = imgPie?.height || 36;
+
         const gruposAsuntos = {};
         filtrados.forEach(r => {
             const asuntoKey = (r.asuntos || 'OTRO').trim().toUpperCase();
-            if (!gruposAsuntos[asuntoKey]) {
-                gruposAsuntos[asuntoKey] = [];
-            }
+            if (!gruposAsuntos[asuntoKey]) gruposAsuntos[asuntoKey] = [];
             gruposAsuntos[asuntoKey].push(r);
         });
 
         let filasHtml = '';
-
         for (const [asunto, registros] of Object.entries(gruposAsuntos)) {
-            // Estilo de redacción corrida institucional idéntica a tus oficios
             let textoRedaccion = `Se han atendido a <b>${registros.length}</b> ciudadano(s) que acuden a solicitar este servicio, descritos de la siguiente manera:<br><br>`;
-            
             registros.forEach((reg, idx) => {
                 const nombreCiudadano = reg.nombre || "CIUDADANO";
                 const detalleCaso = reg.detalles || "Sin observaciones adicionales.";
@@ -1180,112 +1255,126 @@
 
             filasHtml += `
                 <tr>
-                    <td style="border: 1px solid #000; padding: 12px; width: 35%; vertical-align: top; font-size: 11px; text-align: center; font-weight: bold; text-transform: uppercase;">
-                        ${asunto}.
-                    </td>
-                    <td style="border: 1px solid #000; padding: 12px; width: 65%; vertical-align: top; font-size: 11px; text-align: justify; line-height: 1.4;">
-                        ${textoRedaccion}
-                    </td>
+                    <td style="border: 1px solid #000; padding: 8px; width: 32%; text-align: center; font-weight: bold; vertical-align: top;">${asunto}.</td>
+                    <td style="border: 1px solid #000; padding: 8px; width: 68%; text-align: justify; vertical-align: top;">${textoRedaccion}</td>
                 </tr>
             `;
         }
 
         const nombreMesTexto = mesSel !== "TODOS" ? `del mes ${mesSel} de 2026` : "del periodo actual";
+        const boundary = "----=_NextPart_DIF_2026_PROCURADURIA";
 
-        const contenidoWord = `
-            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/1999/xlink'>
-            <head>
-                <meta charset='utf-8'>
-                <title>Informe Oficial - Procuraduría</title>
-                <style>
-                    @page WordSection1 {
-                        size: 612.0pt 936.0pt; /* Tamaño Oficio Legal */
-                        margin: 54.0pt 54.0pt 54.0pt 54.0pt;
-                    }
-                    div.WordSection1 { page: WordSection1; }
-                    body { font-family: 'Segoe UI', Arial, sans-serif; color: #000; }
-                    table { border-collapse: collapse; width: 100%; margin-top: 15px; }
-                    th, td { border: 1px solid #000; padding: 8px; font-size: 11px; }
-                </style>
-            </head>
-            <body>
-            <div class='WordSection1'>
-                <!-- ENCABEZADO CON LOGOS: logo_municipio.png (Izquierda) y logo_dif.png (Derecha) -->
-                <div style="border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 15px;">
-                    <table style="border:none; width:100%;">
-                        <tr>
-                            <td style="border:none; width: 30%; text-align: left; vertical-align: middle;">
-                                <img src="logo_municipio.png" width="120" style="max-height: 50px; object-fit: contain;" />
-                            </td>
-                            <td style="border:none; width: 40%; text-align: center; font-size: 10px; font-weight: bold; text-transform: uppercase; vertical-align: middle;">
-                                Procuraduría Municipal de Protección<br>de Niñas, Niños y Adolescentes
-                            </td>
-                            <td style="border:none; width: 30%; text-align: right; vertical-align: middle;">
-                                <img src="logo_dif.png" width="110" style="max-height: 50px; object-fit: contain;" />
-                            </td>
-                        </tr>
-                    </table>
-                </div>
+        const mhtmlDoc = [
+            `MIME-Version: 1.0`,
+            `Content-Type: multipart/related; boundary="${boundary}"`,
+            ``,
+            `--${boundary}`,
+            `Content-Location: file:///C:/doc/documento.htm`,
+            `Content-Transfer-Encoding: 8bit`,
+            `Content-Type: text/html; charset="utf-8"`,
+            ``,
+            `<html xmlns:o="urn:schemas-microsoft-com:office:office"`,
+            `      xmlns:w="urn:schemas-microsoft-com:office:word"`,
+            `      xmlns="http://www.w3.org/TR/REC-html40">`,
+            `<head>`,
+            `<meta charset="utf-8">`,
+            `<title>Informe Oficial - Procuraduría</title>`,
+            `<style>`,
+            `  @page WordSection1 {`,
+            `    size: 8.5in 13in;`,
+            `    margin: 1.05in 0.7in 0.95in 0.7in;`,
+            `    mso-header-margin: 0.3in;`,
+            `    mso-footer-margin: 0.3in;`,
+            `    mso-header: url("file:///C:/doc/headerfooter.htm") h1;`,
+            `    mso-footer: url("file:///C:/doc/headerfooter.htm") f1;`,
+            `  }`,
+            `  div.WordSection1 { page: WordSection1; }`,
+            `  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #000; }`,
+            `  table.datos { border-collapse: collapse; width: 100%; margin-top: 10px; }`,
+            `  table.datos thead { display: table-header-group; }`,
+            `  table.datos th { background: #f1f5f9; border: 1px solid #000; padding: 8px; text-align: center; }`,
+            `</style>`,
+            `</head>`,
+            `<body>`,
+            `  <div class="WordSection1">`,
+            `    <p style="text-align: center; font-weight: bold; font-size: 10.5pt; margin: 0 0 12pt 0;">`,
+            `      PROCURADURÍA MUNICIPAL DE PROTECCIÓN<br>`,
+            `      DE NIÑAS, NIÑOS Y ADOLESCENTES`,
+            `    </p>`,
+            `    <p>`,
+            `      <b>C. LIC. LORENA GONZALEZ KEGEL</b><br>`,
+            `      <b>DIRECTORA DEL SISTEMA DIF MUNICIPAL</b><br>`,
+            `      <b>SAN ANDRÉS TUXTLA, VERACRUZ.</b><br>`,
+            `      <b>PRESENTE:</b>`,
+            `    </p>`,
+            `    <p style="text-align: justify;">`,
+            `      Por medio del presente ocurso, reciba un cordial saludo, así mismo, me sirvo informarle A USTED, de las actividades realizadas por esta Procuraduría Municipal de Protección de Niñas, Niños y Adolescentes, Sistema DIF, durante el periodo <b>${diaSel !== "TODOS" ? 'del día ' + diaSel : nombreMesTexto}</b>, describiendo las mismas, de la forma siguiente:`,
+            `    </p>`,
+            `    <table class="datos">`,
+            `      <thead>`,
+            `        <tr>`,
+            `          <th style="width: 32%;">RUBRO / ASUNTO</th>`,
+            `          <th style="width: 68%;">DESCRIPCIÓN Y ACTIVIDADES REALIZADAS</th>`,
+            `        </tr>`,
+            `      </thead>`,
+            `      <tbody>`,
+            `        ${filasHtml}`,
+            `      </tbody>`,
+            `    </table>`,
+            `    <p style="margin-top: 18px;">Sin otro particular, quedo de Usted, para cualquier aclaración al respecto.</p>`,
+            `    <p style="text-align: center; font-weight: bold; margin-top: 22px;">A T E N T A M E N T E :</p>`,
+            `    <p style="text-align: center; margin-top: 28px;">`,
+            `      <b>LIC. EDMUNDO PECHI SINTA</b><br>`,
+            `      <b>PROCURADOR MUNICIPAL DE PROTECCION A</b><br>`,
+            `      <b>NIÑAS, NIÑOS Y ADOLESCENTES DEPENDIENTE DEL DIF</b><br>`,
+            `      <b>SAN ANDRES TUXTLA, VERACRUZ.</b>`,
+            `    </p>`,
+            `  </div>`,
+            `</body>`,
+            `</html>`,
+            ``,
+            `--${boundary}`,
+            `Content-Location: file:///C:/doc/headerfooter.htm`,
+            `Content-Transfer-Encoding: 8bit`,
+            `Content-Type: text/html; charset="utf-8"`,
+            ``,
+            `<html xmlns:o="urn:schemas-microsoft-com:office:office"`,
+            `      xmlns:w="urn:schemas-microsoft-com:office:word"`,
+            `      xmlns="http://www.w3.org/TR/REC-html40">`,
+            `<body>`,
+            `  <div style="mso-element:header;" id="h1">`,
+            `    <table style="border-collapse: collapse; width: 100%; border: none;">`,
+            `      <tr>`,
+            `        <td style="width: 35%; text-align: left; vertical-align: middle; border: none;">`,
+            `          <img src="${srcMunicipio}" width="${wMunicipio}" height="${hMunicipio}">`,
+            `        </td>`,
+            `        <td style="width: 40%; border: none;"></td>`,
+            `        <td style="width: 25%; text-align: right; vertical-align: middle; border: none;">`,
+            `          <img src="${srcDif}" width="${wDif}" height="${hDif}">`,
+            `        </td>`,
+            `      </tr>`,
+            `    </table>`,
+            `  </div>`,
+            `  <div style="mso-element:footer;" id="f1">`,
+            `    <table style="border-collapse: collapse; width: 100%; border: none;">`,
+            `      <tr>`,
+            `        <td style="width: 20%; border: none;"></td>`,
+            `        <td style="width: 60%; text-align: center; vertical-align: middle; border: none;">`,
+            `          <img src="${srcPie}" width="${wPie}" height="${hPie}">`,
+            `        </td>`,
+            `        <td style="width: 20%; text-align: right; vertical-align: bottom; font-size: 9pt; color: #64748b; border: none;">`,
+            `          <span style="mso-field-code:' PAGE '">1</span>`,
+            `        </td>`,
+            `      </tr>`,
+            `    </table>`,
+            `  </div>`,
+            `</body>`,
+            `</html>`,
+            ``,
+            `--${boundary}--`
+        ].join("\r\n");
 
-                <!-- DESTINATARIO -->
-                <div style="font-size: 11px; margin-bottom: 15px; line-height: 1.4;">
-                    <b>C. LIC. LORENA GONZALEZ KEGEL</b><br>
-                    <b>DIRECTORA DEL SISTEMA DIF MUNICIPAL</b><br>
-                    <b>SAN ANDRÉS TUXTLA, VERACRUZ.</b><br>
-                    <b>PRESENTE:</b>
-                </div>
-
-                <div style="font-size: 11px; text-align: justify; margin-bottom: 15px; line-height: 1.5;">
-                    Por medio del presente ocurso, reciba un cordial saludo, así mismo, me sirvo informarle A USTED, de las actividades realizadas por esta Procuraduría Municipal de Protección de Niñas, Niños y Adolescentes, Sistema DIF, durante el periodo <b>${diaSel !== "TODOS" ? 'del día ' + diaSel : nombreMesTexto}</b>, describiendo las mismas, de la forma siguiente:
-                </div>
-
-                <!-- TABLA ESTILO OFICIO INSTITUCIONAL -->
-                <table>
-                    <thead>
-                        <tr style="background-color: #f1f5f9;">
-                            <th style="border: 1px solid #000; text-align: center;">RUBRO / ASUNTO</th>
-                            <th style="border: 1px solid #000; text-align: center;">DESCRIPCIÓN Y ACTIVIDADES REALIZADAS</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${filasHtml}
-                    </tbody>
-                </table>
-
-                <div style="margin-top: 30px; font-size: 11px;">
-                    Sin otro particular, quedo de Usted, para cualquier aclaración al respecto.
-                </div>
-
-                <div style="margin-top: 40px; text-align: center; font-weight: bold; font-size: 11px;">
-                    A T E N T A M E N T E :
-                </div>
-
-                <div style="margin-top: 50px; text-align: center; font-size: 11px; line-height: 1.3;">
-                    <b>LIC. EDMUNDO PECHI SINTA</b><br>
-                    <b>PROCURADOR MUNICIPAL DE PROTECCION A</b><br>
-                    <b>NIÑAS, NIÑOS Y ADOLESCENTES DEPENDIENTE DEL DIF</b><br>
-                    <b>SAN ANDRES TUXTLA, VERACRUZ.</b>
-                </div>
-
-                <!-- PIE DE PÁGINA CON Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png -->
-                <div style="margin-top: 50px; text-align: center; border-top: 1px solid #000; padding-top: 10px;">
-                    <table style="border:none; width:100%;">
-                        <tr>
-                            <td style="border:none; text-align: left; vertical-align: middle;">
-                                <img src="Captura_de_pantalla_2026-02-05_a_la_s__10.28.31_a.m.-removebg-preview.png" width="130" style="max-height: 45px; object-fit: contain;" />
-                            </td>
-                            <td style="border:none; text-align: right; vertical-align: middle; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: #881337; font-weight: bold;">
-                                Amor que protege
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-            </body>
-            </html>
-        `;
-
-        const blob = new Blob(['\ufeff' + contenidoWord], { type: 'application/msword' });
+        const blob = new Blob(['\ufeff' + mhtmlDoc], { type: 'application/msword' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -1293,11 +1382,14 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        mostrarNotificacion("Informe Word con formato institucional generado con éxito.", "success");
+        URL.revokeObjectURL(url);
+        mostrarNotificacion("Informe Word generado con éxito.", "success");
     };
+
 
     onSnapshot(dataRef, (snapshot) => {
         todosLosDatos = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+        window._datosProcuraduria = todosLosDatos;
         if(todosLosDatos.length > 0) {
             const numeros = todosLosDatos.map(d => parseInt(d.no) || 0);
             proximoNo = Math.max(...numeros) + 1;
